@@ -8,6 +8,8 @@
 
 namespace Jet;
 
+use Error;
+
 require_once 'Abstract.php';
 
 /**
@@ -23,12 +25,12 @@ abstract class Cache_Files extends Cache_Abstract
 	
 	
 	/**
-	 * @param string $entity
+	 * @param string $key
 	 * @return string
 	 */
-	protected function getDataFilePath( string $entity ): string
+	protected function getDataFilePath( string $key ): string
 	{
-		return SysConf_Path::getCache() . $entity . '.php';
+		return SysConf_Path::getCache() . $key . '.php';
 	}
 	
 	
@@ -53,11 +55,12 @@ abstract class Cache_Files extends Cache_Abstract
 		try {
 			$data = require $file_path;
 			
+			clearstatcache( true, $file_path );
 			$timestamp = filemtime( $file_path );
 			if( $timestamp === false ) {
 				return null;
 			}
-		} catch( \Error ) {
+		} catch( Error ) {
 			return null;
 		} finally {
 			restore_error_handler();
@@ -78,10 +81,11 @@ abstract class Cache_Files extends Cache_Abstract
 		
 		$file_path = $this->getDataFilePath( $key );
 		
-		IO_File::writeDataAsPhp(
-			$file_path,
-			$data
-		);
+		$content = '<?php' . PHP_EOL . 'return ' . (new Data_Array( $data ))->export();
+		
+		$this->safeWrite( $file_path, $content );
+		
+		Cache::resetOPCache();
 	}
 	
 	
@@ -118,6 +122,7 @@ abstract class Cache_Files extends Cache_Abstract
 				return null;
 			}
 			
+			clearstatcache( true, $file_path );
 			$timestamp = filemtime( $file_path );
 			if( $timestamp === false ) {
 				return null;
@@ -144,12 +149,8 @@ abstract class Cache_Files extends Cache_Abstract
 		}
 		
 		$file_path = $this->getHtmlFilePath( $key );
-		$tmp_path = $file_path . '.' . getmypid() . '_' . hrtime( true ) . '.tmp';
 		
-		if( file_put_contents( $tmp_path, $html ) !== false ) {
-			chmod( $tmp_path, SysConf_Jet_IO::getFileMod() );
-			rename( $tmp_path, $file_path );
-		}
+		$this->safeWrite( $file_path, $html );
 	}
 	
 	/**
@@ -195,6 +196,27 @@ abstract class Cache_Files extends Cache_Abstract
 		$file_path = $this->getHtmlFilePath( $key );
 		
 		$this->safeDelete( $file_path );
+	}
+	
+	protected function safeWrite( string $file_path, string $data ) : void
+	{
+		$tmp_path = $file_path . '.' . getmypid() . '_' . hrtime( true ) . '.tmp';
+		
+		set_error_handler( static function( int $errno, string $errstr ): bool {
+			return str_contains( $errstr, 'No such file or directory' );
+		}, E_WARNING );
+		
+		try {
+			if(
+				file_put_contents( $tmp_path, $data ) === false
+				|| !chmod( $tmp_path, SysConf_Jet_IO::getFileMod() )
+				|| !rename( $tmp_path, $file_path )
+			) {
+				unlink( $tmp_path );
+			}
+		} finally {
+			restore_error_handler();
+		}
 	}
 	
 	/**

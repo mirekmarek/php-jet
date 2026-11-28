@@ -417,11 +417,11 @@ class Data_Tree_Node extends BaseObject implements BaseObject_Interface_Iterator
 	public function __serialize(): array
 	{
 		return [
-			'id'       => $this->id,
-			'data'     => $this->data,
-			'parent'   => $this->parent_id,
-			'depth'    => $this->depth,
-			'is_root'  => $this->is_root,
+			'id'        => $this->id,
+			'data'      => $this->data,
+			'parent_id' => $this->parent_id,
+			'depth'     => $this->depth,
+			'is_root'   => $this->is_root,
 		];
 	}
 	
