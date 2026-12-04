@@ -26,10 +26,10 @@ abstract class DataListing_Export_CSV extends DataListing_Export
 			throw new RuntimeException('Unable to open php://output');
 		}
 		
-		fputcsv( $fp, $export_header );
+		fputcsv( $fp, $export_header, escape: "" );
 		
 		foreach( $data as $row ) {
-			fputcsv( $fp, $row );
+			fputcsv( $fp, $row, escape: "" );
 		}
 		
 		fclose( $fp );

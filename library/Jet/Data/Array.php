@@ -297,6 +297,11 @@ class Data_Array extends BaseObject implements BaseObject_Interface_Serializable
 		if( is_bool( $value ) ) {
 			$value = $value ? 1 : 0;
 		}
+		
+		if( is_array($value) ) {
+			$value = '';
+		}
+		
 
 		return Data_Text::htmlSpecialChars( (string)$value );
 	}
