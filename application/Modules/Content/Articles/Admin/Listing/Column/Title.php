@@ -7,26 +7,60 @@
  */
 namespace JetApplicationModule\Content\Articles\Admin;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use Jet\UI;
+use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
+use JetApplicationModule\Content\Articles\Entity\Article;
 
-class Listing_Column_Title extends DataListing_Column
+class Listing_Column_Title extends Admin_CRUD_Listing_Column_StandardLink
 {
 	public const KEY = 'title';
+	protected string $title = 'Title';
 	
-	public function getKey(): string
+	
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Article $item  */
+		$res = '';
+		
+		foreach( $item::getLocales() as $locale ) {
+			$res .= UI::flag( $locale ).' <a href="'.$this->getURL( $item ).'">'.$item->getLocalized( $locale )->getTitle().'</a>';
+			$res .= '<br>';
+		}
+		
+		return $res;
 	}
 	
-	public function getTitle(): string
-	{
-		return Tr::_('Title');
-	}
-	
-	public function getDisallowSort(): bool
+	public function getDisallowSort() : bool
 	{
 		return true;
+	}
+	
+	/**
+	 * @return string|array<string>|null
+	 */
+	public function getExportHeader() : null|string|array
+	{
+		$header = [];
+		foreach(Article::getLocales() as $locale) {
+			$header[] = 'title '.$locale;
+		}
+		return $header;
+	}
+	
+	/**
+	 * @param mixed $item
+	 * @return float|int|bool|string|list<mixed>|object
+	 */
+	public function getExportData( mixed $item ) : float|int|bool|string|array|object
+	{
+		/** @var Article $item  */
+		
+		$dat = [];
+		foreach(Article::getLocales() as $locale) {
+			$dat[] = $item->getLocalized( $locale )->getTitle();
+		}
+		return $dat;
+		
 	}
 	
 }

@@ -7,24 +7,18 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Filter;
 use Jet\Form;
 use Jet\Form_Field_Input;
 use Jet\Http_Request;
+use JetApplication\Admin_CRUD_Listing_Filter_Common;
 
-/**
- *
- */
-class Listing_Filter_User extends DataListing_Filter {
+
+class Listing_Filter_User extends Admin_CRUD_Listing_Filter_Common {
 
 	public const KEY = 'user';
 
 	protected string $user_id = '';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
+
 	
 	public function catchParams(): void
 	{
@@ -45,7 +39,7 @@ class Listing_Filter_User extends DataListing_Filter {
 		$field = new Form_Field_Input( 'user_id', 'User ID:' );
 		$field->setDefaultValue( $this->user_id );
 
-		$form->addField( $field );
+		$this->addFormField( $field );
 	}
 
 	public function generateWhere(): void
@@ -56,5 +50,9 @@ class Listing_Filter_User extends DataListing_Filter {
 			] );
 		}
 	}
-
+	
+	public function isActive(): bool
+	{
+		return (bool)$this->user_id;
+	}
 }

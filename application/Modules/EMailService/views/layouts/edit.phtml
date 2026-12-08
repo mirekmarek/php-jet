@@ -1,0 +1,36 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+namespace JetApplicationModule\EMailService;
+
+use Jet\Form;
+use Jet\MVC_View;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View $this
+ * @var EMailLayout $item
+ * @var Form $form
+ */
+$form = $this->getRaw( 'form' );
+$item = $this->getRaw( 'item' );
+
+$form->field( 'layout_txt' )->input()->addCustomCssStyle("height:400px");
+?>
+
+<?= $form->start() ?>
+<div class="toolbar" id="main-toolbar">
+	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
+</div>
+
+<div class="main-col">
+	<?= $form->field( 'internal_name' ) ?>
+	<?= $form->field( 'internal_description' ) ?>
+	<?= $form->field( 'layout_txt' ) ?>
+	<?= $form->field( 'layout_html' ) ?>
+</div>
+<?= $form->end() ?>

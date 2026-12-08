@@ -176,11 +176,11 @@ class DataModel_Definition_Property
 	}
 
 	/**
-	 * @param DataModel_Class $class
+	 * @param DataModel_ClassMetaInfo $class
 	 *
 	 * @return DataModel_Definition_Property_Interface[]
 	 */
-	public static function catchCreateForm( DataModel_Class $class ): array
+	public static function catchCreateForm( DataModel_ClassMetaInfo $class ): array
 	{
 		$new_properties = [];
 

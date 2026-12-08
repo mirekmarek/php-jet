@@ -50,4 +50,18 @@ class Application_Service_Admin
 	{
 		return static::getList()->get( Application_Service_Admin_Logger::class );
 	}
+	
+	public static function UI() : Application_Module|Application_Service_Admin_UI
+	{
+		return static::getList()->get( Application_Service_Admin_UI::class );
+	}
+	
+	
+	public static function DataListingUI() : Application_Service_Admin_DataListingUI
+	{
+		/** @noinspection PhpIncompatibleReturnTypeInspection */
+		/** @phpstan-ignore return.type */
+		return static::getList()->get( Application_Service_Admin_DataListingUI::class );
+	}
+	
 }

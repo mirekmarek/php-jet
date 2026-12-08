@@ -7,20 +7,13 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Filter_DateTimeInterval;
+use JetApplication\Admin_CRUD_Listing_Filter_DateTimeInterval;
 
-/**
- *
- */
-class Listing_Filter_DateTime extends DataListing_Filter_DateTimeInterval {
+class Listing_Filter_DateTime extends Admin_CRUD_Listing_Filter_DateTimeInterval {
 	
 	public const KEY = 'date_time';
-	
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
+	protected string $title = 'Date range';
+
 	
 	public function generateWhere(): void
 	{
@@ -36,5 +29,4 @@ class Listing_Filter_DateTime extends DataListing_Filter_DateTimeInterval {
 			] );
 		}
 	}
-	
 }

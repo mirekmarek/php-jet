@@ -8,242 +8,66 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Users;
 
-use Jet\Factory_MVC;
-use Jet\Logger;
+use Jet\MVC_Controller_Router_Interface;
 use JetApplicationModule\Web\Auth\Entity\Visitor;
 
-use Jet\MVC_Controller_Router_AddEditDelete;
-use Jet\MVC_Controller_Default;
-use Jet\UI_messages;
-use Jet\Http_Headers;
-use Jet\Http_Request;
-use Jet\Tr;
-use Jet\Navigation_Breadcrumb;
+use Jet\DataListing;
 
-/**
- *
- */
-class Controller_Main extends MVC_Controller_Default
+use JetApplication\Admin_CRUD_Controller;
+use JetApplication\Admin_CRUD_Entity_Interface;
+
+
+class Controller_Main extends Admin_CRUD_Controller
 {
+	protected string $created_log_event = 'visitor_created';
+	protected string $created_log_message = 'Visitor created';
+	protected string $created_ui_message = 'User <b>%TITLE%</b> has been created';
 	
-	protected ?MVC_Controller_Router_AddEditDelete $router = null;
+	protected string $updated_log_event = 'visitor_updated';
+	protected string $updated_log_message = 'Visitor updated';
+	protected string $updated_ui_message = 'User <b>%TITLE%</b> has been updated';
 	
-	protected ?Visitor $user = null;
+	protected string $deleted_log_event = 'visitor_deleted';
+	protected string $deleted_log_message = 'Visitor deleted';
+	protected string $deleted_ui_message = 'User <b>%TITLE%</b> has been deleted';
 	
-	protected ?Listing $listing = null;
-
-	public function getControllerRouter(): MVC_Controller_Router_AddEditDelete
+	protected string $edit_navigation_title = 'Edit User <b>%TITLE%</b>';
+	protected string $view_navigation_title = 'User detail <b>%TITLE%</b>';
+	
+	public function getControllerRouter(): MVC_Controller_Router_Interface
 	{
-		if( !$this->router ) {
-			$this->router = new MVC_Controller_Router_AddEditDelete(
-				controller: $this,
-				item_catcher: function( $id ) : bool {
-					return (bool)($this->user = Visitor::get( (int)$id ));
-				},
-				actions_map: [
-					'listing' => Main::ACTION_GET,
-					'view'    => Main::ACTION_GET,
-					'add'     => Main::ACTION_ADD,
-					'edit'    => Main::ACTION_UPDATE,
-					'delete'  => Main::ACTION_DELETE,
-				]
-			);
-
-			$this->router->addAction( 'reset_password', Main::ACTION_UPDATE )
-				->setResolver( function() {
-					return false;
-				} )
-				->setURICreator( function( $id ) {
-					return Http_Request::currentURI( [
-						'id' => $id,
-						'action' => 'reset_password'
-					] );
-				} );
-			
-			foreach($this->getListing()->getOperations() as $operation) {
-				$this->router->addAction( 'bulk_operation_'.$operation->getKey(), Main::ACTION_UPDATE  )
-					->setResolver(function() use ($operation) {
-						return Http_Request::GET()->getString( 'bulk_operation' ) == $operation->getKey();
-					})
-					->setURICreator( function() use ($operation) {
-						return Http_Request::currentURI( [
-							'bulk_operation' => $operation->getKey()
-						] );
-					} );
-			}
-			
+		if(!$this->router) {
+			$this->router = parent::getControllerRouter();
+			$this->router->getAction('add')->setAuthorizer(function() { return false; });
 		}
-
+		
 		return $this->router;
+
 	}
 	
-	protected function getListing() : Listing
+	protected function listingFactory(): DataListing
 	{
-		if(!$this->listing) {
-			$column_view = Factory_MVC::getViewInstance( $this->view->getScriptsDir().'list/column/' );
-			$column_view->setController( $this );
-			$filter_view = Factory_MVC::getViewInstance( $this->view->getScriptsDir().'list/filter/' );
-			$filter_view->setController( $this );
-			
-			$this->listing = new Listing(
-				column_view: $column_view,
-				filter_view: $filter_view
-			);
-		}
-		
-		return $this->listing;
+		return new Listing();
 	}
 	
-	public function listing_Action(): void
+	protected function newItemFactory(): Admin_CRUD_Entity_Interface
 	{
-		$listing = $this->getListing();
-		$listing->handle();
-		
-		$this->view->setVar( 'listing', $listing );
-		
-		$this->output( 'list' );
+		return new Visitor();
 	}
 	
-	protected function handleListingOnDetail() : void
+	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
 	{
-		$listing = $this->getListing();
-		$listing->handle();
-		
-		$list_uri = $listing->getURI();
-		Navigation_Breadcrumb::getItems()[1]->setURL( $list_uri );
-		$this->view->setVar( 'list_url', $list_uri );
+		return Visitor::get( (string)$id );
 	}
 	
-	/**
-	 *
-	 */
-	public function edit_Action(): void
+	protected function getActionToACLMap(): array
 	{
-		$this->handleListingOnDetail();
-		$user = $this->user;
-		
-		Navigation_Breadcrumb::addURL( Tr::_( 'Edit user account <b>%USERNAME%</b>', ['USERNAME' => $user->getUsername()] ) );
-
-		$form = $user->getEditForm();
-
-		if( $user->catchEditForm() ) {
-
-			$user->save();
-
-			Logger::success(
-				event: 'visitor_user_updated',
-				event_message: 'User updated',
-				context_object_id: $user->getId(),
-				context_object_name: $user->getUsername(),
-				context_object_data: $user
-			);
-
-			UI_messages::success(
-				Tr::_( 'User <b>%USERNAME%</b> has been updated', ['USERNAME' => $user->getUsername()] )
-			);
-
-			Http_Headers::reload();
-		}
-
-		$this->view->setVar( 'form', $form );
-		$this->view->setVar( 'user', $user );
-
-		$this->output( 'edit' );
-
+		return [
+			'listing' => Main::ACTION_GET,
+			'view'    => Main::ACTION_GET,
+			'add'     => '',
+			'edit'    => Main::ACTION_UPDATE,
+			'delete'  => Main::ACTION_DELETE,
+		];
 	}
-
-	/**
-	 *
-	 */
-	public function view_Action(): void
-	{
-		$this->handleListingOnDetail();
-		$user = $this->user;
-		
-		Navigation_Breadcrumb::addURL(
-			Tr::_( 'User account detail <b>%USERNAME%</b>', ['USERNAME' => $user->getUsername()] )
-		);
-
-		$form = $user->getEditForm();
-
-		$form->setIsReadonly();
-
-		$this->view->setVar( 'form', $form );
-		$this->view->setVar( 'user', $user );
-
-		$this->output( 'edit' );
-
-	}
-
-	/**
-	 *
-	 */
-	public function delete_Action(): void
-	{
-		$this->handleListingOnDetail();
-		
-		$user = $this->user;
-		
-		Navigation_Breadcrumb::addURL(
-			Tr::_( 'Delete user account <b>%USERNAME%</b>', ['USERNAME' => $user->getUsername()] )
-		);
-
-		if( Http_Request::POST()->getString( 'delete' ) == 'yes' ) {
-			$user->delete();
-
-			Logger::success(
-				event: 'visitor_user_deleted',
-				event_message: 'User deleted',
-				context_object_id: $user->getId(),
-				context_object_name: $user->getUsername(),
-				context_object_data: $user
-			);
-
-			UI_messages::info(
-				Tr::_( 'User <b>%USERNAME%</b> has been deleted', ['USERNAME' => $user->getUsername()] )
-			);
-
-			Http_Headers::reload( [], [
-				'action',
-				'id'
-			] );
-		}
-
-
-		$this->view->setVar( 'user', $user );
-
-		$this->output( 'delete-confirm' );
-	}
-	
-	public function bulk_operation_block_Action() : void
-	{
-		$listing = $this->getListing();
-		$listing->handle();
-		$listing->operation( Listing_Operation_Block::KEY )->perform();
-		
-		UI_messages::info(
-			Tr::_( 'The filtered users have been blocked' )
-		);
-		
-		
-		Http_Headers::reload( unset_GET_params: [
-			'bulk_operation'
-		] );
-	}
-	
-	public function bulk_operation_unblock_Action() : void
-	{
-		$listing = $this->getListing();
-		$listing->handle();
-		$listing->operation( Listing_Operation_Unblock::KEY )->perform();
-		
-		UI_messages::info(
-			Tr::_( 'The filtered users have been unblocked' )
-		);
-		
-		Http_Headers::reload( unset_GET_params: [
-			'bulk_operation'
-		] );
-	}
-	
 }

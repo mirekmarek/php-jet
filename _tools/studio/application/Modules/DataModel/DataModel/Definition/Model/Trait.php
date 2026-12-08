@@ -26,6 +26,7 @@ use JetStudio\ClassCreator_Class;
 use JetStudio\ClassCreator_UseClass;
 use JetStudio\ClassParser;
 use JetStudio\JetStudio;
+use Throwable;
 
 /**
  */
@@ -33,9 +34,9 @@ trait DataModel_Definition_Model_Trait
 {
 
 	/**
-	 * @var ?DataModel_Class
+	 * @var ?DataModel_ClassMetaInfo
 	 */
-	protected ?DataModel_Class $_class = null;
+	protected ?DataModel_ClassMetaInfo $_class_meta_info = null;
 
 	/**
 	 * @var bool
@@ -77,31 +78,31 @@ trait DataModel_Definition_Model_Trait
 
 
 	/**
-	 * @return DataModel_Class
+	 * @return DataModel_ClassMetaInfo
 	 */
-	public function getClass(): DataModel_Class
+	public function getClassMetainfo(): DataModel_ClassMetaInfo
 	{
-		return $this->_class;
+		return $this->_class_meta_info;
 	}
 
 	/**
-	 * @param DataModel_Class $_class
+	 * @param DataModel_ClassMetaInfo $_class_meta_info
 	 */
-	public function setClass( DataModel_Class $_class ): void
+	public function setClassMetainfo( DataModel_ClassMetaInfo $_class_meta_info ): void
 	{
-		$this->_class = $_class;
+		$this->_class_meta_info = $_class_meta_info;
 
-		$this->_is_abstract = $_class->isAbstract();
-		$this->_extends = $_class->getExtends();
-		$this->_implements = $_class->getImplements();
+		$this->_is_abstract = $_class_meta_info->isAbstract();
+		$this->_extends = $_class_meta_info->getExtends();
+		$this->_implements = $_class_meta_info->getImplements();
 
-		$this->class_name = $_class->getFullClassName();
+		$this->class_name = $_class_meta_info->getFullClassName();
 
 		foreach( $this->properties as $property ) {
 			/**
 			 * @var DataModel_Definition_Property_Interface $property
 			 */
-			$property->setClass( $_class );
+			$property->setClassMetaInfo( $_class_meta_info );
 		}
 	}
 
@@ -143,8 +144,8 @@ trait DataModel_Definition_Model_Trait
 				/*
 				get_class($this)!=get_class($e_model) ||
 				*/
-				$e_class->getFullClassName() == $this->_class->getFullClassName() ||
-				$e_class->isDescendantOf( $this->_class )
+				$e_class->getFullClassName() == $this->_class_meta_info->getFullClassName() ||
+				$e_class->isDescendantOf( $this->_class_meta_info )
 			) {
 				continue;
 			}
@@ -202,22 +203,19 @@ trait DataModel_Definition_Model_Trait
 	
 	
 	/**
-	 * @param bool $non_existing_class
 	 * @return ClassCreator_Class|null
 	 */
-	public function createClass( bool $non_existing_class=false ): ClassCreator_Class|null
+	public function createClass(): ClassCreator_Class|null
 	{
 		if( !$this->class ) {
-			$class = $this->createClass_initClass();
+			$this->createClass_initClass();
 
-			$this->createClass_main( $class );
-			$this->createClass_ID( $class );
-			$this->createClass_customKeys( $class );
-			$this->createClass_externalRelations( $class );
-			$this->createClass_properties( $class );
-			$this->createClass_methods( $class, $non_existing_class );
-
-			$this->class = $class;
+			$this->createClass_main();
+			$this->createClass_ID();
+			$this->createClass_customKeys();
+			$this->createClass_externalRelations();
+			$this->createClass_properties();
+			$this->createClass_methods();
 		}
 
 
@@ -253,11 +251,10 @@ trait DataModel_Definition_Model_Trait
 	}
 
 
-	/**
-	 * @param ClassCreator_Class $class
-	 */
-	public function createClass_main( ClassCreator_Class $class ): void
+	public function createClass_main(): void
 	{
+		$class = $this->class;
+		
 		$class->setAttribute( 'DataModel_Definition', 'name', $this->getModelName() );
 
 		if( $this->getDatabaseTableName() ) {
@@ -267,66 +264,54 @@ trait DataModel_Definition_Model_Trait
 		}
 	}
 
-	/**
-	 * @param ClassCreator_Class $class
-	 */
-	public function createClass_ID( ClassCreator_Class $class ): void
+	public function createClass_ID(): void
 	{
 		if( $this->getIDControllerDefinition() ) {
-			$this->getIDControllerDefinition()->createClass_IdDefinition( $class );
+			$this->getIDControllerDefinition()->createClass_IdDefinition( $this->class );
 		}
 	}
 
-	/**
-	 * @param ClassCreator_Class $class
-	 */
-	public function createClass_customKeys( ClassCreator_Class $class ): void
+	public function createClass_customKeys(): void
 	{
 		$keys = [];
 		foreach( $this->getCustomKeys() as $key ) {
-			$keys[] = $key->createClass_getAsAttribute( $class );
+			$keys[] = $key->createClass_getAsAttribute( $this->class );
 		}
 
 		if( $keys ) {
 			if( count( $keys ) == 1 ) {
-				$class->setAttribute( 'DataModel_Definition', 'key', $keys[0] );
+				$this->class->setAttribute( 'DataModel_Definition', 'key', $keys[0] );
 			} else {
-				$class->setAttribute( 'DataModel_Definition', 'keys', $keys );
+				$this->class->setAttribute( 'DataModel_Definition', 'keys', $keys );
 			}
 		}
 
 	}
 
 
-	/**
-	 * @param ClassCreator_Class $class
-	 */
-	public function createClass_externalRelations( ClassCreator_Class $class ): void
+	public function createClass_externalRelations(): void
 	{
 		$relations = [];
 		foreach( $this->getExternalRelations() as $relation ) {
-			$relations[] = $relation->createClass_getAsAttribute( $class );
+			$relations[] = $relation->createClass_getAsAttribute( $this->class );
 		}
 
 		if( $relations ) {
 			if( count( $relations ) == 1 ) {
-				$class->setAttribute( 'DataModel_Definition', 'relation', $relations[0] );
+				$this->class->setAttribute( 'DataModel_Definition', 'relation', $relations[0] );
 			} else {
-				$class->setAttribute( 'DataModel_Definition', 'relations', $relations );
+				$this->class->setAttribute( 'DataModel_Definition', 'relations', $relations );
 			}
 		}
 
 	}
 
 
-	/**
-	 * @param ClassCreator_Class $class
-	 */
-	public function createClass_properties( ClassCreator_Class $class ): void
+	public function createClass_properties(): void
 	{
-		$model = $this;
+		$class = $this->class;
 
-		foreach( $model->getProperties() as $property ) {
+		foreach( $this->getProperties() as $property ) {
 			if(
 				$property->isInherited() &&
 				!$property->isOverload()
@@ -342,12 +327,10 @@ trait DataModel_Definition_Model_Trait
 		}
 	}
 
-	/**
-	 * @param ClassCreator_Class $class
-	 * @param bool $non_existing_class
-	 */
-	public function createClass_methods( ClassCreator_Class $class, bool $non_existing_class ): void
+	public function createClass_methods(): void
 	{
+		$class = $this->class;
+		
 		foreach( $this->getProperties() as $property ) {
 			if(
 				$property->isInherited() &&
@@ -363,10 +346,7 @@ trait DataModel_Definition_Model_Trait
 			$id_controller_definition->createClassMethods( $class );
 		}
 	}
-
-	/**
-	 *
-	 */
+	
 	public function prepare(): void
 	{
 		if( !$this->database_table_name ) {
@@ -625,7 +605,7 @@ trait DataModel_Definition_Model_Trait
 		if( $this->external_relations === null ) {
 			$this->external_relations = [];
 
-			if( !$this->_class->isIsNew() ) {
+			if( !$this->_class_meta_info->isIsNew() ) {
 				$class = $this->class_name;
 
 				$relations_definitions_data = $this->class_arguments['relations'] ?? [];
@@ -748,7 +728,7 @@ trait DataModel_Definition_Model_Trait
 		if( $this->custom_keys === null ) {
 			$this->custom_keys = [];
 
-			if( !$this->_class->isIsNew() ) {
+			if( !$this->_class_meta_info->isIsNew() ) {
 				$keys_definition_data = $this->class_arguments['keys'] ?? [];
 
 				foreach( $keys_definition_data as $kd ) {
@@ -841,7 +821,7 @@ trait DataModel_Definition_Model_Trait
 	 */
 	public function getClassPath(): string
 	{
-		return $this->_class->getScriptPath();
+		return $this->_class_meta_info->getScriptPath();
 	}
 
 	/**
@@ -858,7 +838,7 @@ trait DataModel_Definition_Model_Trait
 				return false;
 			}
 
-			$script = IO_File::read( $this->_class->getScriptPath() );
+			$script = IO_File::read( $this->_class_meta_info->getScriptPath() );
 
 			$parser = new ClassParser( $script );
 
@@ -869,7 +849,7 @@ trait DataModel_Definition_Model_Trait
 			$parser->actualize_setUse( $class->getUse() );
 
 			IO_File::write(
-				$this->_class->getScriptPath(),
+				$this->_class_meta_info->getScriptPath(),
 				$parser->toString()
 			);
 
@@ -893,14 +873,14 @@ trait DataModel_Definition_Model_Trait
 	{
 		$ok = true;
 		try {
-			$class = $this->createClass( true );
+			$class = $this->createClass();
 
 			if( $class->getErrors() ) {
 				throw new DataModel_Exception( implode( '', $class->getErrors() ) );
 			}
 
 			IO_File::write(
-				$this->_class->getScriptPath(),
+				$this->_class_meta_info->getScriptPath(),
 				'<?php' . PHP_EOL . $class->toString()
 			);
 
@@ -927,7 +907,7 @@ trait DataModel_Definition_Model_Trait
 			}
 
 
-		} catch( Exception $e ) {
+		} catch( Throwable $e ) {
 			$ok = false;
 			JetStudio::handleError( $e );
 		}
@@ -1153,15 +1133,15 @@ trait DataModel_Definition_Model_Trait
 	/**
 	 * @param Form $form
 	 *
-	 * @return DataModel_Class
+	 * @return DataModel_ClassMetaInfo
 	 */
-	public static function catchCreateForm_createClass( Form $form ): DataModel_Class
+	public static function catchCreateForm_createClassMetaInfo( Form $form ): DataModel_ClassMetaInfo
 	{
 		$namespace = $form->field( 'namespace' )->getValue();
 		$class_name = $form->field( 'class_name' )->getValue();
 		$script_path = $form->field( 'script_path' )->getValue();
 
-		$class = new DataModel_Class(
+		$class = new DataModel_ClassMetaInfo(
 			$script_path,
 			$namespace,
 			$class_name

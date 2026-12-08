@@ -1,0 +1,51 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\UI;
+
+use Jet\UI_button;
+
+use Jet\Http_Request;
+use Jet\UI;
+use Jet\MVC_View;
+use Jet\Tr;
+use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Application_Service_Admin_DataListingUI;
+
+/**
+ * @var MVC_View $this
+ * @var Admin_CRUD_Entity_Interface $item
+ * @var Application_Service_Admin_DataListingUI $listing_ui
+ */
+$item = $this->getRaw( 'item' );
+$listing_ui = $this->getRaw('listing_ui');
+?>
+
+<div class="col d-flex justify-content-center">
+	
+	<div class="card" style="margin-top:50px;">
+		<div class="card-body">
+			<p>
+				<?= Tr::_( 'Do you really want to delete this item?' ); ?>
+				<br/>
+				<a href="<?= $listing_ui->getListing()->getItemOperator()->getEditURL( $item->getId() ); ?>"
+				   style="font-weight: bolder;font-size: 20px;"><?= $item->getTitle()?></a>
+			</p>
+			
+			<div style="display: inline-block;width: 50%">
+				<?= UI::button_goBack()->setUrl( $listing_ui->getListing()->getURI() ) ?>
+			</div>
+			<div style="display: inline-block;width: 45%;text-align: right">
+				<form action="<?= Http_Request::currentURI() ?>" method="post">
+					<input type="hidden" name="delete" value="yes">
+					<?= UI::button_delete()->setType( UI_button::TYPE_SUBMIT ) ?>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

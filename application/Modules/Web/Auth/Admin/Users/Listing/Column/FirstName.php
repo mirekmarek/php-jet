@@ -7,21 +7,19 @@
  */
 namespace JetApplicationModule\Web\Auth\Admin\Users;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplicationModule\Web\Auth\Entity\Visitor;
 
-class Listing_Column_FirstName extends DataListing_Column
+use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
+
+class Listing_Column_FirstName extends Admin_CRUD_Listing_Column_StandardLink
 {
 	public const KEY = 'first_name';
+	protected string $title = 'First name';
 	
-	public function getKey(): string
+	
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Visitor $item */
+		return $item->getFirstName();
 	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('First name');
-	}
-	
 }

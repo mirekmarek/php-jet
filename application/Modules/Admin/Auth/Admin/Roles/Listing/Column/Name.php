@@ -7,21 +7,17 @@
  */
 namespace JetApplicationModule\Admin\Auth\Admin\Roles;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
+use JetApplicationModule\Admin\Auth\Entity\Role;
 
-class Listing_Column_Name extends DataListing_Column
+class Listing_Column_Name extends Admin_CRUD_Listing_Column_StandardLink
 {
 	public const KEY = 'name';
+	protected string $title = 'Name';
 	
-	public function getKey(): string
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Role $item */
+		return $item->getName();
 	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('Name');
-	}
-	
 }

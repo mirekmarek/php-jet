@@ -7,24 +7,19 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Filter;
 use Jet\Form;
 use Jet\Form_Field_Input;
 use Jet\Http_Request;
+use JetApplication\Admin_CRUD_Listing_Filter_Common;
 
 /**
  *
  */
-class Listing_Filter_ContextObject extends DataListing_Filter {
+class Listing_Filter_ContextObject extends Admin_CRUD_Listing_Filter_Common {
 
 	public const KEY = 'context_object';
 
 	protected string $context_object_id = '';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
 	public function catchParams(): void
 	{
@@ -43,7 +38,7 @@ class Listing_Filter_ContextObject extends DataListing_Filter {
 		$field = new Form_Field_Input( 'context_object_id', 'Context object ID:' );
 		$field->setDefaultValue( $this->context_object_id );
 
-		$form->addField( $field );
+		$this->addFormField( $field );
 	}
 
 	public function generateWhere(): void
@@ -53,5 +48,10 @@ class Listing_Filter_ContextObject extends DataListing_Filter {
 				'context_object_id' => $this->context_object_id,
 			] );
 		}
+	}
+	
+	public function isActive(): bool
+	{
+		return $this->context_object_id!=='';
 	}
 }

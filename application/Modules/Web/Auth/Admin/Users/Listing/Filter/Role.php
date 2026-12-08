@@ -8,21 +8,15 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Users;
 
-use Jet\DataListing_Filter_OptionSelect;
 use Jet\Form_Field_Select;
 use Jet\Tr;
-
+use JetApplication\Admin_CRUD_Listing_Filter_OptionSelect;
 use JetApplicationModule\Web\Auth\Entity\Role;
 
 
-class Listing_Filter_Role extends DataListing_Filter_OptionSelect {
-	
+class Listing_Filter_Role extends Admin_CRUD_Listing_Filter_OptionSelect {
+
 	public const KEY = 'role';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
 	public function getParamName() : string
 	{
@@ -37,13 +31,13 @@ class Listing_Filter_Role extends DataListing_Filter_OptionSelect {
 	protected function setFieldSelectOptions( Form_Field_Select $field ) : void
 	{
 		$options = [0 => Tr::_( '- all -' )];
-		
+
 		foreach( Role::getList() as $role ) {
 			$options[$role->getId()] = $role->getName();
 		}
 		$field->setSelectOptions( $options );
 	}
-	
+
 	public function generateWhere(): void
 	{
 		if( $this->selected_value ) {

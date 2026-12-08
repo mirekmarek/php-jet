@@ -8,30 +8,22 @@
 
 namespace JetApplicationModule\REST\Auth\Admin\Users;
 
-use Jet\DataListing_Operation;
 use Jet\Logger;
-use Jet\Tr;
 
+use Jet\UI_button;
+use JetApplication\Admin_CRUD_Listing_Operation_Common;
 use JetApplicationModule\REST\Auth\Entity\APIUser;
 
-class Listing_Operation_Block extends DataListing_Operation
+class Listing_Operation_Block extends Admin_CRUD_Listing_Operation_Common
 {
 	public const KEY = 'block';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('Block filtered users');
-	}
+	protected string $title = 'Block users';
+	protected string $button_label = 'Block users';
+	protected string $button_class = UI_button::CLASS_DANGER;
 	
 	public function perform(): void
 	{
-		$ids = $this->listing->getAllIds();
-		foreach($ids as $id) {
+		foreach( $this->getPefrormIds() as $id) {
 			$user = APIUser::get( $id );
 			if(
 				!$user ||
@@ -45,8 +37,8 @@ class Listing_Operation_Block extends DataListing_Operation
 			$user->save();
 			
 			Logger::success(
-				event: 'rest_client_blocked',
-				event_message: 'REST client '.$user->getUsername().' ('.$user->getId().') has been blocked',
+				event: 'api_user_blocked',
+				event_message: 'User '.$user->getUsername().' ('.$user->getId().') has been blocked',
 				context_object_id: $user->getId(),
 				context_object_name: $user->getUsername()
 			);

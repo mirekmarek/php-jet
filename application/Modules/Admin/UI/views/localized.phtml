@@ -1,0 +1,54 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\UI;
+
+use Closure;
+use Jet\Locale;
+use Jet\MVC_View;
+use Jet\UI;
+
+/**
+ * @var MVC_View $this
+ * @var array<Locale> $locales
+ * @var ?Locale $selected_locale
+ * @var Closure $localized_data_renderer
+ */
+
+$locales = $this->getRaw('locales');
+$localizedDataRenderer = $this->getRaw('localized_data_renderer');
+$selected_locale = $this->getRaw('selected_locale');
+
+$_tabs = [];
+foreach($locales as $locale) {
+	$_tabs[$locale->toString()] = UI::flag($locale).' '.$locale->getName();
+}
+
+$tabs = UI::tabsJS( uniqid(), $_tabs, $selected_locale?->toString()??'' );
+
+echo $tabs->start();
+foreach($locales as $locale) {
+	$tab = $tabs->getTab($locale->toString());
+	echo $tab->content()->start();
+	echo $localizedDataRenderer( $locale );
+	echo $tab->content()->end();
+}
+echo $tabs->end();
+
+/*
+foreach($locales as $locale):
+	?>
+	<fieldset>
+		<legend><?= UI::flag( $locale ) ?>&nbsp;<?= $locale->getName() ?></legend>
+		
+		<?=$localizedDataRenderer( $locale );?>
+	</fieldset>
+
+	<?php
+endforeach;
+*/

@@ -5,6 +5,10 @@ use RuntimeException;
 
 abstract class DataListing_Export_CSV extends DataListing_Export
 {
+	public const KEY = 'CSV';
+	
+	protected string $title = 'CSV';
+	
 	abstract protected function generateFileName(  ) : string;
 	
 	/**

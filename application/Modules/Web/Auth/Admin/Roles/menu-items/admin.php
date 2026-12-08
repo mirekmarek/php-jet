@@ -1,9 +1,10 @@
-<?php return [
+<?php
+return [
 	'system' => [
 		'visitor_roles' => [
-			'page_id' => 'visitors-roles',
-			'index'   => 101,
+			'index' => 101,
 			'separator_after' => true,
+			'page_id' => 'visitors-roles',
 		],
 	],
 ];

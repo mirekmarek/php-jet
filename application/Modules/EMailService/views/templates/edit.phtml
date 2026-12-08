@@ -1,0 +1,153 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+namespace JetApplicationModule\EMailService;
+
+use Jet\EMail_Template;
+use Jet\MVC_View;
+use Jet\Form;
+use Jet\Tr;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View $this
+ * @var Form $form
+ * @var EMailTemplateText $item
+ * @var EMail_Template $template
+ */
+
+$form = $this->getRaw( 'form' );
+
+$item = $this->getRaw('item');
+
+$template = $item->getTemplateInstance();
+
+
+
+$form->field( 'body_txt' )->input()->addCustomCssStyle("height:400px");
+?>
+
+<style>
+	.param {
+		padding: 20px 30px;
+	}
+</style>
+
+<?= $form->start(); ?>
+
+<div class="toolbar" id="main-toolbar">
+	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
+</div>
+
+<div id="main-col" style="display: grid;grid-template-columns: 2fr 1fr;gap:20px;">
+	<div>
+		
+		<?= $form->field( 'is_active' ) ?>
+		<?= $form->field( 'internal_name' ) ?>
+		<?= $form->field( 'internal_description' ) ?>
+		<?= $form->field( 'sender_email' ) ?>
+		<?= $form->field( 'sender_name' ) ?>
+		<?= $form->field( 'subject' ) ?>
+		<?= $form->field( 'layout_id' ) ?>
+		<?= $form->field( 'body_txt' ) ?>
+		<?= $form->field( 'body_html' ) ?>
+		
+		<br><br><br><br><br><br><br>
+	</div>
+	<div>
+		<?php if($template): ?>
+
+			<?php if($template->getConditions()): ?>
+				<div class="card">
+					<div class="card-header"><?=Tr::_('Conditions')?></div>
+					<div class="card-body">
+						<?php foreach($template->getConditions() as $p): ?>
+							<div>
+								<b><?=$p->getInstructionTemplate()?></b>
+							</div>
+							<div>
+								<?=$p->getDescription()?>
+							</div>
+							<hr>
+						<?php endforeach; ?>
+					
+					</div>
+				</div>
+				<br>
+			<?php endif; ?>
+			
+			<?php if($template->getProperties()): ?>
+				<div class="card">
+					<div class="card-header"><?=Tr::_('Properties')?></div>
+					<div class="card-body">
+						<?php foreach($template->getProperties() as $p): ?>
+							<div>
+								<b><?=$p->getInstructionTemplate()?></b>
+							</div>
+							<div>
+								<?=$p->getDescription()?>
+							</div>
+							<hr>
+						<?php endforeach; ?>
+					
+					</div>
+				</div>
+				<br>
+			<?php endif; ?>
+			
+			<?php if($template->getBlocks()): ?>
+				<div class="card">
+					<div class="card-header"><?=Tr::_('Blocks')?></div>
+					<div class="card-body">
+						<?php foreach($template->getBlocks() as $b): ?>
+							<div>
+								<b><?=$b->getInstructionTemplate()?></b>
+							</div>
+							<div>
+								<?=$b->getDescription()?>
+							</div>
+							<div class="param">
+								<i><?=Tr::_('Block properties:')?></i><br><br>
+								
+								<?php foreach($b->getProperties() as $p): ?>
+									<div>
+										<b><?=$p->getInstructionTemplate()?></b>
+									</div>
+									<div>
+										<?=$p->getDescription()?>
+									</div>
+								<?php endforeach; ?>
+							</div>
+							
+							<?php if($b->getConditions()): ?>
+								<div class="param">
+									<i><?=Tr::_('Block conditions:')?></i><br><br>
+									
+									<?php foreach($b->getConditions() as $p): ?>
+										<div>
+											<b><?=$p->getInstructionTemplate()?></b>
+										</div>
+										<div>
+											<?=$p->getDescription()?>
+										</div>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							
+							
+							<hr>
+						<?php endforeach; ?>
+					
+					</div>
+				</div>
+			<?php endif; ?>
+		
+        <?php endif; ?>
+		
+	</div>
+</div>
+<?= $form->end(); ?>

@@ -27,11 +27,25 @@ trait DataListing_Traits_Columns
 		return $this->columns;
 	}
 	
-	public function addColumn( DataListing_Column $column ) : void
+	public function addColumn( DataListing_Column $column, bool $prepend = false ) : void
 	{
 		$this->columns[$column->getKey()] = $column;
 		$column->setListing( $this );
-		$column->setIndex( count($this->columns) );
+		if(!$prepend) {
+			$column->setIndex( count($this->columns) );
+		} else {
+			$column->setIndex( -999 );
+			uasort( $this->columns, function( DataListing_Column $a, DataListing_Column $b ) {
+				return $a->getIndex()<=>$b->getIndex();
+			} );
+			
+			$i = 0;
+			foreach($this->columns as $column) {
+				$column->setIndex( $i );
+				$i++;
+			}
+			
+		}
 	}
 	
 	public function columnExists( string $column_key ) : bool

@@ -5,23 +5,21 @@
  * @license http://www.php-jet.net/license/license.txt
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
+
 namespace JetApplicationModule\REST\Auth\Admin\Roles;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
+use JetApplicationModule\REST\Auth\Entity\Role;
 
-class Listing_Column_ID extends DataListing_Column
+
+class Listing_Column_ID extends Admin_CRUD_Listing_Column_StandardLink
 {
 	public const KEY = 'id';
+	protected string $title = 'ID';
 	
-	public function getKey(): string
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Role $item */
+		return $item->getId();
 	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('ID');
-	}
-	
 }

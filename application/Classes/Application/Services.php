@@ -8,6 +8,7 @@
 namespace JetApplication;
 
 
+use Jet\EMail_Template;
 use Jet\MVC;
 use Jet\MVC_Base_Interface;
 use Jet\MVC_Router;
@@ -34,6 +35,9 @@ class Application_Services
 		SysConf_Jet_MVC::setUseModulePages( false );
 		
 		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
+		
+		/** @phpstan-ignore argument.type */
+		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
 		
 		SysServices::getManager()?->handleSysServices();
 		

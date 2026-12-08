@@ -8,6 +8,7 @@
 
 namespace JetApplication;
 
+use Jet\EMail_Template;
 use Jet\Logger;
 use Jet\MVC;
 use Jet\MVC_Base_Interface;
@@ -42,6 +43,10 @@ class Application_REST
 	{
 		/** @phpstan-ignore argument.type */
 		Logger::setLogger( Application_Service_REST::Logger() );
+		
+		/** @phpstan-ignore argument.type */
+		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
+		
 		/** @phpstan-ignore argument.type */
 		Auth::setController( Application_Service_REST::AuthController() );
 	}

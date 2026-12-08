@@ -2,7 +2,7 @@
 return [
 	'Sign up' => 'Zaregistrujte se',
 	'Please enter username' => 'Zadejte prosím uživatelské jméno',
-	'Sorry, but username %USERNAME% is registered.' => 'Lituji, ale uživatelské jméno %USERNAME% je zaregistrováno.',
+	'Sorry, but username %TITLE% is registered.' => 'Lituji, ale uživatelské jméno %TITLE% je zaregistrováno.',
 	'Please enter e-mail address' => 'Zadejte prosím e-mailovou adresu',
 	'Please enter password' => 'Zadejte prosím heslo',
 	'Please enter confirm password' => 'Zadejte prosím potvrzovací heslo',

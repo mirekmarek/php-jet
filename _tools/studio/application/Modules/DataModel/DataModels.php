@@ -49,9 +49,9 @@ class DataModels extends BaseObject
 
 
 	/**
-	 * @var DataModel_Class|null|bool
+	 * @var DataModel_ClassMetaInfo|null|bool
 	 */
-	protected static DataModel_Class|null|bool $current_class = null;
+	protected static DataModel_ClassMetaInfo|null|bool $current_class = null;
 
 	/**
 	 * @var DataModel_Definition_Property_Interface|\Jet\DataModel_Definition_Property|null|bool
@@ -70,7 +70,7 @@ class DataModels extends BaseObject
 
 
 	/**
-	 * @var DataModel_Class[]
+	 * @var DataModel_ClassMetaInfo[]
 	 */
 	protected static ?array $classes = null;
 
@@ -95,7 +95,7 @@ class DataModels extends BaseObject
 
 	/**
 	 * @param bool $reload
-	 * @return DataModel_Class[]
+	 * @return DataModel_ClassMetaInfo[]
 	 */
 	public static function load( bool $reload = false ): array
 	{
@@ -157,7 +157,7 @@ class DataModels extends BaseObject
 
 
 	/**
-	 * @return DataModel_Class[]
+	 * @return DataModel_ClassMetaInfo[]
 	 */
 	public static function getClasses(): array
 	{
@@ -200,9 +200,9 @@ class DataModels extends BaseObject
 	/**
 	 * @param string $name
 	 *
-	 * @return DataModel_Class|null
+	 * @return DataModel_ClassMetaInfo|null
 	 */
-	public static function getClass( string $name ): DataModel_Class|null
+	public static function getClass( string $name ): DataModel_ClassMetaInfo|null
 	{
 		static::load();
 
@@ -214,9 +214,9 @@ class DataModels extends BaseObject
 	}
 
 	/**
-	 * @return DataModel_Class|null|bool
+	 * @return DataModel_ClassMetaInfo|null|bool
 	 */
-	public static function getCurrentClass(): DataModel_Class|null|bool
+	public static function getCurrentClass(): DataModel_ClassMetaInfo|null|bool
 	{
 		if( static::$current_class === null ) {
 			$id = Http_Request::GET()->getString( 'class' );

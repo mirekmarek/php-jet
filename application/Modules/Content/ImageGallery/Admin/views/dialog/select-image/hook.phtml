@@ -12,7 +12,7 @@ use Jet\UI_dialog;
  * @var MVC_View $this
  */
 
-$dialog = UI::dialog( 'dialog_select_image', Tr::_( 'Select image' ), UI_dialog::SIZE_EXTRA_LARGE );
+//$dialog = UI::dialog( 'dialog_select_image', , UI_dialog::SIZE_EXTRA_LARGE );
 ?>
 <script type="text/javascript">
 	function dialogSelectImage_select( image ) {
@@ -22,11 +22,11 @@ $dialog = UI::dialog( 'dialog_select_image', Tr::_( 'Select image' ), UI_dialog:
 	const dialogSelectImage = {
 		open: function (onSelect) {
 			dialogSelectImage.onSelect = onSelect;
-			$('#dialog_select_image').modal('show');
+			document.getElementById('dialog_select_image').showModal();
 		},
 
 		close: function () {
-			$('#dialog_select_image').modal('hide');
+			document.getElementById('dialog_select_image').close();
 		},
 
 		select: function ( image ) {
@@ -54,12 +54,16 @@ $dialog = UI::dialog( 'dialog_select_image', Tr::_( 'Select image' ), UI_dialog:
 </script>
 
 
-<?= $dialog->start() ?>
-	<div style="display: inline-block;height: 500px;width: 100%">
-		<iframe
-				src="<?= MVC::getPage( 'dialog-select-image' )->getURLPath() ?>"
-				id="dialog_select_image_frame"
-				style="width: 100%;height: 500px;border: none;"
-		></iframe>
+
+<dialog style="border: 1px solid #c9c9c9;" id="dialog_select_image" >
+	<div style="justify-content:left;display: grid;grid-template-columns: 1fr auto;">
+		<div><h3><?=Tr::_( 'Select image' )?></h3></div>
+		<div><button onclick="dialogSelectImage.close();" style="background-color: transparent;border: none;font-size: 20px;">&times;</button></div>
+
 	</div>
-<?= $dialog->end() ?>
+	<iframe
+		src="<?= MVC::getPage( 'dialog-select-image' )->getURLPath() ?>"
+		id="dialog_select_image_frame"
+		style="width: 90vw;height: 85vh;border: none;"
+	></iframe>
+</dialog>

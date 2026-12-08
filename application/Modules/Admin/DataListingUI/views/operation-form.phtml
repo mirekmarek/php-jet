@@ -1,0 +1,39 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing_Operation;
+use Jet\Form_Renderer;
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ * @var DataListing_Operation $operation
+ */
+$operation = $this->getRaw('operation');
+
+$form = $operation->getForm();
+$form->renderer()->setDefaultLabelWidth([Form_Renderer::LJ_SIZE_MEDIUM=>2]);
+$form->renderer()->setDefaultFieldWidth([Form_Renderer::LJ_SIZE_MEDIUM=>10]);
+
+
+echo $form->start();
+
+foreach($form->getFields() as $field ) {
+	echo $field;
+}
+?>
+	<div class="row">
+		<div class="col-md-2"></div>
+		<div class="col-md-10">
+			<?=$this->getRaw('confimation_button')?>
+		</div>
+	</div>
+	<?php
+echo $form->end();

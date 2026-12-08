@@ -12,15 +12,35 @@ namespace Jet;
 /**
  *
  */
-abstract class DataListing_Column extends DataListing_ElementBase
+abstract class DataListing_Column extends DataListing_ElementBase_WithView
 {
+	protected string $view_relative_dir = 'list/column/';
+	protected string $title = '';
+	
 	protected bool $is_visible = true;
 	
 	protected int $index = 0;
 	
-	abstract public function getKey(): string;
+	protected function getListingView() : ?MVC_View
+	{
+		return $this->listing->getColumnView();
+	}
 	
-	abstract public function getTitle(): string;
+	protected function getView() : MVC_View
+	{
+		parent::getView();
+		$this->view->setVar('column', $this );
+		
+		return $this->view;
+	}
+
+	
+	public function getTitle(): string
+	{
+		return Tr::_($this->title);
+	}
+	
+	
 	
 	public function getIcon() : string
 	{
@@ -81,10 +101,8 @@ abstract class DataListing_Column extends DataListing_ElementBase
 	
 	public function render( mixed $item ) : string
 	{
-		$view = $this->listing->getColumnView();
+		$view = $this->getView();
 		$view->setVar('item', $item);
-		$view->setVar('listing', $this->listing );
-		$view->setVar('column', $this );
 		
 		return $view->render( $this->getKey() );
 	}

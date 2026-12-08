@@ -31,7 +31,7 @@ use JetStudio\JetStudio;
 trait DataModel_Definition_Property_Trait
 {
 
-	protected DataModel_Class $_class;
+	protected DataModel_ClassMetaInfo $_class_meta_info;
 	
 	/**
 	 * @var bool
@@ -54,23 +54,23 @@ trait DataModel_Definition_Property_Trait
 	protected ?Form $__edit_form = null;
 
 	/**
-	 * @var DataModel_Class $_class
+	 * @var DataModel_ClassMetaInfo $class_meta_info
 	 */
-	public function setClass( DataModel_Class $_class ): void
+	public function setClassMetaInfo( DataModel_ClassMetaInfo $class_meta_info ): void
 	{
-		$this->_class = $_class;
-		$reflection = $_class->getReflection();
+		$this->_class_meta_info = $class_meta_info;
+		$reflection = $class_meta_info->getReflection();
 
 		$property_reflection = $reflection->getProperty( $this->getName() );
 
 		$declaring_class_name = $property_reflection->getDeclaringClass()->getName();
-		if( $_class->getFullClassName() != $declaring_class_name ) {
+		if( $class_meta_info->getFullClassName() != $declaring_class_name ) {
 			$this->_is_inherited = true;
 			$this->_declaring_class_name = $declaring_class_name;
 			$this->_is_overload = false;
 		} else {
 
-			$declaring_class_name = $_class->getPropertyDeclaringClass( $this->getName() );
+			$declaring_class_name = $class_meta_info->getPropertyDeclaringClass( $this->getName() );
 			if( $declaring_class_name ) {
 				$this->_is_inherited = true;
 				$this->_declaring_class_name = $declaring_class_name;
@@ -583,11 +583,11 @@ trait DataModel_Definition_Property_Trait
 
 
 	/**
-	 * @param DataModel_Class $class
+	 * @param DataModel_ClassMetaInfo $class
 	 *
 	 * @return bool
 	 */
-	public function update( DataModel_Class $class ): bool
+	public function update( DataModel_ClassMetaInfo $class ): bool
 	{
 		$ok = true;
 		try {
@@ -628,11 +628,11 @@ trait DataModel_Definition_Property_Trait
 	}
 
 	/**
-	 * @param DataModel_Class $class
+	 * @param DataModel_ClassMetaInfo $class
 	 *
 	 * @return bool
 	 */
-	public function add( DataModel_Class $class ): bool
+	public function add( DataModel_ClassMetaInfo $class ): bool
 	{
 		$ok = true;
 		try {

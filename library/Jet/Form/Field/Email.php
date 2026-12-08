@@ -21,8 +21,9 @@ class Form_Field_Email extends Form_Field
 	 * @var array<string,string>
 	 */
 	protected array $error_messages = [
-		Form_Field::ERROR_CODE_EMPTY          => 'Please enter a value',
-		Form_Field::ERROR_CODE_INVALID_FORMAT => 'Invalid value',
+		Validator_Email::ERROR_CODE_EMPTY          => 'Please enter a value',
+		Validator_Email::ERROR_CODE_INVALID_FORMAT => 'Invalid value',
+		Validator_Email::ERROR_CODE_INVALID_DOMAIN => 'Invalid e-mail domain',
 	];
 
 }

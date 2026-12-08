@@ -7,26 +7,18 @@
  */
 namespace JetApplicationModule\Content\Articles\Admin;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use Jet\Data_DateTime;
+use JetApplication\Admin_CRUD_Listing_Column_DateTime;
+use JetApplicationModule\Content\Articles\Entity\Article;
 
-class Listing_Column_DateTime extends DataListing_Column
+class Listing_Column_DateTime extends Admin_CRUD_Listing_Column_DateTime
 {
 	public const KEY = 'date_time';
+	protected string $title = 'Date and time';
 	
-	public function getKey(): string
+	protected function getValue( mixed $item) : ?Data_DateTime
 	{
-		return static::KEY;
+		/** @var Article $item */
+		return $item->getDateTime();
 	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('Date and time');
-	}
-	
-	public function getDisallowSort(): bool
-	{
-		return true;
-	}
-	
 }

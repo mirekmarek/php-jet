@@ -21,9 +21,19 @@ trait DataListing_Traits_Operations
 	/**
 	 * @return DataListing_Operation[]
 	 */
-	public function getOperations() : array
+	public function getOperations( bool $only_those_that_can_be_handled=false  ) : array
 	{
-		return $this->operations;
+		if(!$only_those_that_can_be_handled) {
+			return $this->operations;
+		}
+		
+		$operations = [];
+		foreach($this->operations as $k=>$operation) {
+			if($operation->canBeHandled()) {
+				$operations[$k] = $operation;
+			}
+		}
+		return $operations;
 	}
 	
 	public function addOperation( DataListing_Operation $operation ) : void
@@ -42,4 +52,13 @@ trait DataListing_Traits_Operations
 		return $this->operations[$operation];
 	}
 	
+	public function performOperations() : void
+	{
+		foreach($this->getOperations( true ) as $operation) {
+			if($operation->preparePerform()) {
+				$operation->perform();
+				Http_Headers::reload();
+			}
+		}
+	}
 }

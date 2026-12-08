@@ -1,6 +1,6 @@
 <?php
 return [
-	'vendor'      => '',
+	'vendor'      => 'Miroslav Marek',
 	'label'       => 'Export - Sitemap',
 	'description' => '',
 ];

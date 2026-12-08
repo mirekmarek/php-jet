@@ -31,4 +31,7 @@ return [
 	'Breadcrumb' => 'Drobečková navigace',
 	'Switch language, current language: %locale_name%' => 'Přepnout jazyk, aktuální jazyk: %locale_name%',
 	'Switch to %locale_name%' => 'Přepnout na %locale_name%',
+	'What to affect:' => 'Co ovlivnit?',
+	'Manually selected items' => 'Ručně vybrané položky',
+	'Create' => '',
 ];

@@ -8,9 +8,8 @@
 namespace JetApplicationModule\Web\Auth\PasswordReset;
 
 use Jet\Application_Module;
-use Jet\Application_Module_HasEmailTemplates_Interface;
-use Jet\Application_Module_HasEmailTemplates_Trait;
 use Jet\Auth;
+use Jet\EMail_Template_Provider;
 use Jet\Http_Headers;
 use Jet\Logger;
 use JetApplication\Application_Web;
@@ -20,9 +19,8 @@ use JetApplicationModule\Web\Auth\Entity\Visitor;
 /**
  *
  */
-class Main extends Application_Module implements Application_Module_HasEmailTemplates_Interface
+class Main extends Application_Module implements EMail_Template_Provider
 {
-	use Application_Module_HasEmailTemplates_Trait;
 	
 	public function generateKey( Visitor $user ) : string
 	{
@@ -40,16 +38,13 @@ class Main extends Application_Module implements Application_Module_HasEmailTemp
 			context_object_name: $user->getUsername()
 		);
 		
-		$email_template = static::createEmailTemplate(
-			template_id: 'request',
+		$email_template = new EMailTemplate_Request();
+		$email_template->setCode( $token->getCode() );
+		
+		$email_template->sendEmail(
+			to: $user->getEmail(),
 			locale: $user->getLocale()
 		);
-		$email_template->setVar( 'code', $token->getCode() );
-		$email_template->setVar( 'user', $user );
-		
-		$email = $email_template->getEmail();
-		$email->setTo( $user->getEmail() );
-		$email->send();
 		
 		Http_Headers::reload(set_GET_params: ['validate'=>$user->getId(), 'key'=>$this->generateKey($user)]);
 		
@@ -67,15 +62,12 @@ class Main extends Application_Module implements Application_Module_HasEmailTemp
 			context_object_name: $user->getUsername()
 		);
 		
-		$email_template = static::createEmailTemplate(
-			template_id: 'done',
+		$email_template = new EMailTemplate_Done();
+		
+		$email_template->sendEmail(
+			to: $user->getEmail(),
 			locale: $user->getLocale()
 		);
-		$email_template->setVar( 'user', $user );
-		
-		$email = $email_template->getEmail();
-		$email->setTo( $user->getEmail() );
-		$email->send();
 		
 		
 		Auth::loginUser( $user );
@@ -87,5 +79,13 @@ class Main extends Application_Module implements Application_Module_HasEmailTemp
 		
 		Http_Headers::movedTemporary( $page->getURL() );
 		
+	}
+	
+	public function getEMailTemplates(): array
+	{
+		return [
+		    new EMailTemplate_Request(),
+		    new EMailTemplate_Done()
+		];
 	}
 }

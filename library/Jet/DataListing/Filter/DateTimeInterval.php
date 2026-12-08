@@ -18,54 +18,44 @@ abstract class DataListing_Filter_DateTimeInterval extends DataListing_Filter {
 	protected ?Data_DateTime $date_time_from = null;
 	protected ?Data_DateTime $date_time_till = null;
 	
-	protected function getFromParamName() : string
+	public function getFromParamName() : string
 	{
 		return 'date_time_from';
 	}
 	
-	protected function getFromFormFieldLabel() : string
+	public function getFromFormFieldLabel() : string
 	{
 		return 'From:';
 	}
 	
-	protected function getTillParamName() : string
+	public function getTillParamName() : string
 	{
 		return 'date_time_till';
 	}
 	
-	protected function getTillFieldLabel() : string
+	public function getTillFieldLabel() : string
 	{
 		return 'Till:';
 	}
 	
 	protected function getDateTime( ?string $date_time ) : ?Data_DateTime {
-		if(!$date_time) {
-			return null;
-		}
-		
-		$date_time = new Data_DateTime($date_time);
-		if(!$date_time->getTimestamp()) {
-			return null;
-		}
-		
-		return $date_time;
+		return Data_DateTime::catchDateTime( $date_time );
 	}
 	
 	public function catchParams(): void
 	{
 		$this->date_time_from = $this->getDateTime(Http_Request::GET()->getString( $this->getFromParamName() ));
-		$this->listing->setParam( $this->getFromParamName(), ($this->date_time_from?->toString())?:'' );
-		
 		$this->date_time_till = $this->getDateTime(Http_Request::GET()->getString( $this->getTillParamName() ));
-		$this->listing->setParam( $this->getTillParamName(), ($this->date_time_till?->toString())?:'' );
 		
+		$this->listing->setParam( $this->getFromParamName(), ($this->date_time_from?->toString())?:'' );
+		$this->listing->setParam( $this->getTillParamName(), ($this->date_time_till?->toString())?:'' );
 	}
 	
 	public function catchForm( Form $form ): void
 	{
-		$this->date_time_from = $this->getDateTime($form->field( $this->getFromParamName() )->getValue());
-		$this->date_time_till = $this->getDateTime($form->field( $this->getTillParamName() )->getValue());
 		
+		$this->date_time_from = $this->getDateTime($form->field( $this->getFromParamName() )->getValueRaw());
+		$this->date_time_till = $this->getDateTime($form->field( $this->getTillParamName() )->getValueRaw());
 		
 		$this->listing->setParam( $this->getFromParamName(), ($this->date_time_from?->toString())?:'' );
 		$this->listing->setParam( $this->getTillParamName(), ($this->date_time_till?->toString())?:'' );
@@ -79,7 +69,7 @@ abstract class DataListing_Filter_DateTimeInterval extends DataListing_Filter {
 			Form_Field::ERROR_CODE_INVALID_FORMAT => ' '
 		]);
 		
-		$form->addField( $date_time_form );
+		$this->addFormField( $date_time_form );
 		
 		$date_time_till = new Form_Field_DateTime( $this->getTillParamName(), $this->getTillFieldLabel() );
 		$date_time_till->setDefaultValue( $this->date_time_till );
@@ -87,9 +77,14 @@ abstract class DataListing_Filter_DateTimeInterval extends DataListing_Filter {
 			Form_Field::ERROR_CODE_INVALID_FORMAT => ' '
 		]);
 		
-		$form->addField( $date_time_till );
+		$this->addFormField( $date_time_till );
 		
 	}
 	
+	
+	public function isActive(): bool
+	{
+		return $this->date_time_from!==null || $this->date_time_till!==null;
+	}
 	
 }

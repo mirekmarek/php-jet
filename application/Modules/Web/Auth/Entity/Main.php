@@ -9,10 +9,15 @@
 namespace JetApplicationModule\Web\Auth\Entity;
 
 use Jet\Application_Module;
-use Jet\Application_Module_HasEmailTemplates_Interface;
-use Jet\Application_Module_HasEmailTemplates_Trait;
+use Jet\EMail_Template_Provider;
 
-class Main extends Application_Module implements Application_Module_HasEmailTemplates_Interface
+class Main extends Application_Module implements EMail_Template_Provider
 {
-	use Application_Module_HasEmailTemplates_Trait;
+	
+	public function getEMailTemplates(): array
+	{
+		return [
+			new EMailTemplate_Welcome()
+		];
+	}
 }

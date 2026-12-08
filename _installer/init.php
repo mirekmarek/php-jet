@@ -41,8 +41,6 @@ Installer::setSteps(
 		
 		'Install',
 		
-		'Mailing',
-		
 		'CreateAdministrator',
 		'CreateVisitor',
 		'CreateRESTClient',

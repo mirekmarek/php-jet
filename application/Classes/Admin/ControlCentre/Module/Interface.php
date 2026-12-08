@@ -27,6 +27,6 @@ interface Admin_ControlCentre_Module_Interface {
 	 */
 	public function getControlCentreSpecificationList() : array;
 	
-	public function handleControlCentre( ?string $specification_id ) : string;
+	public function handleControlCentre( ?string $specification_id=null ) : string;
 	
 }

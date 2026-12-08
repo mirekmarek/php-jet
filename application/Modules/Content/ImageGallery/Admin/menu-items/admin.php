@@ -1,4 +1,5 @@
-<?php return [
+<?php
+return [
 	'content' => [
 		'images' => [
 			'index' => 2,

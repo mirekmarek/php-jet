@@ -184,7 +184,7 @@ class Controller_Main extends MVC_Controller_REST
 					$this->handleOrderBy(
 						Gallery::getList(),
 						[
-							'title' => 'gallery_localized.title'
+							'title' => 'internal_name'
 						]
 					)
 				)

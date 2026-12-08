@@ -1,0 +1,51 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing;
+use Jet\MVC_View;
+use Jet\Tr;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View $this
+ * @var DataListing $listing
+ * @var Main $ui_module
+ */
+$listing = $this->getRaw( 'listing' );
+$grid = $listing->getGrid();
+$ui_module = $this->getRaw('ui_module');
+
+$tr_dictionary = Application_Service_Admin::DataListingUI()->getModuleManifest()->getName();
+$_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
+	return Tr::_($text, $data, dictionary: $tr_dictionary );
+};
+?>
+
+
+<div class="toolbar" id="main-toolbar">
+	
+	<?=$ui_module->getCreateButton()??''?>
+	
+	<?php if(count($listing->getExportTypes())): ?>
+		&nbsp;&nbsp;
+		<div class="dropdown">
+			<button class="btn btn-secondary dropdown-toggle" type="button" id="export-menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+				<?=$_('Export')?>
+			</button>
+			<div class="dropdown-menu" aria-labelledby="export-menu">
+				<?php foreach($listing->getExports() as $export): ?>
+					<a class="dropdown-item" href="<?=$export->getURL()?>"><?=$export->getTitle()?></a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	<?php endif; ?>
+
+</div>
+

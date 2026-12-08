@@ -9,7 +9,6 @@
 namespace JetApplicationModule\Content\Articles\Admin;
 
 use JetApplicationModule\Content\Articles\Entity\Article;
-use Jet\MVC_View;
 use Jet\DataListing;
 use Jet\DataModel_Fetch_Instances;
 
@@ -18,43 +17,41 @@ use Jet\DataModel_Fetch_Instances;
  */
 class Listing extends DataListing
 {
-	protected MVC_View $column_view;
-	protected MVC_View $filter_view;
 	
-	
-	public function __construct( MVC_View $column_view, MVC_View $filter_view )
+	public function __construct()
 	{
-		$this->column_view = $column_view;
-		$this->filter_view = $filter_view;
-		
-		$this->addColumn( new Listing_Column_Edit() );
+		$this->addColumn( new Listing_Column_IternalName() );
+		$this->addColumn( new Listing_Column_IternalDescription() );
 		$this->addColumn( new Listing_Column_Title() );
 		$this->addColumn( new Listing_Column_DateTime() );
 		
-		
 		$this->addFilter( new Listing_Filter_Search() );
 		
+		$this->addOperation( new Listing_Operation_Delete() );
+		
+		$this->addExport( new Listing_Export_CSV() );
 	}
 	
 	
 	protected function getItemList(): DataModel_Fetch_Instances
 	{
-		return Article::getList();
+		return Article::fetchInstances(
+			load_filter: [
+				'article.id',
+				'article.internal_name',
+				'article.internal_description',
+				'article.date_time',
+				'article_localized.title',
+			]
+		);
 	}
 	
 	protected function getIdList(): array
 	{
-		return [];
-	}
-	
-	public function getFilterView(): MVC_View
-	{
-		return $this->filter_view;
-	}
-	
-	public function getColumnView(): MVC_View
-	{
-		return $this->column_view;
+		$ids = Article::fetchIDs( $this->getFilterWhere() );
+		$ids->getQuery()->setOrderBy( $this->getQueryOrderBy() );
+		
+		return $ids->toArray();
 	}
 	
 	public function itemGetter( int|string $id ): mixed

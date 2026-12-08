@@ -3,44 +3,27 @@ namespace JetApplicationModule\Logger;
 
 use Jet\Data_Array;
 use Jet\Locale;
-use Jet\UI_button;
 
-use Jet\UI;
 use Jet\MVC_View;
 use Jet\Tr;
+use JetApplication\Application_Service_Admin_DataListingUI;
 
 /**
  * @var MVC_View $this
  * @var Event     $event
+ * @var Application_Service_Admin_DataListingUI $listing_ui
  */
 
 $event = $this->getRaw( 'event' );
 
-$prev_item_url = $this->getRaw('prev_item_url');
-$next_item_url = $this->getRaw('next_item_url');
+$listing_ui = $this->getRaw('listing_ui');
 ?>
 
-
-
-<div class="row toolbar" id="main-toolbar">
-	<div class="col-md-12">
-		<?=UI::button_goBack()->setUrl( $this->getString( 'list_url' ))?>
-		
-		<div style="width: 80px;display: inline-block;text-align: right">
-		<?php if($prev_item_url): ?>
-			<?=UI::button('')->setIcon('chevron-left')->setUrl($prev_item_url)->setClass(UI_button::CLASS_INFO)->setAriaLabel( Tr::_('Previous event'))?>
-		<?php endif; ?>
-		</div>
-		
-
-		<?php if($next_item_url): ?>
-			<?=UI::button('')->setIcon('chevron-right')->setUrl($next_item_url)->setClass(UI_button::CLASS_INFO)->setAriaLabel( Tr::_('Next event'))?>
-		<?php endif; ?>
-	</div>
+<div class="toolbar" id="main-toolbar">
+	<?=$listing_ui->renderItemDetailButtons( $event->getId() )?>
 </div>
 
-<div class="row">
-	<div class="col-md-12" id="main-col">
+<div id="main-col">
 		<table class="table">
 			<tr>
 				<td nowrap="" style="width: 200px;"><?=Tr::_('ID:')?></td>
@@ -89,6 +72,5 @@ $next_item_url = $this->getRaw('next_item_url');
 			<?php endif; ?>
 		</table>
 
-	</div>
 </div>
 

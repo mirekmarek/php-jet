@@ -1,6 +1,5 @@
 <?php
 return [
-	'Mailing configuration'            => 'Nastavení e-mailů',
 	'Name'                             => 'Jméno',
 	'E-mail'                           => 'E-mail',
 	'Please enter valid email address' => 'Prosím zadejte platnou e-mailovou adresu',

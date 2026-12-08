@@ -32,9 +32,9 @@ if( $e_index > count( $pages ) ) {
 }
 
 ?>
-<?=$footer->getPrepend()?>
 <tr>
 	<td colspan="<?= count( $grid->getColumns() ); ?>">
+		<?=$footer->getPrepend()?>
 		<div style="float: right; padding: 5px;">
 			<?= UI::_(
 				'%FROM% - %TO% / total count: %COUNT%',
@@ -92,8 +92,7 @@ if( $e_index > count( $pages ) ) {
 
 			</ul>
 		</nav>
-
+		<?=$footer->getAppend()?>
 	</td>
 </tr>
-<?=$footer->getAppend()?>
 

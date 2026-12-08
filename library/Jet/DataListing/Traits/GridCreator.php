@@ -18,7 +18,6 @@ trait DataListing_Traits_GridCreator
 	
 	public function getGrid(): UI_dataGrid
 	{
-		
 		if( !$this->grid ) {
 			$this->grid = new UI_dataGrid();
 			
@@ -39,7 +38,7 @@ trait DataListing_Traits_GridCreator
 	protected function createGridColumns(): void
 	{
 		foreach($this->getVisibleColumns() as $column) {
-			
+
 			$grid_column = $this->grid->addColumn(
 				$column->getKey(),
 				$column->getTitle()

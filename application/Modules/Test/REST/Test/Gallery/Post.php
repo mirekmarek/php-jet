@@ -8,9 +8,6 @@
 
 namespace JetApplicationModule\Test\REST;
 
-use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
-
-
 /**
  *
  */
@@ -34,16 +31,8 @@ class Test_Gallery_Post extends Test_Abstract
 
 		$data = [
 			'parent_id' => '',
-			'localized' =>
-				[
-				]
+			'internal_name' => 'test ' . time()
 		];
-
-		foreach( Gallery::getLocales() as $locale_str => $locale ) {
-			$data['localized'][$locale_str] = [
-				'title' => 'test title (' . $locale->getLanguageName( $locale ) . ') ' . time(),
-			];
-		}
 
 		$this->client->post( 'gallery', $data );
 

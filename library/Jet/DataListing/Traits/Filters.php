@@ -69,6 +69,12 @@ trait DataListing_Traits_Filters
 			
 			foreach( $this->filters as $filter ) {
 				$filter->generateFormFields( $this->filter_form );
+				
+				foreach($filter->getFormFields() as $form_field ) {
+					if(!$this->filter_form->fieldExists($form_field->getName())) {
+						$this->filter_form->addField( $form_field );
+					}
+				}
 			}
 		}
 		
@@ -88,7 +94,7 @@ trait DataListing_Traits_Filters
 			}
 			
 			$this->setPageNo( 1 );
-			
+
 			Http_Headers::movedTemporary( $this->getURI() );
 		}
 	}
@@ -133,6 +139,17 @@ trait DataListing_Traits_Filters
 			
 		}
 		return $this->filter_where;
+	}
+	
+	public function filterIsActive() : bool
+	{
+		foreach($this->filters as $filter) {
+			if( $filter->isActive() ) {
+				return true;
+			}
+		}
+		
+		return false;
 	}
 	
 }

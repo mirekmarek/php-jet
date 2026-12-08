@@ -8,8 +8,6 @@
 
 namespace JetApplicationModule\Test\REST;
 
-use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
-
 
 /**
  *
@@ -41,16 +39,9 @@ class Test_Gallery_PutInvalid extends Test_Abstract
 
 		$data = [
 			'parent_id' => 'xxxx',
-			'localized' =>
-				[
-				]
+			'internal_name' => '',
 		];
 
-		foreach( Gallery::getLocales() as $locale_str => $locale ) {
-			$data['localized'][$locale_str] = [
-				'title' => ''
-			];
-		}
 
 		$this->client->put( 'gallery/' . $id, $data );
 

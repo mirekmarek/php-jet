@@ -1,0 +1,52 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+
+use Jet\UI_button;
+
+use Jet\UI;
+use Jet\MVC_View;
+use Jet\Tr;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View $this
+ */
+
+
+$list_uri = $this->getRaw('list_uri');
+$prev_item_url = $this->getRaw('prev_item_url');
+$next_item_url = $this->getRaw('next_item_url');
+
+$tr_dictionary = Application_Service_Admin::DataListingUI()->getModuleManifest()->getName();
+$_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
+	return Tr::_($text, $data, dictionary: $tr_dictionary );
+};
+
+?>
+
+<div style="justify-content:left;display: grid;grid-template-columns: auto 40px 40px 30px;align-items: center;gap:10px;">
+	<div style="padding-right: 20px">
+		<?=UI::button_goBack()->setUrl( $list_uri )?>
+	</div>
+
+	<div>
+		<?php if($prev_item_url): ?>
+			<?=UI::button('')->setIcon('chevron-left')->setUrl($prev_item_url)->setClass(UI_button::CLASS_INFO)->setTitle( $_('Previous item'))?>
+		<?php endif; ?>
+	</div>
+
+	<div>
+		<?php if($next_item_url): ?>
+			<?=UI::button('')->setIcon('chevron-right')->setUrl($next_item_url)->setClass(UI_button::CLASS_INFO)->setTitle( $_('Next item'))?>
+		<?php endif; ?>
+	</div>
+	<div></div>
+</div>

@@ -32,7 +32,41 @@ class DataModel_Definition_Model_Related_1toN extends Jet_DataModel_Definition_M
 	 * @var ?Form
 	 */
 	protected static ?Form $create_form = null;
-
+	
+	
+	
+	/**
+	 * @param array $default_order_by
+	 */
+	public function setDefaultOrderBy( array $default_order_by ): void
+	{
+		$this->default_order_by = $default_order_by;
+	}
+	
+	
+	/**
+	 * @return array
+	 */
+	public function getOrderByOptions(): array
+	{
+		$res = [];
+		
+		foreach( $this->getProperties() as $property ) {
+			if(
+				$property->getRelatedToClassName() ||
+				$property->getType() == DataModel::TYPE_CUSTOM_DATA
+			) {
+				continue;
+			}
+			
+			$res[$property->getName()] = $property->getName();
+		}
+		
+		
+		return $res;
+	}
+	
+	
 	/**
 	 * @return Form
 	 */
@@ -59,32 +93,29 @@ class DataModel_Definition_Model_Related_1toN extends Jet_DataModel_Definition_M
 			return false;
 		}
 
-		$class = static::catchCreateForm_createClass( $form );
+		$class_meta_info = static::catchCreateForm_createClassMetaInfo( $form );
 
-		$model = new DataModel_Definition_Model_Related_1toN();
-		$model->setClass( $class );
+		$model_definition = new DataModel_Definition_Model_Related_1toN();
+		$model_definition->setClassMetainfo( $class_meta_info );
 		
-		static::catchCreateForm_modelMainSetup( $form, $model );
-		static::catchCreateForm_relatedModelSetup( $form, $model );
+		static::catchCreateForm_modelMainSetup( $form, $model_definition );
+		static::catchCreateForm_relatedModelSetup( $form, $model_definition );
 		
 		$relation_property_name = $form->field('relation_property_name')->getValue();
 		
-		if( !$model->create($relation_property_name) ) {
+		if( !$model_definition->create($relation_property_name) ) {
 			return false;
 		}
 
-		return $model;
+		return $model_definition;
 	}
 
-	/**
-	 * @return ClassCreator_Class
-	 */
-	public function createClass_initClass(): ClassCreator_Class
+	public function createClass_initClass(): void
 	{
 		$class = new ClassCreator_Class();
 
-		$class->setNamespace( $this->_class->getNamespace() );
-		$class->setName( $this->_class->getClassName() );
+		$class->setNamespace( $this->_class_meta_info->getNamespace() );
+		$class->setName( $this->_class_meta_info->getClassName() );
 
 		$class->addUse( new ClassCreator_UseClass( 'Jet', 'DataModel' ) );
 		$class->addUse( new ClassCreator_UseClass( 'Jet', 'DataModel_Definition' ) );
@@ -92,15 +123,14 @@ class DataModel_Definition_Model_Related_1toN extends Jet_DataModel_Definition_M
 
 		$class->setExtends( $this->createClass_getExtends( $class, 'DataModel_'.DataModel::MODEL_TYPE_RELATED_1TON ) );
 
-		return $class;
+		$this->class = $class;
 	}
 
 
-	/**
-	 * @param ClassCreator_Class $class
-	 */
-	public function createClass_main( ClassCreator_Class $class ): void
+	public function createClass_main(): void
 	{
+		$class = $this->class;
+		
 		$class->setAttribute( 'DataModel_Definition', 'name', $this->getModelName() );
 
 		if( $this->getDatabaseTableName() ) {
@@ -130,45 +160,12 @@ class DataModel_Definition_Model_Related_1toN extends Jet_DataModel_Definition_M
 		}
 
 	}
-
-	/**
-	 * @param array $default_order_by
-	 */
-	public function setDefaultOrderBy( array $default_order_by ): void
-	{
-		$this->default_order_by = $default_order_by;
-	}
-
-
-	/**
-	 * @return array
-	 */
-	public function getOrderByOptions(): array
-	{
-		$res = [];
-
-		foreach( $this->getProperties() as $property ) {
-			if(
-				$property->getRelatedToClassName() ||
-				$property->getType() == DataModel::TYPE_CUSTOM_DATA
-			) {
-				continue;
-			}
-
-			$res[$property->getName()] = $property->getName();
-		}
-
-
-		return $res;
-	}
 	
 	
-	/**
-	 * @param ClassCreator_Class $class
-	 * @param bool $non_existing_class
-	 */
-	public function createClass_methods( ClassCreator_Class $class, bool $non_existing_class ): void
+	public function createClass_methods(): void
 	{
+		$class = $this->class;
+		
 		$id_property_name = '';
 		foreach( $this->getProperties() as $property ) {
 			if(

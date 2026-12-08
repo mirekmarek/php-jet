@@ -41,7 +41,7 @@ $session = Main::getSession();
 	<div style="background: #eeeeee;margin: 0px;">
 		<div style="padding: 5px;background: #aaaaaa;display: flex;align-items: center;gap: 10px;">
 			<div>
-				<?= Tr::_( 'Current REST API client user: %USERNAME%', ['USERNAME' => $session->getValue( 'username' )] ) ?>
+				<?= Tr::_( 'Current REST API client user: %TITLE%', ['USERNAME' => $session->getValue( 'username' )] ) ?>
 			</div>
 			<div>
 				<a href="?logout" class="btn btn-light btn-sm"><?= Tr::_( 'Logout' ) ?></a>

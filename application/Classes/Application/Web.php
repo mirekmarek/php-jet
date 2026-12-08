@@ -8,6 +8,7 @@
 
 namespace JetApplication;
 
+use Jet\EMail_Template;
 use Jet\Logger;
 
 use Jet\MVC;
@@ -58,7 +59,10 @@ class Application_Web
 		$auth_controller = Application_Service_Web::AuthController();
 		/** @var Application_Service_Web_Auth_Controller $auth_controller */
 		Auth::setController( $auth_controller );
-
+		
+		/** @phpstan-ignore argument.type */
+		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
+		
 		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );
 		SysConf_Jet_Form::setDefaultViewsDir( $router->getBase()->getViewsPath() . 'form/' );
 		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );

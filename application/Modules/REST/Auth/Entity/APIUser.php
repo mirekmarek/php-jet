@@ -18,6 +18,7 @@ use Jet\Form_Field;
 use Jet\Data_DateTime;
 use Jet\Form_Field_Password;
 use Jet\Locale;
+use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Application_REST;
 use JetApplication\Auth_APIUser;
 
@@ -30,7 +31,7 @@ use JetApplication\Auth_APIUser;
 	id_controller_class: DataModel_IDController_AutoIncrement::class,
 	id_controller_options: ['id_property_name' => 'id']
 )]
-class APIUser extends DataModel implements Auth_APIUser
+class APIUser extends DataModel implements Auth_APIUser, Admin_CRUD_Entity_Interface
 {
 
 	/**
@@ -56,7 +57,7 @@ class APIUser extends DataModel implements Auth_APIUser
 		label: 'Username',
 		error_messages: [
 			Form_Field::ERROR_CODE_EMPTY => 'Please enter username',
-			'exists' => 'Sorry, but username %USERNAME% is registered.'
+			'exists' => 'Sorry, but username %TITLE% is registered.'
 		]
 	)]
 	protected string $username = '';
@@ -587,20 +588,15 @@ class APIUser extends DataModel implements Auth_APIUser
 
 		$this->setPassword( $password );
 		$this->save();
-
-
-		$email_template = Main::createEmailTemplate(
-			template_id: 'password_reset',
+		
+		
+		$email_template = new EMailTemplate_Welcome();
+		$email_template->setUser( $this, $password );
+		
+		$email_template->sendEmail(
+			to: $this->getEmail(),
 			locale: $this->getLocale()
 		);
-
-		$email_template->setVar( 'user', $this );
-		$email_template->setVar( 'password', $password );
-
-		$email = $email_template->getEmail();
-		$email->setTo( $this->getEmail() );
-		$email->send();
-
 	}
 
 	/**
@@ -861,18 +857,13 @@ class APIUser extends DataModel implements Auth_APIUser
 	 */
 	public function sendWelcomeEmail( string $password ): void
 	{
-		$email_template = Main::createEmailTemplate(
-			template_id: 'welcome',
+		$email_template = new EMailTemplate_Welcome();
+		$email_template->setUser( $this, $password );
+		
+		$email_template->sendEmail(
+			to: $this->getEmail(),
 			locale: $this->getLocale()
 		);
-
-		$email_template->setVar( 'user', $this );
-		$email_template->setVar( 'password', $password );
-
-		$email = $email_template->getEmail();
-		$email->setTo( $this->getEmail() );
-		$email->send();
-
 	}
 	
 	public function getUserIsBlocked(): bool
@@ -895,4 +886,8 @@ class APIUser extends DataModel implements Auth_APIUser
 		$this->user_is_blocked_till = $user_is_blocked_till;
 	}
 	
+	public function getTitle(): string
+	{
+		return $this->getUsername();
+	}
 }

@@ -7,7 +7,7 @@
  */
 namespace JetStudioModule\DataModel;
 
-use Exception;
+
 use Jet\DataModel;
 use Jet\DataModel_Backend;
 use Jet\Debug;
@@ -20,6 +20,7 @@ use Jet\UI_messages;
 
 use JetStudio\JetStudio;
 use JetStudio\JetStudio_Module_Controller;
+use Throwable;
 
 class Controller extends JetStudio_Module_Controller
 {
@@ -382,7 +383,7 @@ class Controller extends JetStudio_Module_Controller
 		
 		header( 'Content-Type: text/plain' );
 		
-		$class = $current->createClass( true ) ?? '';
+		$class = $current->createClass() ?? '';
 		
 		AJAX::snippetResponse( $class );
 	}
@@ -410,7 +411,7 @@ class Controller extends JetStudio_Module_Controller
 				//echo $backend->helper_getCreateCommand( $current );
 				$backend->helper_create( $current );
 			}
-		} catch( Exception $e ) {
+		} catch( Throwable $e ) {
 			$ok = false;
 			
 			JetStudio::handleError( $e );

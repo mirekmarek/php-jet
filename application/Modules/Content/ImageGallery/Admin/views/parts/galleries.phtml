@@ -9,8 +9,12 @@ use Jet\MVC_View;
  */
 
 $search = $this->getRaw( 'search' );
-
-if( $search )
-	require 'galleries/search-result.phtml';
-else
-	require 'galleries/tree.phtml';
+?>
+<div id="galeries-area">
+	<?php
+	if( $search )
+		require 'galleries/search-result.phtml';
+	else
+		require 'galleries/tree.phtml';
+	?>
+</div>

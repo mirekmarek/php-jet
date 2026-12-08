@@ -426,7 +426,7 @@ class DataModel_Definition_Relation_External extends Jet_DataModel_Definition_Re
 		};
 
 
-		$related_class = $this->getRelatedDataModel()->getClass();
+		$related_class = $this->getRelatedDataModel()->getClassMetainfo();
 
 
 		if( $related_class->getNamespace() != DataModels::getCurrentClass()->getNamespace() ) {

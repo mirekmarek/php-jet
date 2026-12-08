@@ -8,14 +8,13 @@
 
 namespace JetStudioModule\DataModel;
 
-use Error;
-use Exception;
 use Jet\DataModel;
 use Jet\DataModel_Related_1to1;
 use Jet\DataModel_Related_1toN;
 use JetStudio\ClassFinder as JS_ClassFinder;
 use JetStudio\ClassMetaInfo;
 use ReflectionClass;
+use Throwable;
 
 class ClassFinder extends JS_ClassFinder
 {
@@ -37,7 +36,7 @@ class ClassFinder extends JS_ClassFinder
 				 * @var DataModel_Definition_Model_Main|DataModel_Definition_Model_Related_1to1|DataModel_Definition_Model_Related_1toN $definition
 				 */
 				$definition = DataModel::getDataModelDefinition( $class->getFullClassName() );
-			} catch( Exception|Error $e ) {
+			} catch( Throwable $e ) {
 				$class->setError( $e->getMessage() );
 				
 				$this->problems[$class->getFullClassName()] = $e->getMessage();
@@ -55,7 +54,7 @@ class ClassFinder extends JS_ClassFinder
 		ReflectionClass $reflection
 	): ClassMetaInfo
 	{
-		return new DataModel_Class(
+		return new DataModel_ClassMetaInfo(
 			$path,
 			$namespace,
 			$class_name,
@@ -65,7 +64,7 @@ class ClassFinder extends JS_ClassFinder
 
 
 	/**
-	 * @return DataModel_Class[]
+	 * @return DataModel_ClassMetaInfo[]
 	 */
 	public function getClasses(): array
 	{

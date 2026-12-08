@@ -8,20 +8,15 @@
 
 namespace JetApplicationModule\Admin\Auth\Admin\Users;
 
-use Jet\DataListing_Filter_OptionSelect;
 use Jet\Form_Field_Select;
 use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Filter_OptionSelect;
 use JetApplicationModule\Admin\Auth\Entity\Role;
 
 
-class Listing_Filter_Role extends DataListing_Filter_OptionSelect {
+class Listing_Filter_Role extends Admin_CRUD_Listing_Filter_OptionSelect {
 
 	public const KEY = 'role';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
 	public function getParamName() : string
 	{

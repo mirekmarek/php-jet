@@ -1,12 +1,12 @@
 <?php
 namespace JetApplicationModule\REST\Auth\Admin\Users;
 
+use JetApplication\Application_Service_Admin;
 use JetApplicationModule\REST\Auth\Entity\APIUser;
 
 use Jet\UI;
 use Jet\MVC_View;
 use Jet\Form;
-use Jet\Form_Renderer;
 use Jet\Tr;
 
 /**
@@ -15,54 +15,41 @@ use Jet\Tr;
  * @var APIUser $user
  */
 $form = $this->getRaw( 'form' );
+$user = $this->getRaw( 'item' );
 
-$form->setAutocomplete( false );
-$form->renderer()->setDefaultLabelWidth( [Form_Renderer::LJ_SIZE_MEDIUM => 1] );
-$form->renderer()->setDefaultFieldWidth( [Form_Renderer::LJ_SIZE_MEDIUM => 4] );
-
-$user = $this->getRaw( 'user' );
 $router = $this->getController()->getControllerRouter();
 ?>
 
-
 <?= $form->start() ?>
 
-<div class="row toolbar" id="main-toolbar">
-	<div class="col-md-12">
-		<?= UI::button_goBack()->setUrl($this->getString( 'list_url' )) ?>
+<div class="toolbar" id="main-toolbar">
+	<?=Application_Service_Admin::UI()->renderEditToolber( $this ) ?>
 
-		<?php if( !$form->getIsReadonly() ): ?>
-			<?= UI::button_save() ?>
+	<?php if( !$form->getIsReadonly() && !$user->getIsNew() ): ?>
+		<div style="width: 100px;"></div>
+		<a href="<?= $router->action( 'reset_password' )->URI( $user->getId() ) ?>" class="btn btn-warning">
+			<?= UI::icon( 'refresh' ) ?>
+			<?= Tr::_( 'Reset password' ) ?>
+		</a>
+	<?php endif; ?>
 
-			<?php if( !$user->getIsNew() ): ?>
-				<div class="btn-group" style="margin-left: 10px">
-					<a href="<?= $router->action( 'reset_password' )->URI( $user->getId() ) ?>" class="btn btn-warning">
-						<?= UI::icon( 'refresh' ) ?>
-						<?= Tr::_( 'Reset password' ) ?>
-					</a>
-				</div>
-			<?php endif; ?>
-		<?php endif; ?>
-	</div>
 </div>
 
-<div class="row">
-	<div class="col-md-12" id="main-col">
+<div id="main-col">
+    <?= $form->field( 'username' ) ?>
 
-		<?= $form->field( 'username' ) ?>
+    <?= $form->fieldExists( 'password' ) ? $form->field( 'password' ) : '' ?>
+    <?= $form->field( 'email' ) ?>
+    <?= $form->field( 'locale' ) ?>
+    <?= $form->field( 'description' ) ?>
+    <?= $form->field( 'roles' ) ?>
 
-		<?= $form->fieldExists( 'password' ) ? $form->field( 'password' ) : '' ?>
-		<?= $form->field( 'email' ) ?>
-		<?= $form->field( 'locale' ) ?>
-		<?= $form->field( 'description' ) ?>
-		<?= $form->field( 'roles' ) ?>
+    <fieldset>
+    <legend><?= Tr::_( 'Blocking' ) ?></legend>
+    <?= $form->field( 'user_is_blocked' ) ?>
+    <?= $form->field( 'user_is_blocked_till' ) ?>
+    </fieldset>
 
-		<fieldset>
-		<legend><?= Tr::_( 'Blocking' ) ?></legend>
-		<?= $form->field( 'user_is_blocked' ) ?>
-		<?= $form->field( 'user_is_blocked_till' ) ?>
-		</fieldset>
-	</div>
 </div>
 
 <?= $form->end() ?>

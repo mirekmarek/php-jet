@@ -21,7 +21,7 @@ class Listing_Column_UserName extends DataListing_Column
 	
 	public function getTitle(): string
 	{
-		return Tr::_('User name');
+		return Tr::_('Username');
 	}
 	
 	public function getExportHeader(): string

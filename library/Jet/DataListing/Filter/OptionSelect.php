@@ -41,14 +41,19 @@ abstract class DataListing_Filter_OptionSelect extends DataListing_Filter {
 		
 		$this->setFieldSelectOptions( $field );
 		
-		
-		$form->addField( $field );
+		$this->addFormField( $field );
 	}
 	
 	public function catchForm( Form $form ): void
 	{
 		$this->selected_value = $form->field( $this->getParamName() )->getValue();
 		$this->listing->setParam( $this->getParamName(), $this->selected_value );
+	}
+	
+	
+	public function isActive(): bool
+	{
+		return $this->selected_value!=='';
 	}
 	
 }

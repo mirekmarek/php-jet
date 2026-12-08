@@ -8,19 +8,14 @@
 
 namespace JetApplicationModule\Admin\Auth\Admin\Users;
 
-use Jet\DataListing_Filter_OptionSelect;
 use Jet\Form_Field_Select;
 use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Filter_OptionSelect;
 
 
-class Listing_Filter_IsBlocked extends DataListing_Filter_OptionSelect {
+class Listing_Filter_IsBlocked extends Admin_CRUD_Listing_Filter_OptionSelect {
 
 	public const KEY = 'is_blocked';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
 	public function getParamName() : string
 	{

@@ -1,9 +1,10 @@
-<?php return [
+<?php
+return [
 	'system' => [
 		'visitor_users' => [
-			'page_id' => 'visitors-users',
-			'index'   => 100,
+			'index' => 100,
 			'separator_before' => true,
+			'page_id' => 'visitors-users',
 		],
 	],
 ];

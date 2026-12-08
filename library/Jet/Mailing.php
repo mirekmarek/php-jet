@@ -26,6 +26,7 @@ class Mailing extends BaseObject
 	protected static ?Mailing_Backend_Abstract $backend = null;
 
 	/**
+	 * @deprecated
 	 *
 	 * @return Mailing_Config
 	 */

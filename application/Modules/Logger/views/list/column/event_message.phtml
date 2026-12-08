@@ -11,5 +11,5 @@ use Jet\MVC_View;
 $item = $this->getRaw( 'item' );
 $listing = $this->getRaw( 'listing' );
 ?>
-<a href="<?=$listing->getItemURI($item->getId())?>"><?=$item->getEventMessage();?></a>
+<a href="<?=$listing->getItemEditURL( $item->getId() )?>"><?=$item->getEventMessage();?></a>
 

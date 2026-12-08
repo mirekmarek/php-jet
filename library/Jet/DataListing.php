@@ -24,6 +24,14 @@ abstract class DataListing extends BaseObject
 	use DataListing_Traits_Pagination;
 	use DataListing_Traits_PrevNext;
 	
+	protected ?Application_Module $context_module = null;
+	protected ?MVC_View $column_view = null;
+	protected ?MVC_View $filter_view = null;
+	protected ?MVC_View $operation_view = null;
+	
+	protected ?DataListing_ItemOperator $item_operator = null;
+
+	
 	/**
 	 * @var array<string|int>|null
 	 */
@@ -31,14 +39,69 @@ abstract class DataListing extends BaseObject
 	
 	abstract protected function getItemList(): DataModel_Fetch_Instances;
 	
+	public function getContextModule(): ?Application_Module
+	{
+		return $this->context_module;
+	}
+	
+	public function setContextModule( ?Application_Module $context_module ): void
+	{
+		$this->context_module = $context_module;
+		foreach($this->getColumns() as $column) {
+			if(!$column->getContextModule()) {
+				$column->setContextModule( $context_module );
+			}
+		}
+		
+		foreach($this->getOperations() as $operation) {
+			if(!$operation->getContextModule()) {
+				$operation->setContextModule( $context_module );
+			}
+		}
+		
+		foreach($this->getFilters() as $filter) {
+			if(!$filter->getContextModule()) {
+				$filter->setContextModule( $context_module );
+			}
+		}
+	}
+	
+	
+	
 	/**
 	 * @return array<string|int>
 	 */
 	abstract protected function getIdList() : array;
 	
-	abstract public function getFilterView() : MVC_View;
+	public function setFilterView( ?MVC_View $filter_view ): void
+	{
+		$this->filter_view = $filter_view;
+	}
 	
-	abstract public function getColumnView() : MVC_View;
+	public function getFilterView(): ?MVC_View
+	{
+		return $this->filter_view;
+	}
+	
+	public function setColumnView( ?MVC_View $column_view ): void
+	{
+		$this->column_view = $column_view;
+	}
+	
+	public function getColumnView(): ?MVC_View
+	{
+		return $this->column_view;
+	}
+	
+	public function getOperationView(): ?MVC_View
+	{
+		return $this->operation_view;
+	}
+	
+	public function setOperationView( ?MVC_View $operation_view ): void
+	{
+		$this->operation_view = $operation_view;
+	}
 	
 	abstract public function itemGetter( int|string $id ) : mixed;
 	
@@ -48,6 +111,8 @@ abstract class DataListing extends BaseObject
 		$this->catchPaginationParams();
 		$this->catchSortParams();
 		$this->catchFilterForm();
+		$this->performExports();
+		$this->performOperations();
 	}
 	
 	
@@ -78,4 +143,40 @@ abstract class DataListing extends BaseObject
 	}
 	
 
+	public function setColumnViewRelativeDir( string $relative_dir ) : void
+	{
+		foreach( $this->columns as $column ) {
+			$column->setViewRelativeDir( $relative_dir );
+		}
+	}
+	
+	public function setFilterViewRelativeDir( string $relative_dir ) : void
+	{
+		foreach( $this->filters as $filter ) {
+			$filter->setViewRelativeDir( $relative_dir );
+		}
+	}
+	
+	public function setOperationViewRelativeDir( string $relative_dir ) : void
+	{
+		foreach( $this->operations as $operation ) {
+			$operation->setViewRelativeDir( $relative_dir );
+		}
+	}
+	
+	public function getItemOperator(): ?DataListing_ItemOperator
+	{
+		return $this->item_operator;
+	}
+	
+	public function setItemOperator( ?DataListing_ItemOperator $item_operator ): void
+	{
+		$this->item_operator = $item_operator;
+	}
+	
+	public function getItemEditURL( DataModel|int|string $item_or_id ): string|false
+	{
+		return $this->item_operator->getEditURL( $item_or_id );
+	}
+	
 }

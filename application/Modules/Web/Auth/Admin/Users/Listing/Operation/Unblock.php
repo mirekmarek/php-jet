@@ -8,31 +8,22 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Users;
 
-use Jet\DataListing_Operation;
 use Jet\Logger;
-use Jet\Tr;
 
+use Jet\UI_button;
+use JetApplication\Admin_CRUD_Listing_Operation_Common;
 use JetApplicationModule\Web\Auth\Entity\Visitor;
 
-class Listing_Operation_Unblock extends DataListing_Operation
+class Listing_Operation_Unblock extends Admin_CRUD_Listing_Operation_Common
 {
 	public const KEY = 'unblock';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('Unblock filtered users');
-	}
+	protected string $title = 'Unblock users';
+	protected string $button_label = 'Unblock users';
+	protected string $button_class = UI_button::CLASS_SUCCESS;
 	
 	public function perform(): void
 	{
-		$ids = $this->listing->getAllIds();
-		
-		foreach($ids as $id) {
+		foreach( $this->getPefrormIds() as $id) {
 			$user = Visitor::get( $id );
 			if(
 				!$user ||
@@ -46,7 +37,7 @@ class Listing_Operation_Unblock extends DataListing_Operation
 			$user->save();
 			
 			Logger::success(
-				event: 'visitor_unblocked',
+				event: 'admin_unblocked',
 				event_message: 'Visitor '.$user->getUsername().' ('.$user->getId().') has been unblocked',
 				context_object_id: $user->getId(),
 				context_object_name: $user->getUsername()

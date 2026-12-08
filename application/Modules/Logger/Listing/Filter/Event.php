@@ -7,24 +7,16 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Filter;
 use Jet\Form;
 use Jet\Form_Field_Input;
 use Jet\Http_Request;
+use JetApplication\Admin_CRUD_Listing_Filter_Common;
 
-/**
- *
- */
-class Listing_Filter_Event extends DataListing_Filter {
+class Listing_Filter_Event extends Admin_CRUD_Listing_Filter_Common {
 
 	public const KEY = 'event';
 
 	protected string $event = '';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 
 	public function catchParams(): void
 	{
@@ -43,7 +35,7 @@ class Listing_Filter_Event extends DataListing_Filter {
 		$field = new Form_Field_Input( 'event', 'Event:' );
 		$field->setDefaultValue( $this->event );
 
-		$form->addField( $field );
+		$this->addFormField( $field );
 	}
 
 	public function generateWhere(): void
@@ -54,5 +46,9 @@ class Listing_Filter_Event extends DataListing_Filter {
 			] );
 		}
 	}
-
+	
+	public function isActive(): bool
+	{
+		return $this->event!=='';
+	}
 }

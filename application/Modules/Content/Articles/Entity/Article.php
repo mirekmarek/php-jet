@@ -19,6 +19,7 @@ use Jet\MVC;
 use Jet\DataModel_IDController_UniqueString;
 use Jet\Form;
 use Jet\MVC_Cache;
+use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Application_Web;
 
 /**
@@ -32,36 +33,62 @@ use JetApplication\Application_Web;
 		'id_property_name' => 'id'
 	]
 )]
-class Article extends DataModel
+class Article extends DataModel implements Admin_CRUD_Entity_Interface
 {
-
-
-	/**
-	 * @var string
-	 */
+	
+	
+	protected ?Form $_form_add = null;
+	
+	protected ?Form $_form_edit = null;
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID,
 		is_id: true
 	)]
 	protected string $id = '';
-
-	/**
-	 * @var ?Data_DateTime
-	 */
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_DATE_TIME,
 	)]
 	#[Form_Definition(
 		type: Form_Field::TYPE_DATE_TIME,
-		label: '',
+		label: 'Date and time:',
+		is_required: false,
 		error_messages: [
 			Form_Field::ERROR_CODE_INVALID_FORMAT => 'Invalid date format'
 		]
 	)]
 	protected ?Data_DateTime $date_time = null;
 
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 255
+	)]
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Internal name:',
+		is_required: true,
+		error_messages: [
+		]
+	)]
+	protected string $internal_name = '';
+
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 65536
+	)]
+	#[Form_Definition(
+		type: Form_Field::TYPE_TEXTAREA,
+		label: 'Internal description:',
+		is_required: false,
+		error_messages: [
+		]
+	)]
+	protected string $internal_description = '';
+	
+	
 	/**
-	 * @var Article_Localized[]
+	 * @var array<string,Article_Localized>
 	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_DATA_MODEL,
@@ -69,25 +96,8 @@ class Article extends DataModel
 	)]
 	#[Form_Definition(is_sub_forms:true)]
 	protected array $localized = [];
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_add = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_edit = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_delete = null;
-
-	/**
-	 *
-	 */
+	
+	
 	public function __construct()
 	{
 		parent::__construct();
@@ -138,38 +148,12 @@ class Article extends DataModel
 	}
 
 	/**
-	 *
-	 * @param string $search
-	 *
 	 * @return DataModel_Fetch_Instances|static[]
 	 * @noinspection PhpDocSignatureInspection
 	 */
-	public static function getList( string $search = '' ): iterable
+	public static function getList(): iterable
 	{
-
-		$where = [];
-
-		if( $search ) {
-			$search = '%' . $search . '%';
-
-			$where[] = [
-				'article_localized.title *'      => $search,
-				'OR',
-				'article_localized.text *'       => $search,
-				'OR',
-				'article_localized.annotation *' => $search,
-			];
-		}
-		
-		return static::fetchInstances(
-			$where,
-			[
-				'article.id',
-				'article.date_time',
-				'article_localized.title',
-			]
-		);
-
+		return static::fetchInstances();
 	}
 
 	/**
@@ -378,5 +362,25 @@ class Article extends DataModel
 	public function afterAdd(): void
 	{
 		MVC_Cache::reset();
+	}
+
+	public function setInternalName( string $value ) : void
+	{
+		$this->internal_name = $value;
+	}
+
+	public function getInternalName() : string
+	{
+		return $this->internal_name;
+	}
+
+	public function setInternalDescription( string $value ) : void
+	{
+		$this->internal_description = $value;
+	}
+
+	public function getInternalDescription() : string
+	{
+		return $this->internal_description;
 	}
 }

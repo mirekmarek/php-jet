@@ -8,13 +8,18 @@
 
 namespace Jet;
 
-/**
- *
- */
 abstract class DataListing_ElementBase extends BaseObject
 {
+	public const KEY = null;
 	
 	protected DataListing $listing;
+	
+	protected ?Application_Module $context_module = null;
+	
+	public function getKey(): string
+	{
+		return static::KEY;
+	}
 	
 	public function setListing( DataListing $listing ): void
 	{
@@ -25,4 +30,19 @@ abstract class DataListing_ElementBase extends BaseObject
 	{
 		return $this->listing;
 	}
+	
+	public function getContextModule(): ?Application_Module
+	{
+		if($this->context_module) {
+			return $this->context_module;
+		}
+		
+		return $this->listing->getContextModule();
+	}
+	
+	public function setContextModule( ?Application_Module $context_module ): void
+	{
+		$this->context_module = $context_module;
+	}
+
 }

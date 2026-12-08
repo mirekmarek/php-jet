@@ -18,6 +18,7 @@ use Jet\Form_Field;
 use Jet\Data_DateTime;
 use Jet\Form_Field_Password;
 use Jet\Locale;
+use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Auth_Visitor;
 use JetApplication\Application_Web;
 
@@ -31,7 +32,7 @@ use JetApplication\Application_Web;
 	id_controller_class: DataModel_IDController_AutoIncrement::class,
 	id_controller_options: ['id_property_name' => 'id']
 )]
-class Visitor extends DataModel implements Auth_Visitor
+class Visitor extends DataModel implements Auth_Visitor, Admin_CRUD_Entity_Interface
 {
 
 	/**
@@ -57,7 +58,7 @@ class Visitor extends DataModel implements Auth_Visitor
 		label: 'Username',
 		error_messages: [
 			Form_Field::ERROR_CODE_EMPTY => 'Please enter username',
-			'exists' => 'Sorry, but username %USERNAME% is registered.'
+			'exists' => 'Sorry, but username %TITLE% is registered.'
 		]
 	)]
 	protected string $username = '';
@@ -1066,18 +1067,13 @@ class Visitor extends DataModel implements Auth_Visitor
 	 */
 	public function sendWelcomeEmail( string $password ): void
 	{
-		$email_template = Main::createEmailTemplate(
-			template_id: 'welcome',
+		$email_template = new EMailTemplate_Welcome();
+		$email_template->setUser( $this );
+		
+		$email_template->sendEmail(
+			to: $this->getEmail(),
 			locale: $this->getLocale()
 		);
-
-		$email_template->setVar( 'user', $this );
-		$email_template->setVar( 'password', $password );
-
-		$email = $email_template->getEmail();
-		$email->setTo( $this->getEmail() );
-		$email->send();
-
 	}
 	
 	public function getUserIsBlocked(): bool
@@ -1111,4 +1107,8 @@ class Visitor extends DataModel implements Auth_Visitor
 	}
 	
 	
+	public function getTitle(): string
+	{
+		return $this->getUsername();
+	}
 }

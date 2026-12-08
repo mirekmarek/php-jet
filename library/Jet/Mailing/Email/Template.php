@@ -9,7 +9,7 @@
 namespace Jet;
 
 /**
- *
+ * @deprecated
  */
 class Mailing_Email_Template extends BaseObject
 {
@@ -144,6 +144,7 @@ class Mailing_Email_Template extends BaseObject
 	 */
 	public function getSubject(): string
 	{
+		/** @noinspection PhpDeprecationInspection */
 		return trim( $this->getView()->render( static::SUBJECT_VIEW ) );
 	}
 
@@ -154,6 +155,7 @@ class Mailing_Email_Template extends BaseObject
 	 */
 	public function getBodyHtml( bool $parse_images = true ): string
 	{
+		/** @noinspection PhpDeprecationInspection */
 		return $this->getView()->render( static::BODY_HTML_VIEW );
 	}
 
@@ -162,6 +164,7 @@ class Mailing_Email_Template extends BaseObject
 	 */
 	public function getBodyTxt(): string
 	{
+		/** @noinspection PhpDeprecationInspection */
 		return $this->getView()->render( static::BODY_TXT_VIEW );
 	}
 

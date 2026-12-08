@@ -9,7 +9,7 @@
 namespace Jet;
 
 /**
- *
+ * @deprecated
  */
 #[Config_Definition]
 class Mailing_Config_Sender extends Config_Section

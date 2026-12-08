@@ -1,4 +1,5 @@
-<?php
+<?php /** @noinspection PhpDeprecationInspection */
+
 /**
  *
  * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
@@ -10,7 +11,7 @@ namespace Jet;
 
 
 /**
- *
+ * @deprecated
  */
 #[Config_Definition(name: 'mailing')]
 class Mailing_Config extends Config

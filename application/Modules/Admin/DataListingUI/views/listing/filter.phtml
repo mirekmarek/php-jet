@@ -1,0 +1,156 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_button;
+use JetApplication\Admin_CRUD_Listing_Filter_Search;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View $this
+ * @var DataListing $listing
+ * @var Main $ui_module
+ */
+$listing = $this->getRaw( 'listing' );
+$grid = $listing->getGrid();
+$ui_module = $this->getRaw('ui_module');
+$filter_form = $listing->getFilterForm();
+
+$filter_is_active = false;
+$filter_search = null;
+$filters = [];
+
+foreach($listing->getFilters() as $k=>$filter){
+	if($filter->getKey()==Admin_CRUD_Listing_Filter_Search::KEY){
+		$filter_search = $filter;
+		continue;
+	}
+	
+	$filters[$k] = $filter;
+	if($filter->isActive()){
+		$filter_is_active = true;
+	}
+}
+
+$tr_dictionary = Application_Service_Admin::DataListingUI()->getModuleManifest()->getName();
+$_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
+	return Tr::_($text, $data, dictionary: $tr_dictionary );
+};
+?>
+<script>
+	const Filter = {
+		filter_visible: <?=json_encode($filter_is_active)?>,
+
+		toggle: ()=>{
+			if(Filter.filter_visible) {
+				Filter.filter_visible = false;
+
+				$('#filter_caret_down').show();
+				$('#filter_caret_up').hide();
+
+				$('#filter').hide();
+
+			} else {
+				Filter.filter_visible = true;
+
+				$('#filter_caret_up').show();
+				$('#filter_caret_down').hide();
+
+				$('#filter').show();
+
+			}
+		},
+
+		reset: ( filter_id )=> {
+
+			const container = document.getElementById('filter_'+filter_id);
+
+			if (container) {
+				const fields = container.querySelectorAll('input, select, textarea');
+
+				fields.forEach(field => {
+					const tag = field.tagName.toLowerCase();
+					const type = field.type ? field.type.toLowerCase() : '';
+
+					if (type === 'checkbox' || type === 'radio') {
+						field.checked = false;
+					} else if (tag === 'select') {
+						field.selectedIndex = field.multiple ? -1 : 0;
+					} else if (tag === 'input' || tag === 'textarea') {
+						field.value = '';
+					}
+				});
+			}
+
+			document.getElementById('filter_form').submit();
+		}
+	};
+
+</script>
+
+
+
+<?= $filter_form->start() ?>
+
+<div class="card shadow-sm" style="margin: 10px;padding: 20px;">
+	<div style="display: flex;align-items: center;gap: 20px;">
+		<div style="width: 50%">
+			<?=$filter_search ? $filter_search->renderForm() : ''?>
+		</div>
+		
+		<?php if( count($filters) ): ?>
+			<a href="" onclick="Filter.toggle();return false;" class="btn btn-primary">
+				<?=UI::icon('caret-down')->setId('filter_caret_down')->addCustomCssStyle('display:'.(!$filter_is_active?'':'none'))?>
+				<?=UI::icon('caret-up')->setId('filter_caret_up')->addCustomCssStyle('display:'.($filter_is_active?'':'none'))?>
+				<?=$_('Filter')?>
+			</a>
+		<?php endif; ?>
+		
+		<a href="" onclick="DisplayedColumnsSetting.toggle();return false;" class="btn btn-link">
+			<?=UI::icon('caret-down')->setId('column_schema_settings_caret_down')?>
+			<?=UI::icon('caret-up')->setId('column_schema_settings_caret_up')->addCustomCssStyle('display:none')?>
+			<?=$_('Displayed columns setting')?>
+		</a>
+	
+	</div>
+</div>
+
+<div id="filter" style="display: <?=$filter_is_active?'block':'none'?>;margin-left: 10px;margin-right: 10px;margin-bottom: 50px;" class="card card-body shadow">
+	<?php
+	foreach($filters as $filter):
+		echo  $filter->renderForm();
+	endforeach;
+	?>
+	
+	<div style="text-align: center">
+		
+		
+		<?php
+		echo UI::button($_('Set filter'))
+			->setClass(UI_button::CLASS_PRIMARY)
+			->setIcon('filter')
+			->setType(UI_button::TYPE_SUBMIT);
+		
+		if($filter_is_active):
+			echo UI::button($_('Cancel filter'))
+				->setClass(UI_button::CLASS_INFO)
+				->setIcon('cancel')
+				->setUrl('?');
+		endif;
+		
+		?>
+	
+	</div>
+</div>
+
+<?= $filter_form->end() ?>

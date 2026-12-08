@@ -12,6 +12,7 @@ use Jet\DataModel_Definition_Model_Main as Jet_DataModel_Definition_Model_Main;
 use Jet\Form;
 use Jet\DataModel;
 use Jet\DataModel_IDController_AutoIncrement;
+use Jet\Form_Field_Checkbox;
 use JetStudio\ClassCreator_Class;
 use JetStudio\ClassCreator_UseClass;
 use JetStudio\ClassCreator_Class_Property;
@@ -49,96 +50,105 @@ class DataModel_Definition_Model_Main extends Jet_DataModel_Definition_Model_Mai
 	{
 		if( !static::$create_form ) {
 			static::$create_form = static::getCreateForm_Main();
+			
+			$setup_as_CRUD = new Form_Field_Checkbox('setup_as_crud_entity', 'Setup as CRUD entity');
+			$setup_as_CRUD->setDefaultValue( true );
+			static::$create_form->addField( $setup_as_CRUD );
 		}
 
 		return static::$create_form;
 	}
-
-	/**
-	 * @return ClassCreator_Class
-	 */
-	public function createClass_initClass(): ClassCreator_Class
+	
+	public function createClass_initClass(): void
 	{
 
 		$class = new ClassCreator_Class();
 
-		$class->setNamespace( $this->_class->getNamespace() );
-		$class->setName( $this->_class->getClassName() );
+		$class->setNamespace( $this->_class_meta_info->getNamespace() );
+		$class->setName( $this->_class_meta_info->getClassName() );
 
 		$class->addUse( new ClassCreator_UseClass( 'Jet', 'DataModel' ) );
 		$class->addUse( new ClassCreator_UseClass( 'Jet', 'DataModel_Definition' ) );
 
 		$class->setExtends( $this->createClass_getExtends( $class, 'DataModel' ) );
 
-		return $class;
+		$this->class = $class;
 	}
 
-	/**
-	 * @param ClassCreator_Class $class
-	 * @param bool $non_existing_class
-	 */
-	public function createClass_methods( ClassCreator_Class $class, bool $non_existing_class ): void
+
+	public function createClass_setupAsCRUDEntity() : void
 	{
+		$class = $this->class;
+		
+		$class->addUse(  new ClassCreator_UseClass( 'JetApplication', 'Admin_CRUD_Entity_Interface' )  );
+		$class->addImplements( 'Admin_CRUD_Entity_Interface' );
+		
+		$class->addUse( new ClassCreator_UseClass( 'Jet', 'Form' ) );
+		
+		
+		$_form_edit = new ClassCreator_Class_Property( '_form_edit', 'Form', 'Form' );
+		$_form_edit->setDefaultValue( null );
+		$class->addProperty( $_form_edit );
+		
+		$_form_add = new ClassCreator_Class_Property( '_form_add', 'Form', 'Form' );
+		$_form_add->setDefaultValue( null );
+		$class->addProperty( $_form_add );
+		
+		$getEditForm = $class->createMethod( 'getEditForm' );
+		$getEditForm->setReturnType( 'Form' );
+		$getEditForm->line( 1, 'if(!$this->_form_edit) {' );
+		$getEditForm->line( 2, '$this->_form_edit = $this->createForm(\'edit_form\');' );
+		$getEditForm->line( 1, '}' );
+		$getEditForm->line( 1, '' );
+		$getEditForm->line( 1, 'return $this->_form_edit;' );
+		
+		$catchEditForm = $class->createMethod( 'catchEditForm' );
+		$catchEditForm->setReturnType( 'bool' );
+		$catchEditForm->line( 1, 'return $this->getEditForm()->catch();' );
+		
+		
+		$getAddForm = $class->createMethod( 'getAddForm' );
+		$getAddForm->setReturnType( 'Form' );
+		$getAddForm->line( 1, 'if(!$this->_form_add) {' );
+		$getAddForm->line( 2, '$this->_form_add = $this->createForm(\'add_form\');' );
+		$getAddForm->line( 1, '}' );
+		$getAddForm->line( 1, '' );
+		$getAddForm->line( 1, 'return $this->_form_add;' );
+		
+		$catchAddForm = $class->createMethod( 'catchAddForm' );
+		$catchAddForm->setReturnType( 'bool' );
+		$catchAddForm->line( 1, 'return $this->getAddForm()->catch();' );
+		
+		
+		$get = $class->createMethod( 'get' );
+		$get->setIsStatic( true );
+		$get->addParameter( 'id' )->setType( 'int|string' );
+		$get->setReturnType( 'static|null' );
+		$get->line( 1, 'return static::load( $id );' );
+		
+		$class->addUse( new ClassCreator_UseClass('Jet', 'DataModel_Fetch_Instances') );
+		
+		$getList = $class->createMethod( 'getList' );
+		$getList->setDocBlockIsNeeded( true );
+		$getList->setIsStatic( true );
+		$getList->setReturnType( 'iterable' );
+		$getList->setReturnTypeNoInspection( true );
+		$getList->setReturnTypeForDoc( 'static[]|DataModel_Fetch_Instances' );
+		$getList->line( 1, '$where = [];' );
+		$getList->line( 1, '' );
+		$getList->line( 1, 'return static::fetchInstances( $where );' );
+		
+		$get = $class->createMethod( 'getTitle' );
+		$get->setReturnType( 'string' );
+		$get->line( 1, '//TODO: Implement getTitle() method.' );
+		
+	}
+	
+	public function createClass_methods(): void
+	{
+		$class = $this->class;
 		$model = $this;
-
-		if($non_existing_class) {
-			$class->addUse( new ClassCreator_UseClass( 'Jet', 'Form' ) );
-			//$class->addUse( new ClassCreator_UseClass( 'Jet', 'Form_Field' ) );
-			
-			
-			$_form_edit = new ClassCreator_Class_Property( '_form_edit', 'Form', 'Form' );
-			$_form_edit->setDefaultValue( null );
-			$class->addProperty( $_form_edit );
-			
-			$_form_add = new ClassCreator_Class_Property( '_form_add', 'Form', 'Form' );
-			$_form_add->setDefaultValue( null );
-			$class->addProperty( $_form_add );
-			
-			$getEditForm = $class->createMethod( 'getEditForm' );
-			$getEditForm->setReturnType( 'Form' );
-			$getEditForm->line( 1, 'if(!$this->_form_edit) {' );
-			$getEditForm->line( 2, '$this->_form_edit = $this->createForm(\'edit_form\');' );
-			$getEditForm->line( 1, '}' );
-			$getEditForm->line( 1, '' );
-			$getEditForm->line( 1, 'return $this->_form_edit;' );
-			
-			$catchEditForm = $class->createMethod( 'catchEditForm' );
-			$catchEditForm->setReturnType( 'bool' );
-			$catchEditForm->line( 1, 'return $this->getEditForm()->catch();' );
-			
-			
-			$getAddForm = $class->createMethod( 'getAddForm' );
-			$getAddForm->setReturnType( 'Form' );
-			$getAddForm->line( 1, 'if(!$this->_form_add) {' );
-			$getAddForm->line( 2, '$this->_form_add = $this->createForm(\'add_form\');' );
-			$getAddForm->line( 1, '}' );
-			$getAddForm->line( 1, '' );
-			$getAddForm->line( 1, 'return $this->_form_add;' );
-			
-			$catchAddForm = $class->createMethod( 'catchAddForm' );
-			$catchAddForm->setReturnType( 'bool' );
-			$catchAddForm->line( 1, 'return $this->getAddForm()->catch();' );
-			
-			
-			$get = $class->createMethod( 'get' );
-			$get->setIsStatic( true );
-			$get->addParameter( 'id' )->setType( 'int|string' );
-			$get->setReturnType( 'static|null' );
-			$get->line( 1, 'return static::load( $id );' );
-			
-			$class->addUse( new ClassCreator_UseClass('Jet', 'DataModel_Fetch_Instances') );
-			
-			$getList = $class->createMethod( 'getList' );
-			$getList->setDocBlockIsNeeded( true );
-			$getList->setIsStatic( true );
-			$getList->setReturnType( 'iterable' );
-			$getList->setReturnTypeNoInspection( true );
-			$getList->setReturnTypeForDoc( 'static[]|DataModel_Fetch_Instances' );
-			$getList->line( 1, '$where = [];' );
-			$getList->line( 1, '' );
-			$getList->line( 1, 'return static::fetchInstances( $where );' );
-		}
-
+		
 		foreach( $model->getProperties() as $property ) {
 			if(
 				$property->isInherited() &&
@@ -155,7 +165,7 @@ class DataModel_Definition_Model_Main extends Jet_DataModel_Definition_Model_Mai
 		}
 
 	}
-
+	
 
 	/**
 	 * @return bool|DataModel_Definition_Model_Main
@@ -171,18 +181,24 @@ class DataModel_Definition_Model_Main extends Jet_DataModel_Definition_Model_Mai
 			return false;
 		}
 
-		$class = static::catchCreateForm_createClass( $form );
+		$class_meta_info = static::catchCreateForm_createClassMetaInfo( $form );
 
-		$model = new DataModel_Definition_Model_Main();
-		$model->setClass( $class );
+		$model_definition = new static();
+		$model_definition->setClassMetainfo( $class_meta_info );
 		
-		static::catchCreateForm_modelMainSetup( $form, $model );
+		static::catchCreateForm_modelMainSetup( $form, $model_definition );
 		
-		if( !$model->create() ) {
+		$model_definition->createClass();
+		if($form->field('setup_as_crud_entity')->getValue()) {
+			$model_definition->createClass_setupAsCRUDEntity();
+		}
+		
+		
+		if( !$model_definition->create() ) {
 			return false;
 		}
 		
-		return $model;
+		return $model_definition;
 	}
 
 }

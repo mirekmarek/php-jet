@@ -1,8 +1,8 @@
 <?php
 return [
-	'vendor' => '',
+	'vendor' => 'Miroslav Marek',
 	'version' => '',
-	'label' => 'Exports.Manager',
+	'label' => 'Exports - Manager',
 	'description' => '',
 	'is_mandatory' => false,
 ];

@@ -1,5 +1,4 @@
 <?php
-
 /**
  *
  * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
@@ -9,222 +8,76 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Roles;
 
-use Jet\Factory_MVC;
-use Jet\Logger;
 use JetApplicationModule\Web\Auth\Entity\Role;
 
-use Jet\MVC_Controller_Router_AddEditDelete;
-use Jet\MVC_Controller_Default;
+use Jet\DataListing;
+use JetApplication\Admin_CRUD_Controller;
+use JetApplication\Admin_CRUD_Entity_Interface;
 
-use Jet\UI_messages;
-
-use Jet\Http_Headers;
-use Jet\Http_Request;
-use Jet\Tr;
-use Jet\Navigation_Breadcrumb;
-
-/**
- *
- */
-class Controller_Main extends MVC_Controller_Default
+class Controller_Main extends Admin_CRUD_Controller
 {
-	protected ?MVC_Controller_Router_AddEditDelete $router = null;
+	protected string $create_button_label = 'Create new role';
+	protected string $create_title = 'Create new role';
 	
-	protected ?Role $role = null;
+	protected string $created_log_event = 'web_role_created';
+	protected string $created_log_message = 'Web role created';
+	protected string $created_ui_message = 'Role <b>%TITLE%</b> has been created';
 	
-	protected ?Listing $listing = null;
+	protected string $updated_log_event = 'web_role_updated';
+	protected string $updated_log_message = 'Web role updated';
+	protected string $updated_ui_message = 'Role <b>%TITLE%</b> has been updated';
 	
-	public function getControllerRouter(): MVC_Controller_Router_AddEditDelete
+	protected string $deleted_log_event = 'web_role_deleted';
+	protected string $deleted_log_message = 'Web role deleted';
+	protected string $deleted_ui_message = 'Role <b>%TITLE%</b> has been deleted';
+	
+	protected string $edit_navigation_title = 'Edit role <b>%TITLE%</b>';
+	protected string $view_navigation_title = 'Role detail <b>%TITLE%</b>';
+	
+	protected function listingFactory(): DataListing
 	{
-		if( !$this->router ) {
-			$this->router = new MVC_Controller_Router_AddEditDelete(
-				controller: $this,
-				item_catcher: function( $id ) : bool {
-					return (bool)($this->role = Role::get( $id ));
-				},
-				actions_map: [
-					'listing' => Main::ACTION_GET,
-					'view'    => Main::ACTION_GET,
-					'add'     => Main::ACTION_ADD,
-					'edit'    => Main::ACTION_UPDATE,
-					'delete'  => Main::ACTION_DELETE,
-				]
-			);
-		}
-		
-		return $this->router;
+		return new Listing();
 	}
 	
-	protected function getListing() : Listing
+	protected function newItemFactory(): Admin_CRUD_Entity_Interface
 	{
-		if(!$this->listing) {
-			$column_view = Factory_MVC::getViewInstance( $this->view->getScriptsDir().'list/column/' );
-			$column_view->setController( $this );
-			$filter_view = Factory_MVC::getViewInstance( $this->view->getScriptsDir().'list/filter/' );
-			$filter_view->setController( $this );
-			
-			$this->listing = new Listing(
-				column_view: $column_view,
-				filter_view: $filter_view
-			);
-		}
-		
-		return $this->listing;
+		return new Role();
 	}
 	
-	
-	public function listing_Action(): void
+	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
 	{
-		
-		$listing = $this->getListing();
-		$listing->handle();
-		
-		$this->view->setVar( 'listing', $listing );
-		
-		$this->output( 'list' );
+		return Role::get( (string)$id );
 	}
 	
-	protected function handleListingOnDetail() : void
+	protected function getActionToACLMap(): array
 	{
-		$listing = $this->getListing();
-		$listing->handle();
-		
-		$list_uri = $listing->getURI();
-		Navigation_Breadcrumb::getItems()[1]->setURL( $list_uri );
-		$this->view->setVar( 'list_url', $list_uri );
+		return [
+			'listing' => Main::ACTION_GET,
+			'view'    => Main::ACTION_GET,
+			'add'     => Main::ACTION_ADD,
+			'edit'    => Main::ACTION_UPDATE,
+			'delete'  => Main::ACTION_DELETE,
+		];
 	}
 	
-	public function add_Action(): void
+	protected function setupAction() : void
 	{
-		$this->handleListingOnDetail();
-		Navigation_Breadcrumb::addURL( Tr::_( 'Create a new Role' ) );
-		
-		$role = new Role();
-		
-		$form = $role->getAddForm();
-		
-		if( $role->catchAddForm() ) {
-			$role->save();
-			
-			Logger::success(
-				event: 'visitor_role_created',
-				event_message: 'Role created',
-				context_object_id: $role->getId(),
-				context_object_name: $role->getName(),
-				context_object_data: $role
-			);
-			
-			UI_messages::success(
-				Tr::_( 'Role <b>%ROLE_NAME%</b> has been created', ['ROLE_NAME' => $role->getName()] )
-			);
-			
-			Http_Headers::reload( ['id' => $role->getId()], ['action'] );
-		}
-		
-		
-		$this->view->setVar( 'has_access', true );
-		$this->view->setVar( 'form', $form );
-		$this->view->setVar( 'available_privileges_list', array_keys(Role::getAvailablePrivilegesList() ));
-		
-		$this->output( 'edit' );
-	}
-	
-	/**
-	 */
-	public function edit_Action(): void
-	{
-		$this->handleListingOnDetail();
-		$role = $this->role;
-		
-		Navigation_Breadcrumb::addURL( Tr::_( 'Edit role <b>%ROLE_NAME%</b>', ['ROLE_NAME' => $role->getName()] ) );
-		
-		$form = $role->getEditForm();
-		
-		if( $role->catchEditForm() ) {
-			$role->save();
-			
-			Logger::success(
-				event: 'visitor_role_updated',
-				event_message: 'Role updated',
-				context_object_id: $role->getId(),
-				context_object_name: $role->getName(),
-				context_object_data: $role
-			);
-			
-			UI_messages::success(
-				Tr::_( 'Role <b>%ROLE_NAME%</b> has been updated', ['ROLE_NAME' => $role->getName()] )
-			);
-			
-			Http_Headers::reload();
-		}
-		
-		$this->view->setVar( 'form', $form );
-		$this->view->setVar( 'role', $role );
 		$this->view->setVar( 'available_privileges_list', array_keys(Role::getAvailablePrivilegesList()) );
-		
-		$this->output( 'edit' );
 	}
 	
-	/**
-	 *
-	 */
-	public function view_Action(): void
+	protected function setupAddAction() : void
 	{
-		$this->handleListingOnDetail();
-		$role = $this->role;
-		
-		Navigation_Breadcrumb::addURL(
-			Tr::_( 'Role detail <b>%ROLE_NAME%</b>', ['ROLE_NAME' => $role->getName()] )
-		);
-		
-		$form = $role->getEditForm();
-		
-		$this->view->setVar( 'has_access', false );
-		$this->view->setVar( 'form', $form );
-		$this->view->setVar( 'role', $role );
-		$this->view->setVar( 'available_privileges_list', array_keys(Role::getAvailablePrivilegesList()) );
-		
-		$form->setIsReadonly();
-		
-		$this->output( 'edit' );
+		$this->setupAction();
 	}
 	
-	
-	/**
-	 *
-	 */
-	public function delete_action(): void
+	protected function setupViewAction() : void
 	{
-		$this->handleListingOnDetail();
-		$role = $this->role;
-		
-		Navigation_Breadcrumb::addURL(
-			Tr::_( 'Delete role <b>%ROLE_NAME%</b>', ['ROLE_NAME' => $role->getName()] )
-		);
-		
-		if( Http_Request::POST()->getString( 'delete' ) == 'yes' ) {
-			$role->delete();
-			
-			Logger::success(
-				event: 'visitor_role_deleted',
-				event_message: 'Role deleted',
-				context_object_id: $role->getId(),
-				context_object_name: $role->getName(),
-				context_object_data: $role
-			);
-			
-			UI_messages::info( Tr::_( 'Role <b>%ROLE_NAME%</b> has been deleted', ['ROLE_NAME' => $role->getName()] ) );
-			Http_Headers::reload( [], [
-				'action',
-				'id'
-			] );
-		}
-		
-		
-		$this->view->setVar( 'role', $role );
-		
-		$this->output( 'delete-confirm' );
+		$this->setupAction();
 	}
 	
+	protected function setupEditAction() : void
+	{
+		$this->setupAction();
+	}
 	
 }

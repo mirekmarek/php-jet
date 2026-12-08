@@ -1,0 +1,52 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing;
+use Jet\DataListing_Column;
+use Jet\MVC_View;
+use Jet\UI;
+use Jet\UI_button;
+
+/**
+ * @var MVC_View $this
+ * @var object $item
+ * @var DataListing $listing
+ * @var Main $UI_module
+ * @var DataListing_Column $column
+ */
+
+$listing = $this->getRaw('listing');
+$item = $this->getRaw('item');
+$column = $this->getRaw('column');
+
+$item_operator = $listing->getItemOperator();
+$delete_uri = $item_operator->getDeleteURL( $item );
+$edit_uri = $item_operator->getEditURL( $item );
+$UI_module = $column->getContextModule();
+$operations = $listing->getOperations( true );
+?>
+
+<div style="justify-content:left; display: grid;grid-template-columns: auto auto auto;align-items: center;gap:10px;text-wrap: nowrap;">
+	<div>
+		<?php if( count($operations) ): ?>
+			<input type="checkbox" class="listing-select-checkbox" value="<?=$item_operator->getId( $item )?>" style="margin-right: 10px;" onchange="List.toggle();">
+		<?php endif; ?>
+	</div>
+	<div>
+		<?php if( $delete_uri ):
+			echo UI::button_delete(' ')->setUrl( $delete_uri )->setSize( UI_button::SIZE_EXTRA_SMALL )->addCustomCssStyle("margin-right:20px;");
+		endif; ?>
+	</div>
+	<div>
+		<?php if( $edit_uri ):
+			echo UI::button_edit()->setUrl( $edit_uri )->setSize( UI_button::SIZE_EXTRA_SMALL );
+		endif; ?>
+	</div>
+</div>

@@ -4,33 +4,18 @@ namespace JetApplicationModule\Content\Articles\Admin;
 use Jet\Locale;
 use Jet\MVC_View;
 use Jet\Form;
-use Jet\Form_Renderer;
 
-use Jet\UI;
+use Jet\Tr;
 use JetApplication\Application_Service_Admin;
+use JetApplicationModule\Content\Articles\Entity\Article;
 
 /**
  * @var MVC_View $this
  * @var Form $form
+ * @var Article $item
  */
-
+$item = $this->getRaw( 'item' );
 $form = $this->getRaw( 'form' );
-
-$form->renderer()->setDefaultLabelWidth( [
-	Form_Renderer::LJ_SIZE_EXTRA_SMALL => 12,
-	Form_Renderer::LJ_SIZE_SMALL => 12,
-	Form_Renderer::LJ_SIZE_MEDIUM => 2,
-	Form_Renderer::LJ_SIZE_LARGE => 2
-] );
-$form->renderer()->setDefaultFieldWidth( [
-	Form_Renderer::LJ_SIZE_EXTRA_SMALL => 12,
-	Form_Renderer::LJ_SIZE_SMALL => 12,
-	Form_Renderer::LJ_SIZE_MEDIUM => 10,
-	Form_Renderer::LJ_SIZE_LARGE => 8
-] );
-
-//$form->field( 'text' )->input()->addCustomCssStyle( 'height:400px' );
-
 
 $image_manager = Application_Service_Admin::ImageManager();
 
@@ -39,51 +24,44 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 <?= $form->start(); ?>
 
-<div class="row toolbar" id="main-toolbar">
-	<div class="col-md-12">
-		<?= UI::button_goBack()->setUrl($this->getString( 'list_url' )) ?>
-
-		<?php if( !$form->getIsReadonly() ): ?>
-			<?= UI::button_save() ?>
-		<?php endif; ?>
-	</div>
+<div class="toolbar" id="main-toolbar">
+	<?= Application_Service_Admin::UI()->renderEditToolber( $this ); ?>
 </div>
 
-<div class="row">
-	<div class="col-md-12" id="main-col">
+<div id="main-col">
 
-		<?= $form->field( 'date_time' ) ?>
-		
-		<?php foreach( $form->getSubFormPrefixes('/localized') as $locale => $prefix ):
-			$locale = new Locale($locale);
-			
-			$form->field( $prefix . 'text' )->input()->addCustomCssStyle( 'height:400px' );
-			
-			$image_field = $form->field($prefix . 'title_image');
-			?>
-			<?php
-			// <legend> only groups fields for assistive tech when it is the first child of
-			// a <fieldset> - on its own it was just unstyled text and these per-locale
-			// field clusters weren't grouped at all.
-			?>
-			<fieldset>
-			<legend><?= UI::flag( $locale ) ?>&nbsp;<?= $locale->getName() ?></legend>
-		
-			<?php if($image_manager): ?>
-			<?=$image_field->row()->start()?>
-				<?=$image_field->label()?>
-				<?=$image_field->container()->start()?>
-					<?= $image_manager->renderSelectImageWidget( $image_field ); ?>
-				<?=$image_field->container()->end()?>
-			<?=$image_field->row()->end()?>
-			<?php endif; ?>
-		
-			<?= $form->field( $prefix . 'title' ) ?>
-			<?= $form->field( $prefix . 'annotation' ) ?>
-			<?= $form->field( $prefix . 'text' ) ?>
-			</fieldset>
+	<?= $form->field( 'internal_name' ) ?>
+	<?= $form->field( 'internal_description' ) ?>
+	<?= $form->field( 'date_time' ) ?>
 
-		<?php endforeach; ?>
-	</div>
+	<fieldset>
+		<legend><?=Tr::_('Content')?></legend>
+
+		<?=Application_Service_Admin::UI()->renderLocalized(
+			$item::getLocales(),
+			function( Locale $locale ) use ($form, $image_manager, $item) : void {
+
+				$prefix = '/localized/'.$locale.'/';
+				$form->field( $prefix . 'text' )->input()->addCustomCssStyle( 'height:400px' );
+
+				if( $image_manager ):
+					$image_field = $form->field( $prefix . 'title_image' );
+
+					echo $image_field->row()->start();
+					echo $image_field->label();
+					echo $image_field->container()->start();
+					echo $image_manager->renderSelectImageWidget( $item, 'annotation', $image_field );
+					echo $image_field->container()->end();
+					echo $image_field->row()->end();
+				endif;
+
+				echo $form->field( $prefix . 'title' );
+				echo $form->field( $prefix . 'annotation' );
+				echo $form->field( $prefix . 'text' );
+			}
+		);?>
+	</fieldset>
 </div>
 <?= $form->end(); ?>
+
+<br><br><br><br><br><br>

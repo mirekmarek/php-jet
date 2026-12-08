@@ -7,21 +7,19 @@
  */
 namespace JetApplicationModule\Admin\Auth\Admin\Users;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplicationModule\Admin\Auth\Entity\Administrator;
 
-class Listing_Column_ID extends DataListing_Column
+use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
+
+class Listing_Column_ID extends Admin_CRUD_Listing_Column_StandardLink
 {
 	public const KEY = 'id';
+	protected string $title = 'ID';
 	
-	public function getKey(): string
+	
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Administrator $item */
+		return (string)$item->getId();
 	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('ID');
-	}
-	
 }

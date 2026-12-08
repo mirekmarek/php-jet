@@ -7,12 +7,15 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\Factory_MVC;
+use Jet\DataListing_ItemOperator;
+use Jet\DataModel;
 use Jet\Http_Request;
 
 use Jet\MVC_Controller_Default;
 use Jet\Tr;
 use Jet\Navigation_Breadcrumb;
+use JetApplication\Application_Service_Admin;
+use JetApplication\Application_Service_Admin_DataListingUI;
 
 /**
  *
@@ -23,8 +26,7 @@ class Controller_Main extends MVC_Controller_Default
 	protected ?Event $event = null;
 	
 	protected ?Listing $listing = null;
-	
-	protected string $export_key = '';
+	protected ?Application_Service_Admin_DataListingUI $listing_ui = null;
 	
 	
 	public function resolve(): bool|string
@@ -37,71 +39,66 @@ class Controller_Main extends MVC_Controller_Default
 			return 'view';
 		}
 		
-		if(
-			($export_key=$GET->getString('export')) &&
-			$this->getListing()->exportExists($export_key)
-		)  {
-			$this->export_key = $export_key;
-			return 'export';
-		}
-		
 		return 'listing';
 	}
 	
 	protected function getListing() : Listing
 	{
 		if(!$this->listing) {
-			$column_view = Factory_MVC::getViewInstance( $this->view->getScriptsDir().'list/column/' );
-			$column_view->setController( $this );
-			$filter_view = Factory_MVC::getViewInstance( $this->view->getScriptsDir().'list/filter/' );
-			$filter_view->setController( $this );
-			
-			$this->listing = new Listing(
-				column_view: $column_view,
-				filter_view: $filter_view
-			);
+			$this->listing = new Listing();
+			$this->listing->setItemOperator( new class extends DataListing_ItemOperator {
+				public function getDeleteURL( DataModel|string|int $item_or_id ): false
+				{
+					return false;
+				}
+				
+				public function getEditURL( DataModel|string|int $item_or_id ): string
+				{
+					return Http_Request::currentURL(set_GET_params: ['id'=>$this->getId($item_or_id)]);
+				}
+				
+				public function userCanEdit(): bool
+				{
+					return true;
+				}
+				
+				public function userCanDelete(): bool
+				{
+					return false;
+				}
+			});
 		}
 		
 		return $this->listing;
 	}
 	
+	protected function getListingUI() : Application_Service_Admin_DataListingUI
+	{
+		if(!$this->listing_ui) {
+			$listing = $this->getListing();
+			$listing->handle();
+			
+			$this->listing_ui = Application_Service_Admin::DataListingUI();
+			$this->listing_ui->init( $listing, $this->module );
+			
+		}
+
+		return $this->listing_ui;
+	}
+	
 	public function listing_Action() : void
 	{
-		$listing = $this->getListing();
-		$listing->handle();
 		
-		$this->view->setVar( 'listing', $listing );
-		
-		$this->output( 'list' );
+		$this->content->output( $this->getListingUI()->render() );
 	}
-	
-	public function export_Action() : void
-	{
-		$listing = $this->getListing();
-		$listing->handle();
-		$listing->export( $this->export_key )->export();
-	}
-	
 	
 	public function view_Action() : void
 	{
 		$event = $this->event;
-		$listing = $this->getListing();
-		$listing->handle();
 		
-		$list_uri = $listing->getURI();
-		
-		if(($prev_item_id = $listing->getPrevItemId( $event->getId() ))) {
-			$this->view->setVar( 'prev_item_url', $listing->getItemURI( (int)$prev_item_id ) );
-		}
-		if(($next_item_id = $listing->getNextItemId( $event->getId() ))) {
-			$this->view->setVar( 'next_item_url', $listing->getItemURI( (int)$next_item_id ) );
-		}
-		
-		Navigation_Breadcrumb::getItems()[1]->setURL( $list_uri );
 		Navigation_Breadcrumb::addURL( Tr::_( 'View event <b>%ITEM_NAME%</b>', [ 'ITEM_NAME' => '['.$event->getId().'] '.$event->getEventMessage() ] ) );
 		
-		$this->view->setVar( 'list_url', $list_uri );
+		$this->view->setVar( 'listing_ui', $this->getListingUI() );
 		$this->view->setVar( 'event', $event );
 		
 		$this->output( 'view' );

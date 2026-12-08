@@ -67,5 +67,20 @@ trait DataListing_Traits_Exports
 	{
 		$this->export_limit = $export_limit;
 	}
-
+	
+	public function getExportURL( DataListing_Export $export ) : string
+	{
+		return Http_Request::currentURI(['export'=>$export->getKey()]);
+	}
+	
+	public function performExports() : void
+	{
+		if(
+			($export_key=Http_Request::GET()->getString('export')) &&
+			$this->exportExists($export_key)
+		)  {
+			$this->export( $export_key )->export();
+		}
+		
+	}
 }

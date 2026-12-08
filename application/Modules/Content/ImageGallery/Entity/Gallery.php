@@ -8,7 +8,7 @@
 
 namespace JetApplicationModule\Content\ImageGallery\Entity;
 
-use JetApplication\Application_Web;
+use JetApplication\Admin_CRUD_Entity_Interface;
 
 use Jet\DataModel;
 use Jet\DataModel_Definition;
@@ -28,33 +28,41 @@ use Jet\Tr;
 use Jet\Data_Tree;
 use Jet\IO_Dir;
 
-use Jet\Locale;
-
-use Jet\MVC;
-
-use Jet\MVC_Page_Interface;
 use Jet\SysConf_URI;
 use Jet\Exception;
 
-/**
- *
- */
+
 #[DataModel_Definition(
 	name: 'gallery',
 	database_table_name: 'image_galleries',
 	id_controller_class: DataModel_IDController_UniqueString::class,
+	id_controller_options: [
+		'id_property_name' => 'id'
+	],
+	key: [
+		'name' => 'context',
+		'property_names' => [
+			'context_object_class',
+			'context_object_id',
+			'context_object_specification'
+		],
+		'type' => DataModel::KEY_TYPE_INDEX
+	],
 	relation: [
 		'related_to_class_name' => Gallery_Image::class,
-		'join_by_properties'    => ['id' => 'gallery_id'],
-		'join_type'             => DataModel_Query::JOIN_TYPE_LEFT_OUTER_JOIN
+		'join_by_properties' => [
+			'id' => 'gallery_id'
+		],
+		'join_type' => DataModel_Query::JOIN_TYPE_LEFT_OUTER_JOIN
 	]
 )]
-class Gallery extends DataModel
+class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 {
-
-	/**
-	 * @var ?Data_Tree
-	 */
+	protected ?Form $_form_add = null;
+	protected ?Form $_form_edit = null;
+	protected ?Form $_form_image_upload = null;
+	protected ?Form $_form_image_delete = null;
+	
 	protected static ?Data_Tree $_tree = null;
 
 	/**
@@ -62,9 +70,6 @@ class Gallery extends DataModel
 	 */
 	protected static array $__galleries = [];
 
-	/**
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID
 	)]
@@ -73,24 +78,64 @@ class Gallery extends DataModel
 	)]
 	protected string $parent_id = '';
 
-	/**
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID,
 		is_id: true
 	)]
 	protected string $id = '';
-
-	/**
-	 * @var Gallery_Localized[]
-	 */
+	
+	
 	#[DataModel_Definition(
-		type: DataModel::TYPE_DATA_MODEL,
-		data_model_class: Gallery_Localized::class
+		type: DataModel::TYPE_BOOL,
+		is_key: true
 	)]
-	#[Form_Definition(is_sub_forms: true)]
-	protected array $localized = [];
+	protected bool $is_hidden = false;
+	
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 255
+	)]
+	protected string $context_object_class = '';
+	
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 255
+	)]
+	protected string $context_object_id = '';
+	
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 255
+	)]
+	protected string $context_object_specification = '';
+	
+	
+	
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 255
+	)]
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Internal name:',
+		is_required: true,
+		error_messages: [
+		]
+	)]
+	protected string $internal_name = '';
+	
+	#[DataModel_Definition(
+		type: DataModel::TYPE_STRING,
+		max_len: 65536
+	)]
+	#[Form_Definition(
+		type: Form_Field::TYPE_TEXTAREA,
+		label: 'Internal description:',
+		is_required: false,
+		error_messages: [
+		]
+	)]
+	protected string $internal_description = '';
 
 
 	/**
@@ -105,25 +150,6 @@ class Gallery extends DataModel
 	protected ?DataModel_Fetch_Instances $_children = null;
 
 
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_add = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_edit = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_image_upload = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_image_delete = null;
 
 	/**
 	 *
@@ -174,24 +200,6 @@ class Gallery extends DataModel
 	}
 
 
-	/**
-	 * @param string $path
-	 * @param Locale $locale
-	 *
-	 * @return Gallery|null
-	 */
-	public static function resolveGalleryByURL( string $path, Locale $locale ): Gallery|null
-	{
-
-		return static::load(
-			[
-				'gallery_localized.URI_fragment' => $path,
-				'AND',
-				'gallery_localized.locale'       => $locale
-			]
-		);
-
-	}
 
 	/**
 	 * @param string $search
@@ -205,7 +213,7 @@ class Gallery extends DataModel
 
 		return static::fetchInstances(
 			[
-				'gallery_localized.title *' => $search,
+				'internal_name *' => $search,
 				'OR',
 				'image.file_name *'         => $search
 			]
@@ -213,14 +221,12 @@ class Gallery extends DataModel
 
 	}
 
-
-	/**
-	 * @return Data_Tree
-	 */
 	public static function getTree(): Data_Tree
 	{
 		if( !static::$_tree ) {
-			$data = static::fetchInstances();
+			$data = static::fetchInstances( where: [
+				'is_hidden' => false
+			] );
 
 			static::$_tree = new Data_Tree();
 			static::$_tree->setLabelGetterMethodName( 'getTitle' );
@@ -231,55 +237,14 @@ class Gallery extends DataModel
 
 		return static::$_tree;
 	}
-
-
-	/**
-	 *
-	 */
-	public function __construct()
-	{
-		parent::__construct();
-		$this->afterLoad();
-	}
-
-	/**
-	 *
-	 */
-	public function afterLoad(): void
-	{
-		foreach( static::getLocales() as $lc_str => $locale ) {
-
-			if( !isset( $this->localized[$lc_str] ) ) {
-
-				$this->localized[$lc_str] = new Gallery_Localized( $this->getId(), $locale );
-			}
-
-			$this->localized[$lc_str]->setGallery( $this );
-		}
-
-	}
-
-	/**
-	 * @return array<string,Locale>
-	 */
-	public static function getLocales() : array
-	{
-		/** @phpstan-ignore return.type */
-		return Application_Web::getBase()->getLocales();
-	}
-
-	/**
-	 * @return string
-	 */
+	
 	public function getId(): string
 	{
 		return $this->id;
 	}
-
-
+	
 	/**
-	 *
-	 * @return Gallery[]
+	 * @return array<static>
 	 */
 	public function getChildren(): iterable
 	{
@@ -291,57 +256,44 @@ class Gallery extends DataModel
 		return $this->_children;
 	}
 
-	/**
-	 * @param Locale|null $locale
-	 *
-	 * @return Gallery_Localized
-	 */
-	public function getLocalized( ?Locale $locale = null ): Gallery_Localized
-	{
-		if( !$locale ) {
-			$locale = MVC::getLocale();
-		}
-		return $this->localized[$locale->toString()];
-	}
 
-	/**
-	 * @return string
-	 */
 	public function getTitle(): string
 	{
-		return $this->getLocalized()->getTitle();
+		return $this->internal_name;
 	}
-
-	/**
-	 * @param MVC_Page_Interface|null $base_page
-	 *
-	 * @return string
-	 */
-	public function getURL( ?MVC_Page_Interface $base_page = null ): string
+	
+	public function getInternalName(): string
 	{
-		return $this->getLocalized()->getURL( $base_page );
+		return $this->internal_name;
 	}
-
-
-	/**
-	 * @return string
-	 */
+	
+	public function setInternalName( string $internal_name ): void
+	{
+		$this->internal_name = $internal_name;
+	}
+	
+	public function getInternalDescription(): string
+	{
+		return $this->internal_description;
+	}
+	
+	public function setInternalDescription( string $internal_description ): void
+	{
+		$this->internal_description = $internal_description;
+	}
+	
+	
+	
 	public function getParentId(): string
 	{
 		return $this->parent_id;
 	}
 
-	/**
-	 * @param string $parent_id
-	 */
 	public function setParentId( string $parent_id ): void
 	{
 		$this->parent_id = $parent_id;
 	}
-
-	/**
-	 * @return Gallery|null
-	 */
+	
 	public function getParent(): Gallery|null
 	{
 		if( !$this->parent_id ) {
@@ -350,9 +302,9 @@ class Gallery extends DataModel
 
 		return Gallery::get( $this->parent_id );
 	}
-
+	
 	/**
-	 * @return Gallery[]
+	 * @return array<static>
 	 */
 	public function getPath(): array
 	{
@@ -364,15 +316,11 @@ class Gallery extends DataModel
 			array_unshift( $path, $parent );
 		} while( ($parent = $parent->getParent()) );
 
+		/** @phpstan-ignore return.type */
 		return $path;
 
 	}
 
-	/**
-	 * @param string $file_name
-	 *
-	 * @return false|Gallery_Image
-	 */
 	public function getImageExists( string $file_name ): false|Gallery_Image
 	{
 
@@ -428,10 +376,6 @@ class Gallery extends DataModel
 
 	}
 
-
-	/**
-	 * @return string
-	 */
 	public function getBaseDirPath(): string
 	{
 		$base_dir = SysConf_Path::getImages() . 'gallery/';
@@ -441,19 +385,12 @@ class Gallery extends DataModel
 
 		return $base_dir;
 	}
-
-	/**
-	 * @return string
-	 */
+	
 	public function getBaseURI(): string
 	{
 		return SysConf_URI::getImages() . 'gallery/';
 	}
 
-
-	/**
-	 * @return Form
-	 */
 	public function getEditForm(): Form
 	{
 		if( !$this->_form_edit ) {
@@ -484,18 +421,11 @@ class Gallery extends DataModel
 		return $this->_form_edit;
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function catchEditForm(): bool
 	{
 		return $this->getEditForm()->catch();
 	}
 
-
-	/**
-	 * @return Form
-	 */
 	public function getAddForm(): Form
 	{
 		if( !$this->_form_add ) {
@@ -525,18 +455,12 @@ class Gallery extends DataModel
 
 		return $this->_form_add;
 	}
-
-	/**
-	 * @return bool
-	 */
+	
 	public function catchAddForm(): bool
 	{
 		return $this->getAddForm()->catch();
 	}
 
-	/**
-	 * @return Form
-	 */
 	public function getImageUploadForm(): Form
 	{
 		if( !$this->_form_image_upload ) {
@@ -610,13 +534,8 @@ class Gallery extends DataModel
 		MVC_Cache::reset();
 
 		return $new_images;
-
 	}
-
-
-	/**
-	 *
-	 */
+	
 	public function delete(): void
 	{
 		foreach( $this->getImages() as $image ) {
@@ -629,28 +548,67 @@ class Gallery extends DataModel
 
 		parent::delete();
 	}
-
-	/**
-	 *
-	 */
-	public function afterUpdate(): void
+	
+	public function getIsHidden(): bool
 	{
-		MVC_Cache::reset();
+		return $this->is_hidden;
 	}
-
-	/**
-	 *
-	 */
-	public function afterDelete(): void
+	
+	public function setIsHidden( bool $is_hidden ): void
 	{
-		MVC_Cache::reset();
+		$this->is_hidden = $is_hidden;
 	}
-
-	/**
-	 *
-	 */
-	public function afterAdd(): void
+	
+	public function getContextObjectClass(): string
 	{
-		MVC_Cache::reset();
+		return $this->context_object_class;
 	}
+	
+	public function setContextObjectClass( string $context_object_class ): void
+	{
+		$this->context_object_class = $context_object_class;
+	}
+	
+	public function getContextObjectId(): string
+	{
+		return $this->context_object_id;
+	}
+	
+	public function setContextObjectId( string $context_object_id ): void
+	{
+		$this->context_object_id = $context_object_id;
+	}
+	
+	public function getContextObjectSpecification(): string
+	{
+		return $this->context_object_specification;
+	}
+	
+	public function setContextObjectSpecification( string $context_object_specification ): void
+	{
+		$this->context_object_specification = $context_object_specification;
+	}
+	
+	public function getByContext( string $context_object_class, string|int $contect_object_id, string $context_object_specification='' ) : static
+	{
+		$gallery = static::load([
+			'context_object_class' => $context_object_class,
+			'AND',
+			'context_object_id' => $contect_object_id,
+			'AND',
+			'context_object_specification' => $context_object_specification
+		]);
+		
+		if(!$gallery) {
+			$gallery = new static();
+			$gallery->setIsHidden( true );
+			$gallery->setContextObjectClass( $context_object_class );
+			$gallery->setContextObjectId( (string)$contect_object_id );
+			$gallery->setContextObjectSpecification( $context_object_specification );
+		}
+		
+		return $gallery;
+	}
+	
+	
 }

@@ -7,22 +7,17 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Filter_OptionSelect;
 use Jet\Form_Field_Select;
 use Jet\MVC;
 use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Filter_OptionSelect;
 
 /**
  *
  */
-class Listing_Filter_Base extends DataListing_Filter_OptionSelect {
+class Listing_Filter_Base extends Admin_CRUD_Listing_Filter_OptionSelect {
 	
 	public const KEY = 'base';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
 	public function getParamName() : string
 	{
@@ -56,5 +51,4 @@ class Listing_Filter_Base extends DataListing_Filter_OptionSelect {
 			] );
 		}
 	}
-	
 }

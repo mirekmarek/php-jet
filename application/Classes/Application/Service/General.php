@@ -43,8 +43,15 @@ class Application_Service_General {
 		return static::list()->get( Application_Service_General_SysServices::class );
 	}
 	
-	public static function OAuthManager() : OAuth_Manager|Application_Module|null
+	public static function OAuthManager() : Application_Service_General_OAuth_Manager|Application_Module|null
 	{
 		return static::list()->get( Application_Service_General_OAuth_Manager::class );
 	}
+	
+	
+	public static function EMailTemplateService() : Application_Service_General_EMailTemplate|Application_Module|null
+	{
+		return static::list()->get( Application_Service_General_EMailTemplate::class );
+	}
+	
 }

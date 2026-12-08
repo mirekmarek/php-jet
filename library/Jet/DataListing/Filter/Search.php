@@ -35,9 +35,16 @@ abstract class DataListing_Filter_Search extends DataListing_Filter
 	{
 		$search = new Form_Field_Search( 'search', '' );
 		$search->setDefaultValue( $this->search );
-		$form->addField( $search );
+
+		$this->addFormField( $search );
 	}
 
 	abstract public function generateWhere() : void;
-
+	
+	
+	public function isActive(): bool
+	{
+		return $this->search!=='';
+	}
+	
 }

@@ -1,0 +1,100 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing_Filter;
+use Jet\DataListing_Filter_DateTimeInterval;
+use Jet\DataListing_Filter_DateInterval;
+use Jet\Form_Field;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+
+
+/**
+ * @var MVC_View $this
+ * @var DataListing_Filter $filter
+ * @var Form_Field[] $form_fields
+ * @var callable $renderer
+ */
+
+$filter = $this->getRaw('filter');
+$listing = $filter->getListing();
+$filter_form = $listing->getFilterForm();
+
+
+$title = $this->getRaw('title');
+$form_fields = $this->getRaw('form_fields');
+$is_active = $this->getBool('is_active');
+$renderer = $this->getRaw('renderer');
+
+$form_field_ids = [];
+$field_id = null;
+foreach( $form_fields as $field ) {
+	$field_id = $field->getId();
+	$form_field_ids[] = $field_id;
+}
+
+$form_field_ids = implode("', '", $form_field_ids);
+
+if($renderer===null) {
+	if(
+		$filter instanceof DataListing_Filter_DateTimeInterval ||
+		$filter instanceof DataListing_Filter_DateInterval
+	) {
+		$renderer = function() use ($filter) {
+			$from = $filter->getFormFields()[$filter->getFromParamName()];
+			$till = $filter->getFormFields()[$filter->getTillParamName()];
+			?>
+			<fieldset>
+				<legend class="sr-only"><?= Tr::_( 'Date range' ) ?></legend>
+				<div><?= $from->label() ?></div>
+				<div><?= $from->input()?></div>
+
+				<div><?= $till->label() ?></div>
+				<div><?= $till->input()?></div>
+			</fieldset>
+			<?php
+		};
+	}
+}
+
+if($renderer===null) {
+	foreach($form_fields as $form_field) {
+		$renderer = function() use ($form_field) {
+			echo $form_field->input();
+		};
+
+		break;
+	}
+}
+
+
+?>
+<div class="listing-filter <?=$is_active?'listing-active-filter':''?>">
+	<div class="listing-filter-title">
+		<label for="<?=$field_id?>"><?=$title?></label>
+	</div>
+	<div class="listing-filter-form">
+
+		<div>
+		<?php if($is_active): ?>
+			<?=UI::button(' ')
+					->setOnClick("Filter.reset('{$filter->getKey()}')")
+					->setIcon('xmark')
+				?>
+		<?php endif; ?>
+		</div>
+		<div id="filter_<?=$filter->getKey()?>">
+			<?php $renderer() ?>
+		</div>
+
+	</div>
+</div>
+

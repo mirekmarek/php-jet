@@ -20,9 +20,9 @@ interface DataModel_Definition_Property_Interface
 {
 
 	/**
-	 * @var DataModel_Class $_class
+	 * @var DataModel_ClassMetaInfo $class_meta_info
 	 */
-	public function setClass( DataModel_Class $_class ): void;
+	public function setClassMetaInfo( DataModel_ClassMetaInfo $class_meta_info ): void;
 
 	/**
 	 * @return string
@@ -178,18 +178,18 @@ interface DataModel_Definition_Property_Interface
 	public function prepare(): void;
 
 	/**
-	 * @param DataModel_Class $class
+	 * @param DataModel_ClassMetaInfo $class
 	 *
 	 * @return bool
 	 */
-	public function update( DataModel_Class $class ): bool;
+	public function update( DataModel_ClassMetaInfo $class ): bool;
 
 
 	/**
-	 * @param DataModel_Class $class
+	 * @param DataModel_ClassMetaInfo $class
 	 *
 	 * @return bool
 	 */
-	public function add( DataModel_Class $class ): bool;
+	public function add( DataModel_ClassMetaInfo $class ): bool;
 
 }

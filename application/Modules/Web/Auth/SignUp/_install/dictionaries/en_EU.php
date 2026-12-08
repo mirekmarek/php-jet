@@ -2,7 +2,7 @@
 return [
 	'Sign up' => '',
 	'Please enter username' => '',
-	'Sorry, but username %USERNAME% is registered.' => '',
+	'Sorry, but username %TITLE% is registered.' => '',
 	'Please enter e-mail address' => '',
 	'Please select locale' => '',
 	'Please enter password' => '',

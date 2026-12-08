@@ -1,0 +1,301 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+
+use Jet\DataListing;
+use Jet\Http_Request;
+use Jet\UI;
+use Jet\Tr;
+use Jet\MVC_View;
+use Jet\UI_button;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View     $this
+ * @var DataListing      $listing
+ * @var Schema_Manager $schema_manager
+ */
+$listing = $this->getRaw('listing');
+$schema_manager = $this->getRaw('schema_manager');
+
+$selected_schema = $schema_manager->getSelectedSchemaDefinition();
+
+$col_titles = [];
+foreach($listing->getColumns() as $col) {
+	if(!$col->isMandatory()) {
+		$col_titles[$col->getKey()] = $col->getTitle();
+	}
+}
+
+
+$tr_dictionary = Application_Service_Admin::DataListingUI()->getModuleManifest()->getName();
+$_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
+	return Tr::_($text, $data, dictionary: $tr_dictionary );
+};
+
+
+$save_as_new_dialog = UI::dialog('save_new_col_schema_dialog', $_('Save as new schema'));
+$update_dialog = UI::dialog('update_schema_dialog', $_('Update current schema'));
+
+$add_form = $schema_manager->getAddSchemaForm();
+$update_form = $selected_schema->getUpdateSchemaForm();
+
+
+?>
+
+
+
+<div id="column_schema_settings" style="display: none;margin-left: 50px;margin-right: 50px;margin-bottom: 50px;" class="card card-body shadow">
+
+	<div style="display: grid;grid-template-columns: 300px 1fr;align-items: center">
+		<div class="dropdown">
+			<button class="btn btn-light dropdown-toggle" type="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+				<?=$_('Predefined schemas')?>
+			</button>
+			<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+				<?php foreach( $schema_manager->getList() as $schema ): ?>
+					<div class="dropdown-item" style="padding-bottom: 10px;padding-top: 10px;">
+						<a href="<?=$schema->getURL()?>"><?=$schema->getName()?></a>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+
+		<div><?=$_('Current schema <b>%SCHEMA%</b>', ['SCHEMA'=>$selected_schema->getName()])?></div>
+	</div>
+
+
+
+
+	<div style="padding: 10px;" class="row">
+		<div class="col-12 col-lg-6">
+			<div class="card">
+				<div class="card-header bg-info"><?=$_('Available columns')?></div>
+				<div class="list-group" id="columns_not_selected">
+				</div>
+			</div>
+
+		</div>
+
+		<div class="col-12 col-lg-6">
+			<div class="card">
+				<div class="card-header bg-success"><?=$_('Selected columns')?></div>
+
+				<div id="columns_selected" class="list-group" style="padding: 10px;">
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-12 col-lg-6">
+		</div>
+		<div class="col-12 col-lg-6">
+			<?=UI::button($_('Set'))->setOnClick("DisplayedColumnsSetting.set()")->setClass(UI_button::CLASS_SUCCESS)->setIcon('check')?>
+			<?=UI::button($_('Sant and Update current schema'))->setOnClick("DisplayedColumnsSetting.updateCurrentSchema()")->setClass(UI_button::CLASS_PRIMARY)->setIcon('save')?>
+			<?=UI::button($_('Sant and Save as new schema'))->setOnClick("DisplayedColumnsSetting.saveNewSchema()")->setClass(UI_button::CLASS_PRIMARY)->setIcon('save')?>
+			<br><br>
+		</div>
+	</div>
+</div>
+
+
+
+<?=$save_as_new_dialog->start()?>
+	<?=$add_form->start()?>
+		<?=$add_form->field('cols')?>
+		<?=$add_form->field('name')?>
+<?=$save_as_new_dialog->footer()?>
+		<?=UI::button_save('')?>
+	<?=$add_form->end()?>
+<?=$save_as_new_dialog->end()?>
+
+
+<?=$update_dialog->start()?>
+	<?=$update_form->start()?>
+		<?=$update_form->field('cols')?>
+		<?=$update_form->field('name')?>
+<?=$update_dialog->footer()?>
+		<?=UI::button_save('')?>
+	<?=$update_form->end()?>
+<?=$update_dialog->end()?>
+
+
+
+<style>
+	#columns_selected .display_column_item {
+		cursor: grab;
+		user-select: none;
+		transition: opacity 0.15s ease, transform 0.15s ease;
+	}
+	#columns_selected .display_column_item:active {
+		cursor: grabbing;
+	}
+	#columns_selected .display_column_item.dragging {
+		opacity: 0.4;
+		background-color: #f8f9fa;
+		border-style: dashed;
+	}
+</style>
+
+<script>
+	const DisplayedColumnsSetting = {
+		settings_visible: false,
+
+		visible_cols: <?=json_encode($schema_manager->getCurrentColumnSchema())?>,
+		all_columns: <?=json_encode($col_titles)?>,
+		URL: <?=json_encode(Http_Request::currentURI([Schema::SCHEMA_GET_PARAM => 'SCHEMA']))?>,
+		draggedItem: null,
+
+		toggle() {
+			const settingsEl = document.getElementById('column_schema_settings');
+			const caretDown = document.getElementById('column_schema_settings_caret_down');
+			const caretUp = document.getElementById('column_schema_settings_caret_up');
+
+			this.settings_visible = !this.settings_visible;
+
+			if (this.settings_visible) {
+				this.actualizeSelected();
+				if (caretUp) caretUp.style.display = '';
+				if (caretDown) caretDown.style.display = 'none';
+				if (settingsEl) settingsEl.style.display = '';
+			} else {
+				if (caretDown) caretDown.style.display = '';
+				if (caretUp) caretUp.style.display = 'none';
+				if (settingsEl) settingsEl.style.display = 'none';
+			}
+		},
+
+		selectCol(key) {
+			if (!this.visible_cols.includes(key)) {
+				this.visible_cols.push(key);
+				this.actualizeSelected();
+			}
+		},
+
+		unselectCol(key) {
+			this.visible_cols = this.visible_cols.filter(col => col !== key);
+			this.actualizeSelected();
+		},
+
+		actualizeSelected() {
+			const notSelectedContainer = document.getElementById('columns_not_selected');
+			const selectedContainer = document.getElementById('columns_selected');
+
+			const notVisibleCols = Object.keys(this.all_columns).filter(
+				col => !this.visible_cols.includes(col)
+			);
+
+			notSelectedContainer.innerHTML = notVisibleCols.map(col => {
+				const title = this.all_columns[col];
+				return `
+					<div class="list-group-item display_column_item">
+						<button type="button" class="btn btn-success btn-sm" onclick="DisplayedColumnsSetting.selectCol('${col}')">
+							<?=UI::icon('plus');?>
+						</button> ${title}
+					</div>
+				`;
+			}).join('');
+
+			selectedContainer.innerHTML = this.visible_cols.map(col => {
+				const title = this.all_columns[col];
+				return `
+					<div class="list-group-item display_column_item" data-key="${col}" draggable="true">
+						<button type="button" class="btn btn-danger btn-sm" onclick="DisplayedColumnsSetting.unselectCol('${col}')">
+							<?=UI::icon('minus');?>
+						</button>
+						<?=UI::icon('up-down')?> ${title}
+					</div>
+				`;
+			}).join('');
+
+			this.initDragAndDrop(selectedContainer);
+		},
+
+		initDragAndDrop(container) {
+			const items = container.querySelectorAll('.display_column_item');
+
+			items.forEach(item => {
+				item.addEventListener('dragstart', (e) => {
+					this.draggedItem = item;
+					requestAnimationFrame(() => item.classList.add('dragging'));
+					e.dataTransfer.effectAllowed = 'move';
+					e.dataTransfer.setData('text/plain', item.dataset.key);
+				});
+
+				item.addEventListener('dragend', () => {
+					item.classList.remove('dragging');
+					this.draggedItem = null;
+					this.syncOrderFromDOM(container);
+				});
+			});
+
+			if (!container.dataset.dndInitialized) {
+				container.addEventListener('dragover', (e) => {
+					e.preventDefault();
+					if (!this.draggedItem) return;
+
+					const afterElement = this.getDragAfterElement(container, e.clientY);
+					if (afterElement == null) {
+						container.appendChild(this.draggedItem);
+					} else {
+						container.insertBefore(this.draggedItem, afterElement);
+					}
+				});
+				container.dataset.dndInitialized = 'true';
+			}
+		},
+
+		getDragAfterElement(container, y) {
+			const draggableElements = [
+				...container.querySelectorAll('.display_column_item:not(.dragging)')
+			];
+
+			return draggableElements.reduce((closest, child) => {
+				const box = child.getBoundingClientRect();
+				const offset = y - box.top - box.height / 2;
+
+				if (offset < 0 && offset > closest.offset) {
+					return { offset: offset, element: child };
+				} else {
+					return closest;
+				}
+			}, { offset: Number.NEGATIVE_INFINITY }).element;
+		},
+
+		syncOrderFromDOM(container) {
+			const items = container.querySelectorAll('.list-group-item');
+			this.visible_cols = Array.from(items).map(item => item.dataset.key);
+		},
+
+		set() {
+			const schema = this.visible_cols.join(<?=json_encode(rawurlencode(Schema::COLS_SEPARATOR))?>);
+			window.location.href = this.URL.replace('SCHEMA', schema);
+		},
+
+		saveNewSchema() {
+			const input = document.getElementById('<?=$add_form->field('cols')->getId()?>');
+			if (input) {
+				input.value = this.visible_cols.join('<?=Schema::COLS_SEPARATOR?>');
+			}
+			$('#<?=$save_as_new_dialog->getId()?>').modal('show');
+		},
+
+		updateCurrentSchema() {
+			const input = document.getElementById('<?=$update_form->field('cols')->getId()?>');
+			if (input) {
+				input.value = this.visible_cols.join('<?=Schema::COLS_SEPARATOR?>');
+			}
+			$('#<?=$update_dialog->getId()?>').modal('show');
+		}
+	};
+
+	DisplayedColumnsSetting.actualizeSelected();
+</script>

@@ -79,8 +79,8 @@ class Article_Localized extends DataModel_Related_1toN
 	)]
 	#[Form_Definition(
 		type: Form_Field::TYPE_INPUT,
-		is_required: true,
 		label: 'Title',
+		is_required: false,
 		error_messages: [
 			Form_Field::ERROR_CODE_EMPTY => 'Please enter title'
 		]

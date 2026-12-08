@@ -1,5 +1,4 @@
 <?php
-
 /**
  *
  * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
@@ -9,7 +8,6 @@
 
 namespace JetApplicationModule\Admin\Auth\Admin\Roles;
 
-use Jet\MVC_View;
 use Jet\DataModel_Fetch_Instances;
 use JetApplicationModule\Admin\Auth\Entity\Role;
 
@@ -21,16 +19,10 @@ use Jet\DataListing;
  */
 class Listing extends DataListing
 {
-	protected MVC_View $column_view;
-	protected MVC_View $filter_view;
 	
 	
-	public function __construct( MVC_View $column_view, MVC_View $filter_view )
+	public function __construct()
 	{
-		$this->column_view = $column_view;
-		$this->filter_view = $filter_view;
-		
-		$this->addColumn( new Listing_Column_Edit() );
 		$this->addColumn( new Listing_Column_ID() );
 		$this->addColumn( new Listing_Column_Name() );
 		$this->addColumn( new Listing_Column_Description() );
@@ -53,17 +45,11 @@ class Listing extends DataListing
 	
 	protected function getIdList(): array
 	{
-		return [];
-	}
-	
-	public function getFilterView(): MVC_View
-	{
-		return $this->filter_view;
-	}
-	
-	public function getColumnView(): MVC_View
-	{
-		return $this->column_view;
+		$ids = Role::fetchIDs( $this->getFilterWhere() );
+		$ids->getQuery()->setOrderBy( $this->getQueryOrderBy() );
+		
+		return $ids->toArray();
+
 	}
 	
 	public function itemGetter( int|string $id ): mixed

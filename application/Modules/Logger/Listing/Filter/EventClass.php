@@ -7,22 +7,14 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Filter_OptionSelect;
 use Jet\Form_Field_Select;
 use Jet\Logger;
 use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Filter_OptionSelect;
 
-/**
- *
- */
-class Listing_Filter_EventClass extends DataListing_Filter_OptionSelect {
+class Listing_Filter_EventClass extends Admin_CRUD_Listing_Filter_OptionSelect {
 	
 	public const KEY = 'event_class';
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
 	public function getParamName() : string
 	{

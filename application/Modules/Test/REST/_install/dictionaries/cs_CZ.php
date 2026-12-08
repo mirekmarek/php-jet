@@ -28,7 +28,7 @@ return [
 	'Get image - valid' => 'Obrázek',
 	'Get image thumbnail - valid' => 'Náhled obrázky',
 	'Get image - unknown (error simulation)' => 'Obrázek - neznámý (simulace chyby)',
-	'Current REST API client user: %USERNAME%' => 'Aktuální REST API uživatel: %USERNAME%',
+	'Current REST API client user: %TITLE%' => 'Aktuální REST API uživatel: %TITLE%',
 	'Logout' => 'Odhlásit se',
 	'Username:' => 'Uživatelské jméno:',
 	'Password:' => 'Heslo:',

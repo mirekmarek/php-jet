@@ -1,0 +1,140 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing;
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ * @var DataListing $listing
+ */
+$listing = $this->getRaw( 'listing' );
+$grid = $listing->getGrid();
+
+?>
+<style>
+	.listing-filter {
+		display: grid;
+		grid-template-columns: 200px 1fr;
+		margin: 10px;
+		align-items: center;
+	}
+
+	.listing-filter-title {
+		font-weight: bolder;
+		padding-top: 10px;
+	}
+
+
+	.listing-filter-form {
+		justify-content: left;
+		display: grid;
+		align-items: center;
+		grid-template-columns: auto 1fr;
+		gap: 10px;
+	}
+
+	.listing-filter-form fieldset {
+		display: flex;
+		align-items: center;
+		gap:10px;
+		text-wrap: nowrap;
+		margin: 0px;
+	}
+
+
+	.listing-active-filter {
+		background-color: #b3bbc4;
+		padding: 10px;
+		border-radius: 5px;
+	}
+
+	.list_operation_menu_item {
+		cursor: pointer;
+		border: 1px solid #c9c9c9;
+		padding: 10px;
+		margin: 10px;
+		border-radius: 3px;
+	}
+
+	.list_operation_menu_item.selected {
+		background-color: #eaeaea;
+		font-weight: bolder;
+	}
+
+	.list_operation_form_area {
+		display: none;
+	}
+
+	.list_operation_form_area.selected {
+		display: block;
+	}
+
+</style>
+<script>
+	const List = {
+		selectAll: () => {
+			const chb = document.getElementsByClassName('listing-select-checkbox');
+
+			for (let i = 0; i < chb.length; i++) {
+				chb[i].checked = true;
+			}
+			$('#lisitn_btn_select_all').show();
+			$('#listing_btn_perform_operation').show();
+		},
+		unselectAll: () => {
+			const chb = document.getElementsByClassName('listing-select-checkbox');
+
+			for (let i = 0; i < chb.length; i++) {
+				chb[i].checked = false;
+			}
+			$('#lisitn_btn_select_all').hide();
+			$('#listing_btn_perform_operation').hide();
+		},
+
+		toggle: () => {
+			if( List.getSelectedIds().length ) {
+				$('#lisitn_btn_select_all').show();
+				$('#listing_btn_perform_operation').show();
+			} else {
+				$('#lisitn_btn_select_all').hide();
+				$('#listing_btn_perform_operation').hide();
+			}
+		},
+
+		getSelectedIds: () => {
+			const chb = document.getElementsByClassName('listing-select-checkbox');
+
+			let ids = [];
+
+			for (let i = 0; i < chb.length; i++) {
+				if(chb[i].checked) {
+					ids.push( chb[i].value );
+				}
+			}
+
+			return ids;
+		}
+	};
+
+</script>
+
+<?php require 'listing/toolbar.phtml';?>
+<?php require 'listing/filter.phtml';?>
+<?php require 'listing/operations.phtml';?>
+<?php require 'listing/grid-schema.phtml';?>
+
+<div id="main-col">
+	<?= $grid->render() ?>
+</div>
+
+
+
+

@@ -13,7 +13,7 @@ namespace Jet;
  */
 trait DataListing_Traits_PrevNext
 {
-	public function getPrevItemId( int $item_id ): string|int|null
+	public function getPrevItemId( int|string $item_id ): string|int|null
 	{
 		$all_ids = $this->getAllIds();
 		
@@ -31,7 +31,7 @@ trait DataListing_Traits_PrevNext
 		return null;
 	}
 	
-	public function getNextItemId( int $item_id ): string|int|null
+	public function getNextItemId( int|string $item_id ): string|int|null
 	{
 		$all_ids = $this->getAllIds();
 		

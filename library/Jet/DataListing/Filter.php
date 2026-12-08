@@ -11,10 +11,36 @@ namespace Jet;
 /**
  *
  */
-abstract class DataListing_Filter extends DataListing_ElementBase
+abstract class DataListing_Filter extends DataListing_ElementBase_WithView
 {
+	protected string $view_relative_dir = 'list/filter/';
 	
-	abstract public function getKey() : string;
+	/**
+	 * @var array<string,Form_Field>
+	 */
+	protected array $form_fields = [];
+	
+	protected function getListingView() : ?MVC_View
+	{
+		return $this->listing->getFilterView();
+	}
+	
+	protected function getView() : MVC_View
+	{
+		parent::getView();
+		$this->view->setVar('filter', $this );
+		return $this->view;
+	}
+	
+	public function renderForm(): string
+	{
+		return $this->getView()->render( $this->getKey() );
+	}
+	
+	public function tryDirectOpen() : bool
+	{
+		return false;
+	}
 	
 	abstract public function catchParams(): void;
 	
@@ -24,13 +50,20 @@ abstract class DataListing_Filter extends DataListing_ElementBase
 	
 	abstract public function generateWhere() : void;
 	
-	public function renderForm() : string
+	abstract public function isActive(): bool;
+	
+	protected function addFormField( Form_Field $form_field ) : void
 	{
-		$view = $this->listing->getFilterView();
-		$view->setVar('filter', $this );
-		$view->setVar('listing', $this->listing);
-		
-		return $view->render( $this->getKey() );
+		$this->form_fields[$form_field->getName()] = $form_field;
 	}
-
+	
+	/**
+	 * @return array<string,Form_Field>
+	 */
+	public function getFormFields(): array
+	{
+		return $this->form_fields;
+	}
+	
+	
 }

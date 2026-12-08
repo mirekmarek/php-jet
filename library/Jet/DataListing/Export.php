@@ -11,13 +11,17 @@ namespace Jet;
 
 abstract class DataListing_Export extends DataListing_ElementBase
 {
-	abstract public function getKey() : string;
+	protected string $title;
+	protected string $icon = '';
 	
-	abstract public function getTitle() : string;
+	public function getTitle() : string
+	{
+		return Tr::_( $this->title );
+	}
 	
 	public function getIcon() : string
 	{
-		return '';
+		return $this->icon;
 	}
 	
 	/**
@@ -97,5 +101,10 @@ abstract class DataListing_Export extends DataListing_ElementBase
 	 * @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection
 	 */
 	abstract protected function formatData( array $export_header, array $data ): void;
+	
+	public function getURL() : string
+	{
+		return $this->listing->getExportURL( $this );
+	}
 	
 }

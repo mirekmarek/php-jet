@@ -1,0 +1,144 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\DataListingUI;
+
+use Jet\DataListing;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_button;
+use Jet\UI_dialog;
+use JetApplication\Application_Service_Admin;
+
+/**
+ * @var MVC_View $this
+ * @var DataListing $listing
+ * @var Main $ui_module
+ */
+$listing = $this->getRaw( 'listing' );
+$grid = $listing->getGrid();
+$ui_module = $this->getRaw('ui_module');
+
+
+$operations = $listing->getOperations( true );
+
+$tr_dictionary = Application_Service_Admin::DataListingUI()->getModuleManifest()->getName();
+$_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
+	return Tr::_($text, $data, dictionary: $tr_dictionary );
+};
+?>
+<script>
+	const ListOperation = {
+		showDialog: () => {
+			$('#perform_operation_dialog').modal('show');
+
+			ListOperation.actualizeSelectedIds();
+		},
+		select: ( key ) => {
+			const selected_items = document.getElementById('list_operation_menu').querySelector('.selected');
+			if(selected_items) {
+				selected_items.classList.remove('selected');
+			}
+
+			const selected_forms = document.getElementById('list_operation_forms').querySelector('.selected');
+			if(selected_forms) {
+				selected_forms.classList.remove('selected');
+			}
+
+
+			document.getElementById('list_operation_menu_item_'+key).classList.add('selected');
+			document.getElementById('list_operation_form_area_'+key).classList.add('selected');
+
+			ListOperation.actualizeSelectedIds();
+		},
+
+		actualizeSelectedIds: ()=> {
+			const selected_ids = document.getElementById('list_operation_forms').querySelectorAll('.selected_ids');
+
+			const ids = List.getSelectedIds().join(',');
+
+			selected_ids.forEach( input => input.value = ids );
+
+		}
+	};
+</script>
+
+
+
+
+<?php
+if($operations && $grid->getPaginator()->getDataItemsCount() ):
+	$buttons = [];
+	
+	$select_all = UI::button( $_( 'Select all' ) );
+	$select_all->setClass( UI_button::CLASS_INFO );
+	$select_all->setOnClick( "List.selectAll()" );
+	$buttons[] = $select_all;
+	
+	$unselect_all = UI::button( $_( 'Unselect all' ) );
+	$unselect_all->setClass( UI_button::CLASS_SECONDARY );
+	$unselect_all->setOnClick( "List.unselectAll()" );
+	$unselect_all->setId('lisitn_btn_select_all');
+	$unselect_all->addCustomCssStyle('display:none');
+	$buttons[] = $unselect_all;
+	
+	
+	$perform_operation = UI::button( $_( 'Perform operation' ) );
+	$perform_operation->setClass( UI_button::CLASS_PRIMARY );
+	$perform_operation->setOnClick( "ListOperation.showDialog();" );
+	$perform_operation->setId('listing_btn_perform_operation');
+	$perform_operation->addCustomCssStyle('display:none');
+	
+	$buttons[] = $perform_operation;
+	
+	$buttons = '<div class="toolbar">'.implode(' ', $buttons).'</div>';
+	$grid->footer()->setPrepend( $buttons );
+	
+	$operation_dialog = UI::dialog(
+		id: 'perform_operation_dialog',
+		title: $_('Perform operation' ),
+		size: UI_dialog::SIZE_EXTRA_LARGE
+	);
+	
+	?>
+	<?=$operation_dialog->start();?>
+	
+	<div style="display: grid;grid-template-columns: 1fr 3fr;gap: 10px;">
+		<div id="list_operation_menu">
+			<?php foreach($listing->getOperations() as $operation):
+				if(!$operation->canBeHandled()) continue;
+				?>
+				<div
+					id="list_operation_menu_item_<?=$operation->getKey()?>"
+					class="list_operation_menu_item"
+					onclick="ListOperation.select('<?=$operation->getKey()?>');"
+				><?=$operation->getTitle()?></div>
+			<?php endforeach; ?>
+		</div>
+		<div id="list_operation_forms">
+			<?php foreach($listing->getOperations() as $operation):
+				if(!$operation->canBeHandled()) continue;
+				?>
+				<div
+					class="list_operation_form_area"
+					id="list_operation_form_area_<?=$operation->getKey()?>"
+				>
+					<?=$operation->renderForm()?>
+				</div>
+			<?php endforeach; ?>
+		
+		</div>
+	</div>
+	<?=$operation_dialog->end()?>
+
+<?php
+
+endif;
+
+?>

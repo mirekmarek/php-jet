@@ -33,14 +33,7 @@ use Jet\IO_File;
 class Controller_Main extends MVC_Controller_Default
 {
 
-	/**
-	 * @var ?MVC_Controller_Router_AddEditDelete
-	 */
 	protected ?MVC_Controller_Router_AddEditDelete $router = null;
-
-	/**
-	 * @var ?Gallery
-	 */
 	protected ?Gallery $gallery = null;
 
 
@@ -118,12 +111,7 @@ class Controller_Main extends MVC_Controller_Default
 
 		return $this->router;
 	}
-
-
-	/**
-	 * @param Gallery|null $gallery
-	 * @param string $current_label
-	 */
+	
 	protected function _setBreadcrumbNavigation( ?Gallery $gallery = null, string $current_label = '' ): void
 	{
 		if( $gallery ) {
@@ -142,9 +130,6 @@ class Controller_Main extends MVC_Controller_Default
 		}
 	}
 
-	/**
-	 * @return string
-	 */
 	public function _initGalleries(): string
 	{
 
@@ -170,9 +155,6 @@ class Controller_Main extends MVC_Controller_Default
 		return $search;
 	}
 
-	/**
-	 *
-	 */
 	public function listing_Action(): void
 	{
 
@@ -186,9 +168,6 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'default' );
 	}
 
-	/**
-	 *
-	 */
 	public function add_Action(): void
 	{
 
@@ -229,10 +208,7 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'add' );
 
 	}
-
-	/**
-	 *
-	 */
+	
 	public function edit_Action(): void
 	{
 		$gallery = $this->gallery;

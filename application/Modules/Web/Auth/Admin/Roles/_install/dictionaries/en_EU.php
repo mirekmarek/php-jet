@@ -12,7 +12,6 @@ return [
 	'Sorry, but ID %ID% is used.' => '',
 	'Please enter a name' => '',
 	'Privileges' => '',
-	'Admin Panel sections' => '',
 	'Users' => '',
 	'Username' => '',
 	'Role <b>%ROLE_NAME%</b> has been updated' => '',

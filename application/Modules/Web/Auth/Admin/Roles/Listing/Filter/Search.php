@@ -8,18 +8,11 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Roles;
 
-use Jet\DataListing_Filter_Search;
 
-class Listing_Filter_Search extends DataListing_Filter_Search {
-	
-	public const KEY = 'search';
-	
-	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
+use JetApplication\Admin_CRUD_Listing_Filter_Search;
 
+class Listing_Filter_Search extends Admin_CRUD_Listing_Filter_Search
+{
 	public function generateWhere(): void
 	{
 		if( $this->search ) {

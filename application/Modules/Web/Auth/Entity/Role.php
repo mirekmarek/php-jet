@@ -21,6 +21,7 @@ use Jet\Form_Field_MultiSelect;
 use Jet\Locale;
 use Jet\MVC_Page_Interface;
 use Jet\Auth_AvailablePrivilegeProvider;
+use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Application_Web;
 
 /**
@@ -31,7 +32,7 @@ use JetApplication\Application_Web;
 	id_controller_class: DataModel_IDController_Passive::class,
 	database_table_name: 'roles_visitors'
 )]
-class Role extends DataModel implements Auth_Role_Interface
+class Role extends DataModel implements Auth_Role_Interface, Admin_CRUD_Entity_Interface
 {
 	public const PRIVILEGE_VISIT_PAGE = 'visit_page';
 
@@ -414,7 +415,7 @@ class Role extends DataModel implements Auth_Role_Interface
 	{
 		$visit_page = new Auth_AvailablePrivilegeProvider(
 			privilege:      static::PRIVILEGE_VISIT_PAGE,
-			label:          'Admin Panel sections',
+			label:          'Web sections',
 			options_getter: function() {
 				return static::getAclActionValuesList_Pages();
 			}
@@ -538,6 +539,10 @@ class Role extends DataModel implements Auth_Role_Interface
 	{
 		return $this->getAddForm()->catch();
 	}
-
-
+	
+	
+	public function getTitle(): string
+	{
+		return $this->getName();
+	}
 }

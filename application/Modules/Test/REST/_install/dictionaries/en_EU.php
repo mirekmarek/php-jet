@@ -34,7 +34,7 @@ return [
 	'Delete image - unknown (error simulation)' => '',
 	'Username:' => '',
 	'Password:' => '',
-	'Current REST API client user: %USERNAME%' => '',
+	'Current REST API client user: %TITLE%' => '',
 	'Logout' => '',
 	'REST API Tests - client login' => '',
 	'Sign In' => '',

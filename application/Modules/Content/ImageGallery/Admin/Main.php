@@ -13,6 +13,7 @@ use Jet\Factory_MVC;
 use Jet\Form_Field;
 use Jet\Translator;
 use JetApplication\Application_Service_Admin_ImageManager;
+use JetApplication\Admin_CRUD_Entity_Interface;
 
 /**
  *
@@ -43,7 +44,11 @@ class Main extends Application_Module implements Application_Service_Admin_Image
 		
 	}
 	
-	public function renderSelectImageWidget( Form_Field $form_field ) : string
+	public function renderSelectImageWidget(
+		Admin_CRUD_Entity_Interface $contect_object,
+		string $context_specification,
+		Form_Field $form_field
+	) : string
 	{
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
 		$view->setVar('form_field', $form_field);

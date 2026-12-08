@@ -8,6 +8,7 @@
 
 namespace JetApplication;
 
+use Jet\EMail_Template;
 use Jet\Http_Headers;
 use Jet\Http_Request;
 use Jet\Locale;
@@ -53,7 +54,10 @@ class Application_Admin
 		Logger::setLogger( Application_Service_Admin::Logger() );
 		/** @phpstan-ignore argument.type */
 		Auth::setController( Application_Service_Admin::AuthController() );
-
+		
+		/** @phpstan-ignore argument.type */
+		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
+		
 		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );
 		SysConf_Jet_Form::setDefaultViewsDir( $router->getBase()->getViewsPath() . 'form/' );
 		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
