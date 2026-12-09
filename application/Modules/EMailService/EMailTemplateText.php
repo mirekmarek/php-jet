@@ -19,6 +19,7 @@ use Jet\Locale;
 use Jet\Form_Field;
 use Jet\Form_Definition;
 use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Admin_Form_Field_WYSIWYG;
 
 #[DataModel_Definition(
 	name: 'email_template_text',
@@ -158,7 +159,7 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 		max_len: 999999
 	)]
 	#[Form_Definition(
-		type: Form_Field::TYPE_WYSIWYG,
+		type: Admin_Form_Field_WYSIWYG::TYPE,
 		label: 'Template - HTML version:',
 		is_required: false,
 		error_messages: [

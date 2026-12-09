@@ -9,6 +9,7 @@ namespace JetApplicationModule\EMailService;
 
 use Jet\Form;
 use Jet\MVC_View;
+use JetApplication\Admin_Form_Field_WYSIWYG;
 use JetApplication\Application_Service_Admin;
 
 /**
@@ -19,8 +20,15 @@ use JetApplication\Application_Service_Admin;
 $form = $this->getRaw( 'form' );
 $item = $this->getRaw( 'item' );
 
-$form->field( 'layout_txt' )->input()->addCustomCssStyle("height:400px");
+/** @var Admin_Form_Field_WYSIWYG $editor */
+$editor = $form->field( 'layout_html' );
+$editor->setContext( $item );
+$form->field('body_txt')->input()->addCustomCssStyle("height:400px");
+
+$image_manager = Application_Service_Admin::ImageManager();
+
 ?>
+<?= $image_manager?->includeSelectImageDialog(); ?>
 
 <?= $form->start() ?>
 <div class="toolbar" id="main-toolbar">

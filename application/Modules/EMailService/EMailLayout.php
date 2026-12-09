@@ -16,6 +16,7 @@ use Jet\Form;
 use Jet\Form_Field;
 use Jet\Form_Definition;
 use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Admin_Form_Field_WYSIWYG;
 
 #[DataModel_Definition(
 	name: 'layout',
@@ -81,7 +82,7 @@ class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, 
 		max_len: 9999999
 	)]
 	#[Form_Definition(
-		type: Form_Field::TYPE_WYSIWYG,
+		type: Admin_Form_Field_WYSIWYG::TYPE,
 		label: 'Layout - HTML version:',
 		is_required: false,
 		error_messages: [

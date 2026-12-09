@@ -11,6 +11,7 @@ use Jet\EMail_Template;
 use Jet\MVC_View;
 use Jet\Form;
 use Jet\Tr;
+use JetApplication\Admin_Form_Field_WYSIWYG;
 use JetApplication\Application_Service_Admin;
 
 /**
@@ -27,9 +28,15 @@ $item = $this->getRaw('item');
 $template = $item->getTemplateInstance();
 
 
+/** @var Admin_Form_Field_WYSIWYG $editor */
+$editor = $form->field( 'body_html' );
+$editor->setContext( $item );
+$form->field('body_txt')->input()->addCustomCssStyle("height:400px");
 
-$form->field( 'body_txt' )->input()->addCustomCssStyle("height:400px");
+$image_manager = Application_Service_Admin::ImageManager();
+
 ?>
+<?= $image_manager?->includeSelectImageDialog(); ?>
 
 <style>
 	.param {
