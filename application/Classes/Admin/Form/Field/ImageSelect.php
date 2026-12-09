@@ -30,6 +30,7 @@ class Admin_Form_Field_ImageSelect extends Form_Field_Hidden
 	
 	public function render() : string
 	{
+		/** @var Application_Service_Admin_ImageManager $image_manager */
 		$image_manager = Application_Service_Admin::ImageManager();
 
 		$res = '';
