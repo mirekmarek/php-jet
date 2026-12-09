@@ -6,7 +6,9 @@ use Jet\MVC_View;
 use Jet\Form;
 
 use Jet\Tr;
+use JetApplication\Admin_Form_Field_WYSIWYG;
 use JetApplication\Application_Service_Admin;
+use JetApplication\Admin_Form_Field_ImageSelect;
 use JetApplicationModule\Content\Articles\Entity\Article;
 
 /**
@@ -42,22 +44,22 @@ $image_manager = Application_Service_Admin::ImageManager();
 			function( Locale $locale ) use ($form, $image_manager, $item) : void {
 
 				$prefix = '/localized/'.$locale.'/';
-				$form->field( $prefix . 'text' )->input()->addCustomCssStyle( 'height:400px' );
 
-				if( $image_manager ):
-					$image_field = $form->field( $prefix . 'title_image' );
+				/**
+				 * @var Admin_Form_Field_WYSIWYG $text_field
+				 * @var Admin_Form_Field_ImageSelect $image_field
+				 */
+				$text_field = $form->field( $prefix . 'text' );
+				$image_field = $form->field( $prefix . 'title_image' );
 
-					echo $image_field->row()->start();
-					echo $image_field->label();
-					echo $image_field->container()->start();
-					echo $image_manager->renderSelectImageWidget( $item, 'annotation', $image_field );
-					echo $image_field->container()->end();
-					echo $image_field->row()->end();
-				endif;
+				$text_field->setContext( $item );
+				$image_field->setContext( $item );
 
+
+				echo $image_field;
 				echo $form->field( $prefix . 'title' );
 				echo $form->field( $prefix . 'annotation' );
-				echo $form->field( $prefix . 'text' );
+				echo $text_field;
 			}
 		);?>
 	</fieldset>

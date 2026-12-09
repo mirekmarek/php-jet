@@ -18,7 +18,7 @@ use Jet\MVC;
 	}
 	
 	const dialogSelectImage = {
-		open: function (onSelect, context_object_class, context_object_id, context_specification) {
+		open: (onSelect, context_object_class, context_object_id, context_specification) => {
 			dialog_select_image_frame.src = '<?= MVC::getPage( 'dialog-select-image' )->getURLPath() ?>'
 				+'?context_object_class='+encodeURIComponent(context_object_class)
 				+'&context_object_id='+encodeURIComponent(context_object_id)
@@ -28,18 +28,18 @@ use Jet\MVC;
 			document.getElementById('dialog_select_image').showModal();
 		},
 
-		close: function () {
+		close: () => {
 			document.getElementById('dialog_select_image').close();
 		},
 
-		select: function ( image ) {
+		select: ( image ) => {
 			dialogSelectImage.onSelect( image );
 			dialogSelectImage.close();
 		}
 	};
 	
 	const selectImage = {
-		select: function(id, context_object_class, context_object_id, context_specification ) {
+		select: (id, context_object_class, context_object_id, context_specification ) => {
 			dialogSelectImage.open(function( image ) {
 				$('#'+id).val(image.id);
 				$('#select_image_'+id)[0].style.backgroundImage = "url('"+image['thb_URI']+"')";
@@ -47,11 +47,16 @@ use Jet\MVC;
 				$('#select_image_no_image_'+id).hide();
 			}, context_object_class, context_object_id, context_specification );
 		},
-		unselect: function(id) {
+		unselect: (id) => {
 			$('#'+id).val('');
 			$('#select_image_'+id)[0].style.backgroundImage = "";
 			$('#select_image_unselect_btn_'+id).hide();
 			$('#select_image_no_image_'+id).show();
+		},
+		selectURL: ( onSelect, context_object_class, context_object_id, context_specification ) => {
+			dialogSelectImage.open( ( image )=>{
+				onSelect(image['URI']);
+			}, context_object_class, context_object_id, context_specification );
 		}
 	};
 </script>

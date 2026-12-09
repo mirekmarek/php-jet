@@ -22,8 +22,9 @@ interface Application_Service_Admin_ImageManager
 	public function includeSelectImageDialog() : string;
 	
 	public function renderSelectImageWidget(
-		Admin_CRUD_Entity_Interface $contect_object,
+		Admin_CRUD_Entity_Interface $context_object,
 		string $context_specification,
 		Form_Field $form_field
 	) : string;
+	
 }

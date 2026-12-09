@@ -61,6 +61,9 @@ class Application_Admin
 		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );
 		SysConf_Jet_Form::setDefaultViewsDir( $router->getBase()->getViewsPath() . 'form/' );
 		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
+		
+		Admin_Form_Field_ImageSelect::register();
+		Admin_Form_Field_WYSIWYG::register();
 	}
 	
 	/**

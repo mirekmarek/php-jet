@@ -45,14 +45,14 @@ class Main extends Application_Module implements Application_Service_Admin_Image
 	}
 	
 	public function renderSelectImageWidget(
-		Admin_CRUD_Entity_Interface $contect_object,
+		Admin_CRUD_Entity_Interface $context_object,
 		string $context_specification,
 		Form_Field $form_field
 	) : string
 	{
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
-		$view->setVar( 'context_object_class', get_class($contect_object) );
-		$view->setVar( 'context_object_id', $contect_object->getId() );
+		$view->setVar( 'context_object_class', get_class($context_object) );
+		$view->setVar( 'context_object_id', $context_object->getId() );
 		$view->setVar( 'context_specification', $context_specification );
 		$view->setVar( 'form_field', $form_field );
 		
@@ -63,4 +63,5 @@ class Main extends Application_Module implements Application_Service_Admin_Image
 			}
 		);
 	}
+	
 }

@@ -19,6 +19,8 @@ use Jet\Locale;
 use Jet\MVC;
 use Jet\Data_Text;
 use Jet\Form_Field;
+use JetApplication\Admin_Form_Field_ImageSelect;
+use JetApplication\Admin_Form_Field_WYSIWYG;
 
 /**
  *
@@ -31,15 +33,8 @@ use Jet\Form_Field;
 )]
 class Article_Localized extends DataModel_Related_1toN
 {
-	/**
-	 * @var Article
-	 */
 	protected Article $_article;
-
-	/**
-	 *
-	 * @var string|null
-	 */
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID,
 		is_id: true,
@@ -47,10 +42,7 @@ class Article_Localized extends DataModel_Related_1toN
 		do_not_export: true
 	)]
 	protected string|null $article_id = '';
-
-	/**
-	 * @var Locale|null
-	 */
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_LOCALE,
 		is_id: true,
@@ -58,21 +50,13 @@ class Article_Localized extends DataModel_Related_1toN
 	)]
 	protected Locale|null $locale;
 
-	/**
-	 *
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 255,
 		is_key: true
 	)]
 	protected string $URI_fragment = '';
-
-	/**
-	 *
-	 * @var string
-	 */
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 100,
@@ -86,11 +70,7 @@ class Article_Localized extends DataModel_Related_1toN
 		]
 	)]
 	protected string $title = '';
-
-	/**
-	 *
-	 * @var string
-	 */
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 65536,
@@ -101,29 +81,23 @@ class Article_Localized extends DataModel_Related_1toN
 	)]
 	protected string $annotation = '';
 
-	/**
-	 *
-	 * @var string
-	 */
+
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 655360,
 	)]
 	#[Form_Definition(
-		type: Form_Field::TYPE_WYSIWYG,
+		type: Admin_Form_Field_WYSIWYG::TYPE,
 		label: 'Text',
 	)]
 	protected string $text = '';
 
-	/**
-	 * @var string
-	 */ 
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 255
 	)]
 	#[Form_Definition(
-		type: Form_Field::TYPE_HIDDEN,
+		type: Admin_Form_Field_ImageSelect::TYPE,
 		label: 'Title image',
 		is_required: false,
 		error_messages: [

@@ -55,6 +55,13 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 		?Locale $selected_locale=null
 	) : string
 	{
+		if($selected_locale===null) {
+			$selected_locale = $_COOKIE['selected_locale']??null;
+			if($selected_locale) {
+				$selected_locale = new Locale($selected_locale);
+			}
+		}
+		
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
 		$view->setVar('locales', $locales);
 		$view->setVar('localized_data_renderer', $localized_data_renderer);

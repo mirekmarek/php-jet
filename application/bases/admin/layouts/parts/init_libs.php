@@ -17,3 +17,4 @@ $this->requireMainJavascriptFile( 'https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/
 $this->requireMainJavascriptFile( SysConf_URI::getJs() . 'JetAjaxForm.js?v=1' );
 $this->requireMainJavascriptFile( SysConf_URI::getJs() . 'tabs-a11y.js?v=1' );
 $this->requireMainJavascriptFile( SysConf_URI::getJs() . 'dialog-a11y.js?v=1' );
+$this->requireMainJavascriptFile( SysConf_URI::getJs() . 'cookies.js?v=1' );
