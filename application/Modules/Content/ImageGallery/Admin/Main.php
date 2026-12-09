@@ -51,7 +51,10 @@ class Main extends Application_Module implements Application_Service_Admin_Image
 	) : string
 	{
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
-		$view->setVar('form_field', $form_field);
+		$view->setVar( 'context_object_class', get_class($contect_object) );
+		$view->setVar( 'context_object_id', $contect_object->getId() );
+		$view->setVar( 'context_specification', $context_specification );
+		$view->setVar( 'form_field', $form_field );
 		
 		return Translator::setCurrentDictionaryTemporary(
 			$this->module_manifest->getName(),

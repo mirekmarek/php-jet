@@ -3,10 +3,8 @@
 namespace JetApplicationModule\Admin\Content\Images;
 
 use Jet\MVC_View;
-use Jet\UI;
 use Jet\Tr;
 use Jet\MVC;
-use Jet\UI_dialog;
 
 /**
  * @var MVC_View $this
@@ -20,7 +18,12 @@ use Jet\UI_dialog;
 	}
 	
 	const dialogSelectImage = {
-		open: function (onSelect) {
+		open: function (onSelect, context_object_class, context_object_id, context_specification) {
+			dialog_select_image_frame.src = '<?= MVC::getPage( 'dialog-select-image' )->getURLPath() ?>'
+				+'?context_object_class='+encodeURIComponent(context_object_class)
+				+'&context_object_id='+encodeURIComponent(context_object_id)
+				+'&context_specification='+encodeURIComponent(context_specification);
+
 			dialogSelectImage.onSelect = onSelect;
 			document.getElementById('dialog_select_image').showModal();
 		},
@@ -36,13 +39,13 @@ use Jet\UI_dialog;
 	};
 	
 	const selectImage = {
-		select: function(id) {
+		select: function(id, context_object_class, context_object_id, context_specification ) {
 			dialogSelectImage.open(function( image ) {
 				$('#'+id).val(image.id);
 				$('#select_image_'+id)[0].style.backgroundImage = "url('"+image['thb_URI']+"')";
 				$('#select_image_unselect_btn_'+id).show();
 				$('#select_image_no_image_'+id).hide();
-			});
+			}, context_object_class, context_object_id, context_specification );
 		},
 		unselect: function(id) {
 			$('#'+id).val('');
@@ -62,7 +65,7 @@ use Jet\UI_dialog;
 
 	</div>
 	<iframe
-		src="<?= MVC::getPage( 'dialog-select-image' )->getURLPath() ?>"
+		src="about:blank"
 		id="dialog_select_image_frame"
 		style="width: 90vw;height: 85vh;border: none;"
 	></iframe>

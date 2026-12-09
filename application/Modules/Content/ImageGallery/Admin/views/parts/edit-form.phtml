@@ -5,12 +5,18 @@ namespace JetApplicationModule\Admin\Content\Images;
 use Jet\Form;
 use Jet\Form_Renderer;
 use Jet\MVC_View;
+use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
 
 
 /**
  * @var MVC_View $this
  * @var Form $edit_form
+ * @var Gallery $gallery
  */
+$gallery = $this->getRaw( 'gallery' );
+if($gallery->getIsHidden()) {
+	return;
+}
 
 $edit_form = $this->getRaw( 'edit_form' );
 

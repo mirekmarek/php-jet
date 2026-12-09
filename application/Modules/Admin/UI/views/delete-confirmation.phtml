@@ -24,6 +24,8 @@ use JetApplication\Application_Service_Admin_DataListingUI;
  */
 $item = $this->getRaw( 'item' );
 $listing_ui = $this->getRaw('listing_ui');
+
+$back_URL = $listing_ui?->getListing()->getURI() ?? Http_Request::currentURI(unset_GET_params: ['action']);
 ?>
 
 <div class="col d-flex justify-content-center">
@@ -33,12 +35,17 @@ $listing_ui = $this->getRaw('listing_ui');
 			<p>
 				<?= Tr::_( 'Do you really want to delete this item?' ); ?>
 				<br/>
-				<a href="<?= $listing_ui->getListing()->getItemOperator()->getEditURL( $item->getId() ); ?>"
-				   style="font-weight: bolder;font-size: 20px;"><?= $item->getTitle()?></a>
+				<?php if($listing_ui): ?>
+				<a href="<?= $listing_ui->getListing()->getItemOperator()->getEditURL( $item->getId() ); ?>" style="font-weight: bolder;font-size: 20px;">
+					<?= $item->getTitle()?>
+				</a>
+				<?php else: ?>
+					<?= $item->getTitle()?>
+				<?php endif; ?>
 			</p>
 			
 			<div style="display: inline-block;width: 50%">
-				<?= UI::button_goBack()->setUrl( $listing_ui->getListing()->getURI() ) ?>
+				<?= UI::button_goBack()->setUrl( $back_URL ) ?>
 			</div>
 			<div style="display: inline-block;width: 45%;text-align: right">
 				<form action="<?= Http_Request::currentURI() ?>" method="post">

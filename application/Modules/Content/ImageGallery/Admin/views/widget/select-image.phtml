@@ -28,6 +28,11 @@ if($image_id) {
 		$image_thb_url = $image->getThumbnail(200, 200)->getURI();
 	}
 }
+
+$context_object_class = $this->getString( 'context_object_class' );
+$context_object_id = $this->getString( 'context_object_id' );
+$context_specification = $this->getString( 'context_specification' );
+
 ?>
 <div class="select-image-widget"  id="select_image_<?=$form_field->getId()?>" style="<?php if($image_thb_url):?>background-image: url(<?=$image_thb_url?>);<?php endif; ?>">
 	<div class="select-image-widget-input">
@@ -39,12 +44,12 @@ if($image_id) {
 	<?=UI::button(Tr::_('Select image'))
 		->setClass(UI_button::CLASS_SECONDARY)
 		->addCustomCssClass('select-image-widget-button-select')
-		->setOnClick("selectImage.select('{$form_field->getId()}');")?>
+		->setOnClick("selectImage.select('{$form_field->getId()}', '$context_object_class', '$context_object_id', '$context_specification');")?>
 	<?=UI::button(' ')
 		->setIcon('square-xmark')
 		->setClass(UI_button::CLASS_INFO)
 		->addCustomCssClass('select-image-widget-button-unselect')
-		->setOnClick("selectImage.unselect('{$form_field->getId()}')")
+		->setOnClick("selectImage.unselect('{$form_field->getId()}','')")
 		->setId('select_image_unselect_btn_'.$form_field->getId())
 		->addCustomCssStyle('display:'.($image?'':'none'))?>
 

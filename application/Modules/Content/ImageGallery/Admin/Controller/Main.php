@@ -273,9 +273,13 @@ class Controller_Main extends MVC_Controller_Default
 	public function delete_Action(): void
 	{
 		$gallery = $this->gallery;
+		$this->_setBreadcrumbNavigation( $gallery );
+		$this->_initGalleries();
 
+		$this->view->setVar('gallery', $gallery);
 		$parent_id = $gallery->getParentId();
 
+		/*
 		$gallery->delete();
 
 		Logger::success(
@@ -291,6 +295,13 @@ class Controller_Main extends MVC_Controller_Default
 		);
 
 		Http_Headers::reload( ['id' => $parent_id], ['action'] );
+		*/
+		
+		$this->view->setVar( 'gallery', $gallery );
+		$this->view->setVar( 'selected_id', $gallery->getId() );
+		
+		$this->output( 'delete' );
+		
 	}
 
 

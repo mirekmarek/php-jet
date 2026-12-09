@@ -23,7 +23,7 @@ interface Application_Service_Admin_UI
 {
 	public function renderDeleteConfirmation(
 		Admin_CRUD_Entity_Interface $item,
-		Application_Service_Admin_DataListingUI $listing_ui
+		?Application_Service_Admin_DataListingUI $listing_ui=null
 	) : string;
 	
 	public function renderEditToolber( MVC_View $view ) : string;

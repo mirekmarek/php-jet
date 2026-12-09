@@ -589,7 +589,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 		$this->context_object_specification = $context_object_specification;
 	}
 	
-	public function getByContext( string $context_object_class, string|int $contect_object_id, string $context_object_specification='' ) : static
+	public static function getByContext( string $context_object_class, string|int $contect_object_id, string $context_object_specification='' ) : static
 	{
 		$gallery = static::load([
 			'context_object_class' => $context_object_class,
@@ -605,6 +605,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 			$gallery->setContextObjectClass( $context_object_class );
 			$gallery->setContextObjectId( (string)$contect_object_id );
 			$gallery->setContextObjectSpecification( $context_object_specification );
+			$gallery->save();
 		}
 		
 		return $gallery;

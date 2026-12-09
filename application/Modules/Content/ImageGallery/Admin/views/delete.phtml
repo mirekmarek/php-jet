@@ -1,0 +1,20 @@
+<?php
+namespace JetApplicationModule\Admin\Content\Images;
+
+use Jet\MVC_View;use JetApplication\Application_Service_Admin;use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
+
+/**
+ * @var MVC_View $this
+ * @var Gallery $gallery
+ */
+$gallery  = $this->getRaw('gallery')
+?>
+<?php require 'parts/js.phtml'; ?>
+
+
+<div id="main-col" class="layout">
+	<?php require 'parts/galleries.phtml'; ?>
+	<div>
+		<?=Application_Service_Admin::UI()->renderDeleteConfirmation( $gallery, null );?>
+	</div>
+</div>
