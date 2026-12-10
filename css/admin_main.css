@@ -4,12 +4,6 @@ html, body {
 
 }
 
-/*
- * .sr-only normally comes from the CDN-hosted Bootstrap stylesheet (see init_libs.php).
- * If that request fails or is blocked, every "visually hidden" accessibility text in
- * the admin panel would become fully visible. Define it here too, in our own
- * always-loaded stylesheet, as a safety net.
- */
 .sr-only {
 	position: absolute;
 	width: 1px;

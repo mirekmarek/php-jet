@@ -49,6 +49,16 @@ class Article_Localized extends DataModel_Related_1toN
 		do_not_export: true
 	)]
 	protected Locale|null $locale;
+	
+	#[DataModel_Definition(
+		type: DataModel::TYPE_BOOL,
+	)]
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'Is active',
+	)]
+	protected bool $is_active = true;
+	
 
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
@@ -177,6 +187,18 @@ class Article_Localized extends DataModel_Related_1toN
 		}
 		$this->locale = $locale;
 	}
+	
+	public function getIsActive(): bool
+	{
+		return $this->is_active;
+	}
+	
+	public function setIsActive( bool $is_active ): void
+	{
+		$this->is_active = $is_active;
+	}
+	
+	
 
 	/**
 	 * @return string

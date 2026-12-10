@@ -7,36 +7,17 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use Jet\Data_DateTime;
+use JetApplication\Admin_CRUD_Listing_Column_DateTime;
 
-class Listing_Column_DateTime extends DataListing_Column
+class Listing_Column_DateTime extends Admin_CRUD_Listing_Column_DateTime
 {
 	public const KEY = 'date_time';
+	protected string $title = 'Date time';
 	
-	
-	public function getKey(): string
+	protected function getValue( mixed $item ): ?Data_DateTime
 	{
-		return static::KEY;
+		/** @var Event $item */
+		return $item->getDateTime();
 	}
-	
-	public function getTitle(): string
-	{
-		return Tr::_('Date time');
-	}
-	
-	public function getExportHeader(): string
-	{
-		return $this->getKey();
-	}
-	
-	/**
-	 * @param Event $item
-	 * @return string
-	 */
-	public function getExportData( mixed $item ): string
-	{
-		return $item->getDateTime()->toString();
-	}
-	
 }

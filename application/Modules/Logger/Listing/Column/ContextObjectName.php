@@ -7,34 +7,17 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
 
-class Listing_Column_ContextObjectName extends DataListing_Column
+class Listing_Column_ContextObjectName extends Admin_CRUD_Listing_Column_SimpleText
 {
 	public const KEY = 'context_object_name';
+	protected string $title = 'Context object name';
 	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
-	public function getTitle(): string
+	protected function getText( mixed $item ): string
 	{
-		return Tr::_('Context object name');
-	}
-	
-	public function getExportHeader(): string
-	{
-		return $this->getKey();
-	}
-	
-	/**
-	 * @param Event $item
-	 * @return string
-	 */
-	public function getExportData( mixed $item ): string
-	{
+		/** @var Event $item */
 		return $item->getContextObjectName();
 	}
 }

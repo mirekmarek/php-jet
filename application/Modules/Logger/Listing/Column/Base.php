@@ -7,35 +7,24 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use Jet\MVC;
+use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
 
-class Listing_Column_Base extends DataListing_Column
+class Listing_Column_Base extends Admin_CRUD_Listing_Column_SimpleText
 {
 	public const KEY = 'base_id';
+	protected string $title = 'Base';
 	
-	public function getKey(): string
+	
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Event $item */
+		return MVC::getBase($item->getBaseId())?->getName();
 	}
 	
-	public function getTitle(): string
+	public function getExportData( mixed $item ) : string
 	{
-		return Tr::_('Base');
-	}
-	
-	public function getExportHeader(): string
-	{
-		return $this->getKey();
-	}
-	
-	/**
-	 * @param Event $item
-	 * @return string
-	 */
-	public function getExportData( mixed $item ): string
-	{
+		/** @var Event $item */
 		return $item->getBaseId();
 	}
-	
 }

@@ -7,34 +7,23 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
 
-class Listing_Column_EventClass extends DataListing_Column
+class Listing_Column_EventClass extends Admin_CRUD_Listing_Column_SimpleText
 {
 	public const KEY = 'event_class';
+	protected string $title = 'Event class';
 	
-	public function getKey(): string
+	
+	protected function getText( mixed $item ): string
 	{
-		return static::KEY;
+		/** @var Event $item */
+		return $item->getEventClassReadable();
 	}
 	
-	public function getTitle(): string
+	public function getExportData( mixed $item ) : string
 	{
-		return Tr::_('Event class');
-	}
-	
-	public function getExportHeader(): string
-	{
-		return $this->getKey();
-	}
-	
-	/**
-	 * @param Event $item
-	 * @return string
-	 */
-	public function getExportData( mixed $item ): string
-	{
+		/** @var Event $item */
 		return $item->getEventClass();
 	}
 	

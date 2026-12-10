@@ -14,8 +14,7 @@ use Jet\Http_Headers;
 use Jet\Http_Request;
 use Jet\Logger;
 use Jet\MVC_Controller_Default;
-use Jet\MVC_Controller_Router_AddEditDelete;
-use Jet\MVC_Controller_Router_Interface;
+use Jet\MVC_Controller_Router_CRUD;
 use Jet\Navigation_Breadcrumb;
 use Jet\Tr;
 use Jet\UI;
@@ -24,7 +23,7 @@ use Jet\UI_messages;
 abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 {
 	
-	protected ?MVC_Controller_Router_Interface $router = null;
+	protected ?MVC_Controller_Router_CRUD $router = null;
 	protected ?DataListing $listing = null;
 	protected ?Application_Service_Admin_DataListingUI $listing_ui = null;
 	
@@ -60,13 +59,14 @@ abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 	 */
 	abstract protected function getActionToACLMap() : array;
 	
-	public function getControllerRouter(): MVC_Controller_Router_Interface
+	public function getControllerRouter(): MVC_Controller_Router_CRUD
 	{
 		if( !$this->router ) {
-			$this->router = new MVC_Controller_Router_AddEditDelete(
+			$this->router = new MVC_Controller_Router_CRUD(
 				controller: $this,
 				item_catcher: function( $id ) : bool {
-					return (bool)($this->item = $this->itemGetter( $id ));
+					$this->item = $this->itemGetter($id);
+					return (bool)$this->item;
 				},
 				actions_map: $this->getActionToACLMap()
 			);

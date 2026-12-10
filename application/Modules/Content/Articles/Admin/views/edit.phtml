@@ -55,6 +55,7 @@ $image_manager = Application_Service_Admin::ImageManager();
 				$text_field->setContext( $item );
 				$image_field->setContext( $item );
 
+				echo $form->field( $prefix . 'is_active' );
 
 				echo $image_field;
 				echo $form->field( $prefix . 'title' );

@@ -10,7 +10,7 @@ namespace JetApplicationModule\REST\Auth\Admin\Users;
 
 use JetApplicationModule\REST\Auth\Entity\APIUser;
 
-use Jet\MVC_Controller_Router_Interface;
+use Jet\MVC_Controller_Router_CRUD;
 use Jet\DataListing;
 use Jet\Http_Request;
 use Jet\UI_messages;
@@ -41,7 +41,7 @@ class Controller_Main extends Admin_CRUD_Controller
 	protected string $edit_navigation_title = 'Edit User <b>%TITLE%</b>';
 	protected string $view_navigation_title = 'User detail <b>%TITLE%</b>';
 	
-	public function getControllerRouter(): MVC_Controller_Router_Interface
+	public function getControllerRouter(): MVC_Controller_Router_CRUD
 	{
 		if(!$this->router) {
 			$this->router = parent::getControllerRouter();

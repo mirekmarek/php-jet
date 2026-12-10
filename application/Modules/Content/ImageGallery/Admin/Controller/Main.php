@@ -11,6 +11,7 @@ namespace JetApplicationModule\Content\ImageGallery\Admin;
 use Jet\Form;
 use Jet\Form_Field_Search;
 use Jet\Logger;
+use Jet\MVC_Controller_Router_CRUD;
 use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
 use JetApplicationModule\Content\ImageGallery\Entity\Gallery_Image;
 
@@ -19,7 +20,6 @@ use Jet\Form_Field_FileImage;
 use Jet\MVC_Controller_Default;
 use Jet\Http_Headers;
 use Jet\Http_Request;
-use Jet\MVC_Controller_Router_AddEditDelete;
 use Jet\Tr;
 use Jet\Navigation_Breadcrumb;
 use Jet\UI_messages;
@@ -33,18 +33,18 @@ use Jet\IO_File;
 class Controller_Main extends MVC_Controller_Default
 {
 
-	protected ?MVC_Controller_Router_AddEditDelete $router = null;
+	protected ?MVC_Controller_Router_CRUD $router = null;
 	protected ?Gallery $gallery = null;
 
 
 	/**
 	 *
-	 * @return MVC_Controller_Router_AddEditDelete
+	 * @return MVC_Controller_Router_CRUD
 	 */
-	public function getControllerRouter(): MVC_Controller_Router_AddEditDelete
+	public function getControllerRouter(): MVC_Controller_Router_CRUD
 	{
 		if( !$this->router ) {
-			$this->router = new MVC_Controller_Router_AddEditDelete(
+			$this->router = new MVC_Controller_Router_CRUD(
 				controller: $this,
 				item_catcher: function( $id ) : bool {
 					return (bool)($this->gallery = Gallery::get( $id ));

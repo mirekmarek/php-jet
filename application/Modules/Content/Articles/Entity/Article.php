@@ -202,6 +202,8 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		$list = static::fetchInstances(
 			[
 				'article_localized.locale' => MVC::getLocale(),
+				'AND',
+				'article_localized.is_active' => true
 			]
 		);
 		$list->getQuery()->setOrderBy( '-date_time' );

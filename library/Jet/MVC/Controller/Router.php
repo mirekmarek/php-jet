@@ -113,7 +113,15 @@ class MVC_Controller_Router extends BaseObject implements MVC_Controller_Router_
 	{
 		return $this->default_action;
 	}
-
+	
+	
+	/**
+	 * @return void
+	 */
+	protected function resolvePrepare() : void
+	{
+	
+	}
 
 	/**
 	 *
@@ -121,6 +129,7 @@ class MVC_Controller_Router extends BaseObject implements MVC_Controller_Router_
 	 */
 	public function resolve(): false|string
 	{
+		$this->resolvePrepare();
 
 		foreach( $this->actions as $action ) {
 

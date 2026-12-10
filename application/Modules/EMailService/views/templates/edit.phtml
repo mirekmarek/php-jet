@@ -8,9 +8,12 @@
 namespace JetApplicationModule\EMailService;
 
 use Jet\EMail_Template;
+use Jet\Http_Request;
 use Jet\MVC_View;
 use Jet\Form;
 use Jet\Tr;
+use Jet\UI;
+use Jet\UI_button;
 use JetApplication\Admin_Form_Field_WYSIWYG;
 use JetApplication\Application_Service_Admin;
 
@@ -46,8 +49,43 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 <?= $form->start(); ?>
 
+<script>
+	function sendTestEmail() {
+		let email = document.getElementById('test-email-address').value;
+		if(email) {
+			location.href = '<?=Http_Request::currentURI(['action'=>'send_test_email'])?>&email='+encodeURIComponent( email );
+		}
+	}
+</script>
+
+
 <div class="toolbar" id="main-toolbar">
 	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
+	<div style="width: 20px"></div>
+
+	<input
+			type="email"
+			id="test-email-address"
+			class="form-control"
+			style="width: 250px"
+			placeholder="<?=Tr::_('send test e-mail to ...')?>"
+	>
+
+	<?php
+	echo UI::button( Tr::_('Send test e-mail') )->setIcon('at')
+			->setClass(UI_button::CLASS_INFO)
+			->setOnClick( "sendTestEmail();" );
+
+	echo UI::button( Tr::_('Preview e-mail') )->setIcon('eye')
+				->setClass(UI_button::CLASS_WARNING)
+				->setUrl( Http_Request::currentURI(['action'=>'email_preview']) )
+				->setCustomTagAttribute('target', '_blank');
+
+	echo UI::button( Tr::_('Download e-mail message file') )->setIcon('at')
+			->setClass(UI_button::CLASS_SECONDARY)
+			->setUrl( Http_Request::currentURI(['action'=>'download_message_file']) )
+	?>
+
 </div>
 
 <div id="main-col" style="display: grid;grid-template-columns: 2fr 1fr;gap:20px;">

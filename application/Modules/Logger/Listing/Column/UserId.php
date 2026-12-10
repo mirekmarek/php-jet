@@ -7,34 +7,17 @@
  */
 namespace JetApplicationModule\Logger;
 
-use Jet\DataListing_Column;
-use Jet\Tr;
+use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
 
-class Listing_Column_UserId extends DataListing_Column
+class Listing_Column_UserId extends Admin_CRUD_Listing_Column_SimpleText
 {
 	public const KEY = 'user_id';
+	protected string $title = 'User ID';
 	
-	public function getKey(): string
-	{
-		return static::KEY;
-	}
 	
-	public function getTitle(): string
+	protected function getText( mixed $item ): string
 	{
-		return Tr::_('User ID');
-	}
-	
-	public function getExportHeader(): string
-	{
-		return $this->getKey();
-	}
-	
-	/**
-	 * @param Event $item
-	 * @return string
-	 */
-	public function getExportData( mixed $item ): string
-	{
+		/** @var Event $item */
 		return (string)$item->getUserId();
 	}
 	

@@ -3,7 +3,7 @@
 namespace Jet;
 
 /**
- *
+ * @deprecated
  */
 class MVC_Controller_Router_AddEditDelete extends MVC_Controller_Router
 {

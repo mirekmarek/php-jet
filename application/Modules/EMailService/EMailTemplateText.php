@@ -18,6 +18,7 @@ use Jet\Form;
 use Jet\Locale;
 use Jet\Form_Field;
 use Jet\Form_Definition;
+use Jet\Mailing_Email;
 use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Admin_Form_Field_WYSIWYG;
 
@@ -381,15 +382,27 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 	{
 		$template_class = $this->getTemplateClassName();
 		
-		if(class_exists( $template_class, false )) {
+		if(!class_exists( $template_class, true )) {
+			$template = null;
+		} else {
 			/**
 			 * @var EMail_Template $template
 			 */
 			$template = new $template_class();
-		} else {
-			$template = null;
 		}
 		
 		return $template;
+	}
+	
+	public function createTestEmail() : Mailing_Email
+	{
+		$template = $this->getTemplateInstance();
+		if(!$template) {
+			var_dump($this->getTemplateClassName());
+			die();
+		}
+		
+		return $template->createTestEmail( $this->getLocale(), $this->getSpecification() );
+		
 	}
 }

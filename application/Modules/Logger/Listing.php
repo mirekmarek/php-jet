@@ -26,7 +26,7 @@ class Listing extends DataListing {
 		$this->addColumn( new Listing_Column_ContextObjectId() );
 		$this->addColumn( new Listing_Column_ContextObjectName() );
 		$this->addColumn( new Listing_Column_UserId() );
-		$this->addColumn( new Listing_Column_UserName() );
+		$this->addColumn( new Listing_Column_Username() );
 		
 		$this->setDefaultSort( '-id' );
 		
