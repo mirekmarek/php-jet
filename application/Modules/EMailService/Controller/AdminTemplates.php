@@ -30,7 +30,7 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 	protected string $updated_ui_message = 'e-mail template <b>%TITLE%</b> has been updated';
 	
 	protected string $edit_navigation_title = 'e-mail template edit <b>%TITLE%</b>';
-	protected string $view_navigation_title = 'e-mail template  detail <b>%TITLE%</b>';
+	protected string $view_navigation_title = 'e-mail template detail <b>%TITLE%</b>';
 	
 	protected function listingFactory(): DataListing
 	{

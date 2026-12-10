@@ -88,7 +88,7 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 </div>
 
-<div id="main-col" style="display: grid;grid-template-columns: 2fr 1fr;gap:20px;">
+<div id="main-col" style="display: grid;grid-template-columns: 0.7fr;gap:20px;">
 	<div>
 		
 		<?= $form->field( 'is_active' ) ?>
@@ -103,76 +103,66 @@ $image_manager = Application_Service_Admin::ImageManager();
 		
 		<br><br><br><br><br><br><br>
 	</div>
-	<div>
-		<?php if($template): ?>
+</div>
+<?= $form->end(); ?>
 
-			<?php if($template->getConditions()): ?>
-				<div class="card">
-					<div class="card-header"><?=Tr::_('Conditions')?></div>
-					<div class="card-body">
-						<?php foreach($template->getConditions() as $p): ?>
-							<div>
-								<b><?=$p->getInstructionTemplate()?></b>
-							</div>
-							<div>
-								<?=$p->getDescription()?>
-							</div>
-							<hr>
-						<?php endforeach; ?>
-					
+
+		<div id="properties-bar">
+			<?php if($template): ?>
+
+				<?php if($template->getConditions()): ?>
+					<div class="card">
+						<div class="card-header"><?=Tr::_('Conditions')?></div>
+						<div class="card-body">
+							<?php foreach($template->getConditions() as $p): ?>
+								<div>
+									<b><?=$p->getInstructionTemplate()?></b>
+								</div>
+								<div>
+									<?=$p->getDescription()?>
+								</div>
+								<hr>
+							<?php endforeach; ?>
+
+						</div>
 					</div>
-				</div>
-				<br>
-			<?php endif; ?>
-			
-			<?php if($template->getProperties()): ?>
-				<div class="card">
-					<div class="card-header"><?=Tr::_('Properties')?></div>
-					<div class="card-body">
-						<?php foreach($template->getProperties() as $p): ?>
-							<div>
-								<b><?=$p->getInstructionTemplate()?></b>
-							</div>
-							<div>
-								<?=$p->getDescription()?>
-							</div>
-							<hr>
-						<?php endforeach; ?>
-					
+					<br>
+				<?php endif; ?>
+
+				<?php if($template->getProperties()): ?>
+					<div class="card">
+						<div class="card-header"><?=Tr::_('Properties')?></div>
+						<div class="card-body">
+							<?php foreach($template->getProperties() as $p): ?>
+								<div>
+									<b><?=$p->getInstructionTemplate()?></b>
+								</div>
+								<div>
+									<?=$p->getDescription()?>
+								</div>
+								<hr>
+							<?php endforeach; ?>
+
+						</div>
 					</div>
-				</div>
-				<br>
-			<?php endif; ?>
-			
-			<?php if($template->getBlocks()): ?>
-				<div class="card">
-					<div class="card-header"><?=Tr::_('Blocks')?></div>
-					<div class="card-body">
-						<?php foreach($template->getBlocks() as $b): ?>
-							<div>
-								<b><?=$b->getInstructionTemplate()?></b>
-							</div>
-							<div>
-								<?=$b->getDescription()?>
-							</div>
-							<div class="param">
-								<i><?=Tr::_('Block properties:')?></i><br><br>
-								
-								<?php foreach($b->getProperties() as $p): ?>
-									<div>
-										<b><?=$p->getInstructionTemplate()?></b>
-									</div>
-									<div>
-										<?=$p->getDescription()?>
-									</div>
-								<?php endforeach; ?>
-							</div>
-							
-							<?php if($b->getConditions()): ?>
+					<br>
+				<?php endif; ?>
+
+				<?php if($template->getBlocks()): ?>
+					<div class="card">
+						<div class="card-header"><?=Tr::_('Blocks')?></div>
+						<div class="card-body">
+							<?php foreach($template->getBlocks() as $b): ?>
+								<div>
+									<b><?=$b->getInstructionTemplate()?></b>
+								</div>
+								<div>
+									<?=$b->getDescription()?>
+								</div>
 								<div class="param">
-									<i><?=Tr::_('Block conditions:')?></i><br><br>
-									
-									<?php foreach($b->getConditions() as $p): ?>
+									<i><?=Tr::_('Block properties:')?></i><br><br>
+
+									<?php foreach($b->getProperties() as $p): ?>
 										<div>
 											<b><?=$p->getInstructionTemplate()?></b>
 										</div>
@@ -181,18 +171,32 @@ $image_manager = Application_Service_Admin::ImageManager();
 										</div>
 									<?php endforeach; ?>
 								</div>
-							<?php endif; ?>
-							
-							
-							<hr>
-						<?php endforeach; ?>
-					
+
+								<?php if($b->getConditions()): ?>
+									<div class="param">
+										<i><?=Tr::_('Block conditions:')?></i><br><br>
+
+										<?php foreach($b->getConditions() as $p): ?>
+											<div>
+												<b><?=$p->getInstructionTemplate()?></b>
+											</div>
+											<div>
+												<?=$p->getDescription()?>
+											</div>
+										<?php endforeach; ?>
+									</div>
+								<?php endif; ?>
+
+
+								<hr>
+							<?php endforeach; ?>
+
+						</div>
 					</div>
-				</div>
+				<?php endif; ?>
+
 			<?php endif; ?>
-		
-        <?php endif; ?>
-		
-	</div>
-</div>
-<?= $form->end(); ?>
+
+		</div>
+
+

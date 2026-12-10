@@ -85,6 +85,17 @@ html, body {
 
 #main-toolbar {
 	z-index: 999;
+	anchor-name: --main-toolbar;
+}
+
+#properties-bar {
+	position: fixed;
+	right: 0px;
+	width: 29%;
+	height: 80vh;
+	overflow: auto;
+	position-anchor: --main-toolbar;
+	top: calc(anchor(bottom) + 10px);
 }
 
 .main-toolbar-sticky {
