@@ -51,6 +51,11 @@ class Application_Service_Admin
 		return static::getList()->get( Application_Service_Admin_Logger::class );
 	}
 	
+	public static function Translator() : null|Application_Module|Application_Service_Admin_Translator
+	{
+		return static::getList()->get( Application_Service_Admin_Translator::class );
+	}
+	
 	public static function UI() : Application_Module|Application_Service_Admin_UI
 	{
 		return static::getList()->get( Application_Service_Admin_UI::class );

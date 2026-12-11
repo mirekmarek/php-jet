@@ -9,6 +9,7 @@
 namespace JetApplication;
 
 use Jet\Application_Service_MetaInfo;
+use Jet\Form;
 use Jet\Locale;
 use Jet\MVC_View;
 use Closure;
@@ -30,12 +31,14 @@ interface Application_Service_Admin_UI
 	
 	/**
 	 * @param array<Locale> $locales
+	 * @param Form $form
 	 * @param Closure $localized_data_renderer
 	 * @param Locale|null $selected_locale
 	 * @return string
 	 */
 	public function renderLocalized(
 		array $locales,
+		Form $form,
 		Closure $localized_data_renderer,
 		?Locale $selected_locale=null
 	) : string;

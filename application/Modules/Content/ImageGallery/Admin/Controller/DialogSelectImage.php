@@ -8,17 +8,34 @@
 
 namespace JetApplicationModule\Content\ImageGallery\Admin;
 
+use Jet\AJAX;
 use Jet\Http_Headers;
 use Jet\Http_Request;
+use Jet\MVC_Controller_Router_CRUD;
 use Jet\Tr;
 use Jet\UI;
 use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
+use JetApplicationModule\Content\ImageGallery\Entity\Gallery_Image;
 
 /**
  *
  */
 class Controller_DialogSelectImage extends Controller_Main
 {
+	public function getControllerRouter(): MVC_Controller_Router_CRUD
+	{
+		if(!$this->router) {
+			$this->router = parent::getControllerRouter();
+			
+			$this->router->addAction('get_image_meta_data')
+				->setResolver(function() {
+					$GET = Http_Request::GET();
+					return $GET->getString('action')=='get_image_meta_data' && $GET->exists('image_id');
+				});
+		}
+		
+		return $this->router;
+	}
 	
 	public function _initGalleries(): string
 	{
@@ -60,6 +77,27 @@ class Controller_DialogSelectImage extends Controller_Main
 		$this->view->setVar('dialog_tabs', $tabs);
 		
 		return parent::_initGalleries();
+	}
+	
+	public function get_image_meta_data_Action() : void
+	{
+		$image_id = Http_Request::GET()->getString('image_id');
+		
+		$image = Gallery_Image::load( $image_id );
+		
+		$image_meta_data = null;
+		if($image) {
+			$thb = $image->getThumbnail(200, 200);
+			
+			$image_meta_data = [
+				'id' => $image->getId(),
+				'URI' => $image->getURI(),
+				'thb_URI' => $thb->getURI()
+			];
+		
+		}
+		
+		AJAX::operationResponse(true, data: ['image'=>$image_meta_data]);
 	}
 	
 	

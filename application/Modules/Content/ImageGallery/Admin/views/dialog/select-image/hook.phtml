@@ -39,19 +39,50 @@ use Jet\MVC;
 	};
 	
 	const selectImage = {
-		select: (id, context_object_class, context_object_id, context_specification ) => {
-			dialogSelectImage.open(function( image ) {
-				$('#'+id).val(image.id);
+		selecting_right_now: false,
+
+		getImageMetaData: async ( image_id, onLoad ) => {
+
+			const response = await fetch(
+				'<?=MVC::getPage('dialog-select-image')?->getURLPath(GET_params: ['action'=>'get_image_meta_data'])?>&image_id='+encodeURIComponent(image_id)
+			);
+			const response_data = await response.json();
+
+			if(response_data['result']!='ok') {
+				alert( response_data['data']['error_message'] );
+				return;
+			}
+
+			console.debug(response_data['data']['image']);
+			onLoad( response_data['data']['image'] );
+		},
+
+		actualizeSelectedImage: ( id, image ) => {
+			if(!image) {
+				$('#select_image_'+id)[0].style.backgroundImage = "";
+				$('#select_image_unselect_btn_'+id).hide();
+				$('#select_image_no_image_'+id).show();
+			} else {
 				$('#select_image_'+id)[0].style.backgroundImage = "url('"+image['thb_URI']+"')";
 				$('#select_image_unselect_btn_'+id).show();
 				$('#select_image_no_image_'+id).hide();
+			}
+		},
+
+		select: (id, context_object_class, context_object_id, context_specification ) => {
+			dialogSelectImage.open(function( image ) {
+				selectImage.selecting_right_now  = true;
+				$('#'+id).val(image.id);
+				selectImage.selecting_right_now  = false;
+
+				selectImage.actualizeSelectedImage( id, image );
 			}, context_object_class, context_object_id, context_specification );
 		},
 		unselect: (id) => {
+			selectImage.selecting_right_now  = true;
 			$('#'+id).val('');
-			$('#select_image_'+id)[0].style.backgroundImage = "";
-			$('#select_image_unselect_btn_'+id).hide();
-			$('#select_image_no_image_'+id).show();
+			selectImage.selecting_right_now  = false;
+			selectImage.actualizeSelectedImage( id, null );
 		},
 		selectURL: ( onSelect, context_object_class, context_object_id, context_specification ) => {
 			dialogSelectImage.open( ( image )=>{

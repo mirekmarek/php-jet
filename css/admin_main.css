@@ -88,6 +88,10 @@ html, body {
 	anchor-name: --main-toolbar;
 }
 
+.main-col-next-to-properties-bar {
+	width: 70%;
+}
+
 #properties-bar {
 	position: fixed;
 	right: 0px;

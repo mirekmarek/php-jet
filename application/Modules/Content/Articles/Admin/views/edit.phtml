@@ -41,6 +41,7 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 		<?=Application_Service_Admin::UI()->renderLocalized(
 			$item::getLocales(),
+			$form,
 			function( Locale $locale ) use ($form, $image_manager, $item) : void {
 
 				$prefix = '/localized/'.$locale.'/';

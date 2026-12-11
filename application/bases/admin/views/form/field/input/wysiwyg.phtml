@@ -55,6 +55,36 @@ ob_start();
 			}
 		};
 
+		config.setup = function (editor) {
+			let is_syncing_from_editor = false;
+
+			editor.on('change keyup SetContent', function () {
+				is_syncing_from_editor = true;
+				editor.save();
+				is_syncing_from_editor = false;
+			});
+
+			editor.on('init', function () {
+				const textarea = editor.getElement();
+				const descriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+
+				if (textarea && descriptor && descriptor.set) {
+					Object.defineProperty(textarea, 'value', {
+						configurable: true,
+						get: function () {
+							return descriptor.get.call(this);
+						},
+						set: function (val) {
+							descriptor.set.call(this, val);
+							if (!is_syncing_from_editor) {
+								editor.setContent(val || '');
+							}
+						}
+					});
+				}
+			});
+		};
+
 		tinymce.init(config);
 	}
 	<?php

@@ -9,21 +9,27 @@
 namespace JetApplicationModule\Admin\UI;
 
 use Closure;
+use Jet\Form;
 use Jet\Locale;
-use Jet\MVC;
 use Jet\MVC_View;
+use Jet\Tr;
 use Jet\UI;
+use Jet\UI_button;
+use Jet\UI_dialog;
+use JetApplication\Application_Service_Admin;
 
 /**
  * @var MVC_View $this
  * @var array<Locale> $locales
  * @var ?Locale $selected_locale
  * @var Closure $localized_data_renderer
+ * @var Form $form
  */
 
 $locales = $this->getRaw('locales');
 $localizedDataRenderer = $this->getRaw('localized_data_renderer');
 $selected_locale = $this->getRaw('selected_locale');
+$form = $this->getRaw('form');
 
 $_tabs = [];
 foreach($locales as $locale) {
@@ -38,6 +44,73 @@ foreach($locales as $locale) {
 	$tab->addJsAction('onclick', "LocalesBlock.onSelect('".$locale->toString()."');");
 }
 
+
+$form_fields = [];
+if(
+		$form &&
+		!$form->getIsReadonly()
+) {
+	foreach($form->getFields() as $field) {
+		if( str_starts_with( $field->getName(), '/localized/' ) ) {
+			$name = explode( '/', $field->getName() );
+			$form_fields[ $name[3] ] = str_replace(':', ' ', $field->getLabel());
+		}
+	}
+}
+
+$translator = Application_Service_Admin::Translator();
+$translator = $translator?->isReady() ? $translator : null;
+
+$tr_dictionary = Application_Service_Admin::UI()->getModuleManifest()->getName();
+$_ = function( string $text, array $data = [] ) use ($tr_dictionary) {
+	return Tr::_( $text, $data, dictionary: $tr_dictionary );
+};
+
+if($form_fields):
+	$copy_localized_dialog = UI::dialog('copy_localized_dialog', $_('Copy'), UI_dialog::SIZE_EXTRA_LARGE);
+
+	echo $copy_localized_dialog->start();
+	?>
+	<div style="justify-content:left;display: grid;grid-template-columns: auto auto auto;gap:20px;">
+		<div>
+			<h5><?=$_('Form fields')?></h5>
+			<div style="display: grid;grid-template-columns: 20px auto; gap: 10px;align-items: center;margin: 20px;">
+				<?php foreach( $form_fields as $name=>$label): ?>
+					<div><input type="checkbox" name="__copy_form_field_<?=$name?>" id="__copy_form_field_<?=$name?>" value="<?=$name?>" class="__copy_form_field"></div>
+					<div><label for="__copy_form_field_<?=$name?>" style="margin: 0px;padding: 0px;text-wrap: nowrap;"><?=$label;?></label></div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<div>
+			<h5><?=$_('Source locale')?></h5>
+			<div style="display: grid;grid-template-columns: 20px auto; gap: 10px;align-items: center;margin: 20px;">
+				<?php foreach( $locales as $locale): ?>
+					<div><input type="radio" name="__copy_source" id="__copy_source_<?=$locale?>" value="<?=$locale?>" class="__copy_source" onclick="LocalesBlock.copyContentSourceSelected('<?=$locale?>');"></div>
+					<div><label for="__copy_source_<?=$locale?>" style="margin: 0px;padding: 0px;text-wrap: nowrap;"><?=UI::flag( $locale )?> <?=$locale->getName()?></label></div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<div>
+			<h5><?=$_('Target locale')?></h5>
+			<div style="display: grid;grid-template-columns: 20px auto; gap: 10px;align-items: center;margin: 20px;">
+				<?php foreach( $locales as $locale): ?>
+					<div><input type="checkbox" name="__copy_target_<?=$locale?>" id="__copy_target_<?=$locale?>" value="<?=$locale?>" class="__copy_target"></div>
+					<div><label for="__copy_target_<?=$locale?>" style="margin: 0px;padding: 0px;text-wrap: nowrap;"><?=UI::flag( $locale )?> <?=$locale->getName()?></label></div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</div>
+
+
+
+
+	<?php
+	echo $copy_localized_dialog->footer();
+	echo UI::button( $_('Copy') )
+			->setOnClick("LocalesBlock.copyContent();")
+			->setClass( UI_button::CLASS_PRIMARY );
+	echo $copy_localized_dialog->end();
+endif;
 ?>
 <script>
 
@@ -72,7 +145,7 @@ foreach($locales as $locale) {
 				el.disabled = !el.checked;
 			} );
 
-			$('#copy_dialog').modal('show');
+			$('#copy_localized_dialog').modal('show');
 		},
 
 		copyContentSourceSelected: ( source_locale ) => {
@@ -112,8 +185,8 @@ foreach($locales as $locale) {
 
 			let source_data = {};
 			[...LocalesBlock.copy_form.elements].forEach( ( el ) => {
-				if(el.name.startsWith('eshop_data['+source_locale+'][')) {
-					let name = el.name.substring( ('eshop_data['+source_locale+']').length );
+				if(el.name.startsWith('localized['+source_locale+'][')) {
+					let name = el.name.substring( ('localized['+source_locale+']').length );
 					name = name.replace('[', '');
 					name = name.replace(']', '');
 
@@ -145,19 +218,19 @@ foreach($locales as $locale) {
 			for( let c=0;c<LocalesBlock.copy_form.elements.length;c++ ) {
 				const el = LocalesBlock.copy_form.elements[c];
 
-				if(!el.name.startsWith('eshop_data[')) {
+				if(!el.name.startsWith('localized[')) {
 					continue;
 				}
 
 
 				for(let l=0;l<target_locales.length;l++) {
-					let target_eshop = target_locales[l];
+					let target_locale = target_locales[l];
 
-					if(!el.name.startsWith('eshop_data['+target_eshop+'][')) {
+					if(!el.name.startsWith('localized['+target_locale+'][')) {
 						continue;
 					}
 
-					let name = el.name.substring( ('eshop_data['+target_eshop+']').length );
+					let name = el.name.substring( ('localized['+target_locale+']').length );
 					name = name.replace('[', '');
 					name = name.replace(']', '');
 
@@ -181,18 +254,19 @@ foreach($locales as $locale) {
 								option.selected = source_data[name].includes( option.value );
 							} );
 							break;
+						case 'hidden':
 						case 'number':
 							el.value = source_data[name];
 							break;
 						default:
 							if(LocalesBlock.translate_content) {
 								let rq = new FormData();
-								rq.set('from_eshop', source_locale);
-								rq.set('to_eshop', target_eshop);
+								rq.set('from_locale', source_locale);
+								rq.set('to_locale', target_locale);
 								rq.set('text', source_data[name]);
 
 								const response = await fetch(
-									'<?=MVC::getPage('entity-edit-services')?->getURLPath(GET_params: ['action'=>'translate'])?>',
+									'<?=$translator?->getServiceURL()??'#translator-is-not-ready#'?>',
 									{
 										method: 'POST',
 										body: rq
@@ -216,7 +290,7 @@ foreach($locales as $locale) {
 			}
 
 			$('#__progress__').hide();
-			$('#copy_dialog').modal('hide');
+			$('#copy_localized_dialog').modal('hide');
 		}
 
 	};
@@ -229,20 +303,29 @@ echo $tabs->start();
 foreach($locales as $locale) {
 	$tab = $tabs->getTab($locale->toString());
 	echo $tab->content()->start();
+
+	if(
+			count($locales)>1 &&
+			!$form->getIsReadonly()
+	):
+		?>
+		<div style="padding: 5px 5px 15px;">
+			<?php
+			echo UI::button( $_('Copy' ) )
+					->setOnClick("LocalesBlock.copyContentStart('{$locale}', this.form, false );")
+					->setIcon('copy');
+
+			if( $translator ):
+				echo UI::button( $_('Copy and translate') )
+						->setOnClick("LocalesBlock.copyContentStart('{$locale}', this.form, true );")
+						->setIcon('earth-europe');
+			endif;
+			?>
+		</div>
+	<?php
+	endif;
+
 	echo $localizedDataRenderer( $locale );
 	echo $tab->content()->end();
 }
 echo $tabs->end();
-
-/*
-foreach($locales as $locale):
-	?>
-	<fieldset>
-		<legend><?= UI::flag( $locale ) ?>&nbsp;<?= $locale->getName() ?></legend>
-		
-		<?=$localizedDataRenderer( $locale );?>
-	</fieldset>
-
-	<?php
-endforeach;
-*/

@@ -47,19 +47,19 @@ class Controller_Main extends MVC_Controller_Default
 		if(!$this->listing) {
 			$this->listing = new Listing();
 			$this->listing->setItemOperator( new class extends DataListing_ItemOperator {
-				public function getDeleteURL( DataModel|string|int $item_or_id ): false
-				{
-					return false;
-				}
-				
 				public function getEditURL( DataModel|string|int $item_or_id ): string
 				{
 					return Http_Request::currentURL(set_GET_params: ['id'=>$this->getId($item_or_id)]);
 				}
 				
+				public function getDeleteURL( DataModel|string|int $item_or_id ): false
+				{
+					return false;
+				}
+				
 				public function userCanEdit(): bool
 				{
-					return true;
+					return false;
 				}
 				
 				public function userCanDelete(): bool

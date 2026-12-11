@@ -11,8 +11,10 @@ namespace JetApplicationModule\Admin\UI;
 use Closure;
 use Jet\Application_Module;
 use Jet\Factory_MVC;
+use Jet\Form;
 use Jet\Locale;
 use Jet\MVC_View;
+use Jet\Tr;
 use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Application_Service_Admin_DataListingUI;
 use JetApplication\Application_Service_Admin_UI;
@@ -45,12 +47,14 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 	
 	/**
 	 * @param array<Locale> $locales
+	 * @param Form $form
 	 * @param Closure $localized_data_renderer
 	 * @param Locale|null $selected_locale
 	 * @return string
 	 */
 	public function renderLocalized(
 		array $locales,
+		Form $form,
 		Closure $localized_data_renderer,
 		?Locale $selected_locale=null
 	) : string
@@ -64,10 +68,10 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 		
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
 		$view->setVar('locales', $locales);
+		$view->setVar('form', $form);
 		$view->setVar('localized_data_renderer', $localized_data_renderer);
 		$view->setVar('selected_locale', $selected_locale);
 		
 		return $view->render('localized');
-		
 	}
 }

@@ -55,4 +55,35 @@ $context_specification = $this->getString( 'context_specification' );
 
 </div>
 
+<script>
+	{
+		const img_hidden_input = document.getElementById('<?= $form_field->getId() ?>');
 
+		const proto = Object.getPrototypeOf(img_hidden_input);
+		const descriptor = Object.getOwnPropertyDescriptor(proto, 'value');
+
+		Object.defineProperty(img_hidden_input, 'value', {
+			configurable: true,
+			get: function () {
+				return descriptor.get.call(this);
+			},
+			set: function (val) {
+				const old_val = descriptor.get.call(this);
+				descriptor.set.call(this, val);
+
+				if (selectImage.selecting_right_now || String(old_val) === String(val ?? '')) {
+					return;
+				}
+
+				if (!val) {
+					selectImage.actualizeSelectedImage(img_hidden_input.id, null);
+					return;
+				}
+
+				selectImage.getImageMetaData(val, (image) => {
+					selectImage.actualizeSelectedImage(img_hidden_input.id, image);
+				});
+			}
+		});
+	}
+</script>
