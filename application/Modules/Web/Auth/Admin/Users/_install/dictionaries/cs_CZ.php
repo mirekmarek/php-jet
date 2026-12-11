@@ -51,10 +51,6 @@ return [
 	'Yes' => 'Ano',
 	'No' => 'Ne',
 	'Is blocked:' => 'Je zablokován:',
-	'Block filtered users' => 'Zablokovat vyfiltrované uživatele',
-	'Unblock filtered users' => 'Odblokovat vyfiltrované uživatele',
-	'The filtered users have been blocked' => 'Vyfiltrovaní uživatelé byli zablokováni',
-	'The filtered users have been unblocked' => 'Vyfiltrovaní uživatelé byli odblokováni',
 	'E-mail %EMAIL% is already in use.' => 'E-mail %EMAIL% je již použit.',
 	'Admin / User management / Visitors' => 'Administrace / Správa uživatelů / Návštěvníci',
 	'Please enter a value' => 'Prosím zadejte hodnotu',
@@ -62,4 +58,7 @@ return [
 	'Activation' => 'Aktivace',
 	'Blocking' => 'Blokování',
 	'Password validity' => 'Platnost hesla',
+	'Block users' => 'Zablokovat uživatele',
+	'Unblock users' => 'Odblokovat uživatele',
+	'Edit User <b>%TITLE%</b>' => 'Editace uživatele <b>%TITLE%</b>',
 ];

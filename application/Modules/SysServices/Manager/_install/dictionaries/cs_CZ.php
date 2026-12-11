@@ -13,4 +13,9 @@ return [
 	'Schedule outage' => 'Naplánovat odstávku',
 	'Shutdown now' => 'Zastavit okamžitě',
 	'link' => 'odkaz',
+	'Deactivated' => 'Deaktivováno',
+	'Start now' => 'Start - ihned',
+	'Planned outages:' => 'Plánované odstávky:',
+	'From:' => 'Od:',
+	'Till:' => 'Do:',
 ];

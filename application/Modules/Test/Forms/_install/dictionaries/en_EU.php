@@ -109,4 +109,5 @@ return [
 	'Invalid telephone number type' => '',
 	'Week password' => '',
 	'Password verification does not match' => '',
+	'Invalid e-mail domain' => '',
 ];

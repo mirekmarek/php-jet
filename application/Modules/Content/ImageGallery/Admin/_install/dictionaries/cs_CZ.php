@@ -36,4 +36,10 @@ return [
 	'Admin / Content / Images' => 'Administrace / Obsah / Obrázky',
 	'Please enter a value' => 'Prosím zadejte hodnotu',
 	'Invalid value' => 'Neplatná hodnota',
+	'Content / ImageGallery / Admin panel' => 'Obsah / Obrázková galerie / Administrace',
+	'Internal name:' => 'Interní název:',
+	'Internal description:' => 'Interní popis:',
+	'Do you really want to delete this item?' => 'Opravdu si přejete smazat tuto galerii?',
+	'Uplad image' => 'Nahrát obrázek',
+	'Select image from the gallery' => 'Vyberte obrázek z galerie',
 ];

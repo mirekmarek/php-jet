@@ -25,4 +25,8 @@ return [
 	'Account is blocked' => 'Uživatelský účet je zablokován',
 	'<b>Your account is blocked!</b><br/>Please contact your system administrator.' => '<b>Váš uživatelský účet je zablokován!</b><br/>Prosím kontaktujte vašeho správce systému.',
 	'Invalid username or password!' => 'Neplatné uživatelské jméno, nebo heslo',
+	'Invalid value' => 'Neplatná hodnota',
+	'Week password' => 'Příliš slabé heslo',
+	'Password verification does not match' => 'Potvrzení hesla nesouhlasí',
+	'Please enter username and password' => 'Prosím zadejte uživatelské jméno a heslo',
 ];

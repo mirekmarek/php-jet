@@ -44,9 +44,5 @@ return [
 	'No' => '',
 	'Is blocked:' => '',
 	'User is not blocked' => '',
-	'Block filtered users' => '',
-	'Unblock filtered users' => '',
-	'The filtered users have been blocked' => '',
-	'The filtered users have been unblocked' => '',
 	'Admin / User management / Visitors' => '',
 ];

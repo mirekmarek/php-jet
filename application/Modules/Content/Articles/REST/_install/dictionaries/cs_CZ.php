@@ -21,4 +21,5 @@ return [
 	'Select image' => 'Vyberte obrázek',
 	'Invalid date format' => 'Neplatný formát datumu',
 	'Articles - REST API' => 'Články - REST API',
+	'Content / Articles / REST API' => 'Obsah / Články / REST API',
 ];

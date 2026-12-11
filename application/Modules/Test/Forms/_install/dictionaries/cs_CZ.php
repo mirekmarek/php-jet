@@ -106,4 +106,9 @@ return [
 	'%file_name%: Please select image' => '%file_name%: Prosím vyberte soubor',
 	'%file_name%: Unsupported file type' => '%file_name%: Nepodporovaný typ souboru',
 	'%file_name%: File is too large (%file_size%). Maximal file size is %max_file_size%' => '%file_name%: Soubor je příliš velký (%file_size%). Maximální velikost souboru je %max_file_size%',
+	'Please enter a value' => 'Prosím zadejte hodnotu',
+	'Invalid e-mail domain' => 'Neplatná doména e-mailu',
+	'Invalid telephone number type' => 'Neplatný typ čísla',
+	'Week password' => 'Slabé heslo',
+	'Password verification does not match' => 'Ověření hesla nesouhlasí',
 ];

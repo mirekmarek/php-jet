@@ -27,4 +27,12 @@ return [
 	'Please enter ID' => 'Prosím zadejte ID',
 	'Sorry, but ID %ID% is used.' => 'Lituji, ale ID %ID% je již použito',
 	'Admin / Role management / Administrators' => 'Administrace / Správa rolí / Administrátoři',
+	'Please enter a value' => 'Prosím zadejte hodnotu',
+	'Create role' => 'Vytvořit novou roli',
+	'Create new item' => 'Vytvořit novou roli',
+	'Do you really want to delete this item?' => 'Opravdu si přejete smazat tuto položku?',
+	'Role <b>%TITLE%</b> has been deleted' => 'Role <b>%TITLE%</b> byla smazána',
+	'Edit role <b>%TITLE%</b>' => 'Editace role <b>%TITLE%</b>',
+	'Role <b>%TITLE%</b> has been updated' => 'Role <b>%TITLE%</b> byla upravena',
+	'Role <b>%TITLE%</b> has been created' => 'Role <b>%TITLE%</b> byla vytvořena',
 ];

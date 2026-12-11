@@ -11,4 +11,9 @@ return [
 	'Shutdown now' => 'Zastavit okamžitě',
 	'link' => 'odkaz',
 	'Exports' => 'Exporty',
+	'Deactivated' => 'Deaktivováno',
+	'Start now' => 'Start - ihned',
+	'Planned outages:' => 'Plánované odstávky:',
+	'From:' => 'Od:',
+	'Till:' => 'Do:',
 ];

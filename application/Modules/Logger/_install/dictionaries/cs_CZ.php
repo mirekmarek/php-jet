@@ -39,4 +39,6 @@ return [
 	'Previous event' => 'Předchozí událost',
 	'Next event' => 'Další událost',
 	'Date range' => 'Rozsah data',
+	'Username' => 'Uživatelské jméno',
+	'CSV' => 'CSV',
 ];
