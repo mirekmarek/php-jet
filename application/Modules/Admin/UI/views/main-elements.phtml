@@ -4,34 +4,33 @@ use Jet\Tr;
 <script>
 	document.addEventListener("DOMContentLoaded", () => {
 		const main_toolbar = document.getElementById("main-toolbar");
-		if (!main_toolbar) {
-			return;
+		if (main_toolbar) {
+			const main_col = document.getElementById("main-col");
+			const main_toolbar_initial_offset = main_toolbar.offsetTop;
+			const main_toolbar_height = main_toolbar.offsetHeight;
+			const main_col_initial_padding_top = main_col ? main_col.style.paddingTop : "";
+
+			window.addEventListener("scroll", () => {
+				if (window.scrollY > main_toolbar_initial_offset) {
+					main_toolbar.classList.add("main-toolbar-sticky");
+					if (main_col) {
+						main_col.style.paddingTop = main_toolbar_height + "px";
+					}
+				} else {
+					main_toolbar.classList.remove("main-toolbar-sticky");
+					if (main_col) {
+						main_col.style.paddingTop = main_col_initial_padding_top;
+					}
+				}
+			}, { passive: true });
 		}
-		const main_col = document.getElementById("main-col");
-		const main_toolbar_initial_offset = main_toolbar.offsetTop;
-		const main_toolbar_height = main_toolbar.offsetHeight;
-		const main_col_initial_padding_top = main_col ? main_col.style.paddingTop : "";
-
-		window.addEventListener("scroll", () => {
-			if (window.scrollY > main_toolbar_initial_offset) {
-				main_toolbar.classList.add("main-toolbar-sticky");
-				if (main_col) {
-					main_col.style.paddingTop = main_toolbar_height + "px";
-				}
-			} else {
-				main_toolbar.classList.remove("main-toolbar-sticky");
-				if (main_col) {
-					main_col.style.paddingTop = main_col_initial_padding_top;
-				}
-			}
-		}, { passive: true });
 
 
-
+		const dropdownSelector = '.dropdown, .btn-group, .dropup, .dropleft, .dropright';
 
 		const closeAllDropdowns = (exceptDropdown = null) => {
-			document.querySelectorAll('.nav-item.dropdown.show').forEach(dropdown => {
-				if (dropdown === exceptDropdown) {
+			document.querySelectorAll(dropdownSelector).forEach(dropdown => {
+				if (!dropdown.classList.contains('show') || dropdown === exceptDropdown) {
 					return;
 				}
 				dropdown.classList.remove('show');
@@ -41,11 +40,10 @@ use Jet\Tr;
 		};
 
 		document.addEventListener('click', (e) => {
-			
 			const dropdownToggle = e.target.closest('[data-toggle="dropdown"]');
 			if (dropdownToggle) {
 				e.preventDefault();
-				const dropdown = dropdownToggle.closest('.nav-item.dropdown');
+				const dropdown = dropdownToggle.closest(dropdownSelector);
 				const menu = dropdown?.querySelector('.dropdown-menu');
 
 				if (!dropdown || !menu) {
@@ -112,7 +110,6 @@ use Jet\Tr;
 				closeAllDropdowns();
 			}
 		});
-		
 	});
 
 	const Progress = {
@@ -128,7 +125,6 @@ use Jet\Tr;
 			document.getElementById('__progress_prc__').innerHTML = status;
 		}
 	};
-
 </script>
 
 
