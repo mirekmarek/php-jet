@@ -22,6 +22,20 @@ use JetApplication\Application_Service_Admin_UI;
 
 class Main extends Application_Module implements Application_Service_Admin_UI
 {
+	public function renderMainElements() : string
+	{
+		
+		return Tr::setCurrentDictionaryTemporary(
+			dictionary: $this->module_manifest->getName(),
+			action: function() {
+				$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
+				return $view->render('main-elements');
+			}
+		);
+		
+		
+	}
+	
 	public function renderDeleteConfirmation(
 		Admin_CRUD_Entity_Interface $item,
 		?Application_Service_Admin_DataListingUI $listing_ui = null

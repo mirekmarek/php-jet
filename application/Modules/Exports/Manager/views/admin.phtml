@@ -13,7 +13,6 @@ use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
 use Jet\UI_button;
-use Jet\UI_dialog;
 use JetApplication\Exports;
 use JetApplication\Exports_Definition;
 use Jet\Form;
@@ -30,7 +29,7 @@ uasort( $list, function( Exports_Definition $a, Exports_Definition $b ) : int {
 	return strcmp( $a->getName(), $b->getName() );
 } );
 
-$schedule_dialog = UI::dialog('schedule_dialog', Tr::_('Schedule export outage'), UI_dialog::SIZE_LARGE);
+$schedule_dialog = UI::dialogNative('schedule_dialog', Tr::_('Schedule export outage'));
 ?>
 <form method="post" id="action_form" action="<?=Http_Request::currentURI()?>">
 	<input type="hidden" name="export_action" value="">
@@ -52,13 +51,13 @@ $schedule_dialog = UI::dialog('schedule_dialog', Tr::_('Schedule export outage')
 		
 		schedule: (export_code) => {
 			document.getElementById('<?=$schedule_form->field('export')->getId()?>').value = export_code;
-			$('#schedule_dialog').modal('show');
+			dialog.open('schedule_dialog');
 		},
 
 		doSchedule: () => {
 			JetAjaxForm.submit('<?=$schedule_form->getId()?>', {
 				onSuccess: () => {
-					$('#schedule_dialog').modal('hide');
+					dialog.close('schedule_dialog');
 				}
 			});
 		}

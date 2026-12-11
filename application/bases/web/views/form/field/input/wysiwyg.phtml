@@ -2,75 +2,67 @@
 
 use Jet\MVC_View;
 use Jet\Form_Renderer_Field_Input_WYSIWYG;
-use Jet\Form_Field_WYSIWYG;
+use Jet\Locale;
 
 /**
  * @var MVC_View $this
  * @var Form_Renderer_Field_Input_WYSIWYG $r
- * @var Form_Field_WYSIWYG $field
  */
-$r = $this->getRaw( 'renderer' );
+$r = $this->getRaw('renderer');
 $field = $r->getField();
 
+$language = Locale::getCurrentLocale()->getLanguage();
 
 
-//-----------------------------------------------------------------------------------
+$r->appendEditorJavaScriptFile('https://cdn.jsdelivr.net/npm/tinymce@6.8.5/tinymce.min.js');
 
-//$r->appendEditorCSSFile( '//cdn.tiny.cloud/1/no-api-key/tinymce/5/skins/lightgray/skin.min.css');
-/*
-$r->appendEditorJavaScriptFile('//cdn.tiny.cloud/1/no-api-key/tinymce/5/tinymce.min.js');
-$r->setEditorInitializeCodeGenerator( function( Form_Field_WYSIWYG $field, array $editor_config ) : string {
-	
-	$editor_config['selector'] = '#' . $field->getId();
-	
-	if( $field->getIsReadonly() ) {
-		$editor_config['readonly'] = 1;
+$r->setEditorInitializeCodeGenerator(function ( $field, array $editor_config) use ($language) : string {
+	$id = $field->getId();
+	$config_json = json_encode($editor_config);
+
+	ob_start();
+	?>
+	{
+		const config = <?= $config_json ?>;
+		config.selector = '#<?= $id ?>';
+		config.language = '<?= $language ?>';
+		config.language_url = 'https://cdn.jsdelivr.net/npm/tinymce-i18n@23.10.9/langs6/<?= $language ?>.js';
+
+
+		config.setup = function (editor) {
+	        editor.on('change keyup SetContent', function () {
+				editor.save();
+			});
+		};
+
+		tinymce.init(config);
 	}
-	
-	return 'tinymce.init(' . json_encode( $editor_config ) . ')';
-} );
-
-if( !$r->getEditorConfig() ) {
-	$r->setEditorConfig([
-		
-		'mode'                    => 'exact',
-		//'theme'                   => 'silver',
-		//'skin'                    => false,
-		'apply_source_formatting' => true,
-		'remove_linebreaks'       => false,
-		'entity_encoding'         => 'raw',
-		'convert_urls'            => false,
-		'verify_html'             => true,
-		
-		'force_br_newlines' => false,
-		'force_p_newlines'  => false,
-		'forced_root_block' => '',
-		
-		
-		//'plugins'       => 'advlist autolink lists link image charmap print preview hr anchor pagebreak searchreplace wordcount visualblocks visualchars code fullscreen insertdatetime media nonbreaking save table contextmenu directionality template paste textcolor colorpicker textpattern imagetools',
-		'paste_as_text'     => true,
-		
-		//'content_css' => '/css/wysiwyg.css',
-	]);
-}
-*/
-
-//-----------------------------------------------------------------------------------
-
-$r->appendEditorCSSFile( '//cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs4.css');
-$r->appendEditorJavaScriptFile('//cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-bs4.js');
-$r->setEditorInitializeCodeGenerator( function( Form_Field_WYSIWYG $field, array $editor_config ) : string {
-    return '$("#'.$field->getId().'").summernote('.json_encode($editor_config).');';
+	<?php
+	return ob_get_clean();
 });
 
-if( !$r->getEditorConfig() ) {
+if (!$r->getEditorConfig()) {
 	$r->setEditorConfig([
-		'height' => 500,
+			'height' => 600,
+			'skin' => 'tinymce-5',
+			'menubar' => false,
+			'branding' => false,
+			'promotion' => false,
+			'relative_urls' => false,
+			'remove_script_host' => true,
+			'convert_urls' => false,
+			'plugins' => [
+					'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+					'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+					'insertdatetime', 'media', 'table', 'help', 'wordcount'
+			],
+			'toolbar' => 'undo redo | blocks fontfamily fontsize | ' .
+					'bold italic underline strikethrough forecolor backcolor | ' .
+					'alignleft aligncenter alignright alignjustify | ' .
+					'bullist numlist outdent indent | table link image media | ' .
+					'removeformat code fullscreen preview',
 	]);
 }
-
-//-----------------------------------------------------------------------------------
-
 ?>
-<textarea <?=$r->renderTagAttributes()?>><?= $field->getValueRaw() ?></textarea>
+<textarea <?= $r->renderTagAttributes() ?>><?= $field->getValueRaw() ?></textarea>
 <script><?= $r->generateEditorInitializeCode(); ?></script>

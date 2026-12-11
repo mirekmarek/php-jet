@@ -9,7 +9,7 @@
 namespace Jet;
 
 /**
- *
+ * @deprecated
  */
 class UI_dialog extends UI_Renderer_Pair
 {

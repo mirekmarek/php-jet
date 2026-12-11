@@ -23,7 +23,7 @@ $item = $this->getRaw( 'item' );
 /** @var Admin_Form_Field_WYSIWYG $editor */
 $editor = $form->field( 'layout_html' );
 $editor->setContext( $item );
-$form->field('body_txt')->input()->addCustomCssStyle("height:400px");
+$form->field('layout_txt')->input()->addCustomCssStyle("height:400px");
 
 $image_manager = Application_Service_Admin::ImageManager();
 
@@ -35,7 +35,7 @@ $image_manager = Application_Service_Admin::ImageManager();
 	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
 </div>
 
-<div class="main-col">
+<div id="main-col">
 	<?= $form->field( 'internal_name' ) ?>
 	<?= $form->field( 'internal_description' ) ?>
 	<?= $form->field( 'layout_txt' ) ?>

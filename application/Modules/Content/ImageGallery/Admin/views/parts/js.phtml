@@ -16,16 +16,15 @@
 		submit: function (id) {
 			JetAjaxForm.submitMultiUpload(id, 'file', {
 				showProgressIndicator: function (form) {
-					$('#__progress__').show();
-					$('#__progress_prc__').html('');
+					Progress.show();
 				},
 
 				hideProgressIndicator: function (form) {
-					$('#__progress__').hide();
+					Progress.hide();
 				},
 
 				onProgress: function (form, percent) {
-					$('#__progress_prc__').html(percent + '%');
+					Progress.setProgressStatus( percent + '%' );
 				},
 
 				onSuccess: function (form, response_data) {

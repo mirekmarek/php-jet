@@ -86,7 +86,27 @@ html, body {
 #main-toolbar {
 	z-index: 999;
 	anchor-name: --main-toolbar;
+	padding-left: 10px;
+	padding-right: 10px;
 }
+
+#main-col {
+	padding: 10px;
+}
+
+body .row {
+	margin-left: 0px;
+	margin-right: 0px;
+}
+
+
+dialog {
+	padding: 0px;
+	border: none;
+	background-color: transparent;
+}
+
+
 
 .main-col-next-to-properties-bar {
 	width: 70%;
@@ -108,8 +128,6 @@ html, body {
 	width: 100%
 }
 
-.main-toolbar-sticky + .main-col {
-}
 
 
 .breadcrumb_navigation {
@@ -138,7 +156,6 @@ html, body {
 #__progress__ {
 	z-index: 9999999999;
 	position: fixed;
-	display:none;
 	top: 0; left: 0;
 	width: 100%;
 	height: 100%;

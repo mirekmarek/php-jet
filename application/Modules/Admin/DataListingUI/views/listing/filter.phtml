@@ -52,23 +52,12 @@ $_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
 		filter_visible: <?=json_encode($filter_is_active)?>,
 
 		toggle: ()=>{
-			if(Filter.filter_visible) {
-				Filter.filter_visible = false;
+			Filter.filter_visible = !Filter.filter_visible;
 
-				$('#filter_caret_down').show();
-				$('#filter_caret_up').hide();
+			visibility.toggle('filter_caret_up');
+			visibility.toggle('filter_caret_down');
+			visibility.toggle('filter');
 
-				$('#filter').hide();
-
-			} else {
-				Filter.filter_visible = true;
-
-				$('#filter_caret_up').show();
-				$('#filter_caret_down').hide();
-
-				$('#filter').show();
-
-			}
 		},
 
 		reset: ( filter_id )=> {

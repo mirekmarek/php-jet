@@ -15,14 +15,13 @@ $r = $this->getRaw('renderer');
 $field = $r->getField();
 
 $image_manager = Application_Service_Admin::ImageManager();
-$attributes = $field->input()->getCustomTagAttributes();
 
 $language = Locale::getCurrentLocale()->getLanguage();
 
 
 $r->appendEditorJavaScriptFile('https://cdn.jsdelivr.net/npm/tinymce@6.8.5/tinymce.min.js');
 
-$r->setEditorInitializeCodeGenerator(function (Admin_Form_Field_WYSIWYG $field, array $editor_config) use ($language, $attributes) : string {
+$r->setEditorInitializeCodeGenerator(function (Admin_Form_Field_WYSIWYG $field, array $editor_config) use ( $language ) : string {
 $id = $field->getId();
 $config_json = json_encode($editor_config);
 

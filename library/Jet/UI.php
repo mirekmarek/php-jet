@@ -136,6 +136,8 @@ class UI
 	}
 
 	/**
+	 * @deprecated
+	 *
 	 * @param string $id
 	 * @param string $title
 	 * @param string $size
@@ -145,6 +147,17 @@ class UI
 	public static function dialog( string $id, string $title, string $size=UI_dialog::SIZE_DEFAULT ): UI_dialog
 	{
 		return new UI_dialog( $id, $title, $size );
+	}
+	
+	/**
+	 * @param string $id
+	 * @param string $title
+	 *
+	 * @return UI_dialogNative
+	 */
+	public static function dialogNative( string $id, string $title ): UI_dialogNative
+	{
+		return new UI_dialogNative( $id, $title );
 	}
 
 	/**

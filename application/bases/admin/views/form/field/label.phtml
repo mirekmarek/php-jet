@@ -13,6 +13,8 @@ if( !$r->getBaseCssClasses() ) {
 	$r->setBaseCssClass( 'col-form-label' );
 }
 
+$r->addCustomCssStyle('text-wrap:nowrap');
+
 $r->setWidthCssClassesCreator(function( $size, $width ) {
 	return 'col-' . $size . '-' . $width;
 });

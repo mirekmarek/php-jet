@@ -5,12 +5,14 @@ namespace JetApplicationModule\Admin\Content\Images;
 use Jet\MVC_View;
 use Jet\Tr;
 use Jet\MVC;
+use Jet\UI;
 
 /**
  * @var MVC_View $this
  */
 
-//$dialog = UI::dialog( 'dialog_select_image', , UI_dialog::SIZE_EXTRA_LARGE );
+$dialog = UI::dialogNative('dialog_select_image', Tr::_( 'Select image' ));
+
 ?>
 <script type="text/javascript">
 	function dialogSelectImage_select( image ) {
@@ -59,20 +61,20 @@ use Jet\MVC;
 
 		actualizeSelectedImage: ( id, image ) => {
 			if(!image) {
-				$('#select_image_'+id)[0].style.backgroundImage = "";
-				$('#select_image_unselect_btn_'+id).hide();
-				$('#select_image_no_image_'+id).show();
+				document.getElementById('select_image_'+id).style.backgroundImage = "";
+				visibility.hide('select_image_unselect_btn_'+id);
+				visibility.show('select_image_no_image_'+id);
 			} else {
-				$('#select_image_'+id)[0].style.backgroundImage = "url('"+image['thb_URI']+"')";
-				$('#select_image_unselect_btn_'+id).show();
-				$('#select_image_no_image_'+id).hide();
+				document.getElementById('select_image_'+id).style.backgroundImage = "url('"+image['thb_URI']+"')";
+				visibility.show('select_image_unselect_btn_'+id);
+				visibility.hide('select_image_no_image_'+id);
 			}
 		},
 
 		select: (id, context_object_class, context_object_id, context_specification ) => {
 			dialogSelectImage.open(function( image ) {
 				selectImage.selecting_right_now  = true;
-				$('#'+id).val(image.id);
+				document.getElementById(id).value = image.id;
 				selectImage.selecting_right_now  = false;
 
 				selectImage.actualizeSelectedImage( id, image );
@@ -80,7 +82,7 @@ use Jet\MVC;
 		},
 		unselect: (id) => {
 			selectImage.selecting_right_now  = true;
-			$('#'+id).val('');
+			document.getElementById(id).value = '';
 			selectImage.selecting_right_now  = false;
 			selectImage.actualizeSelectedImage( id, null );
 		},
@@ -92,17 +94,10 @@ use Jet\MVC;
 	};
 </script>
 
-
-
-<dialog style="border: 1px solid #c9c9c9;" id="dialog_select_image" >
-	<div style="justify-content:left;display: grid;grid-template-columns: 1fr auto;">
-		<div><h3><?=Tr::_( 'Select image' )?></h3></div>
-		<div><button onclick="dialogSelectImage.close();" style="background-color: transparent;border: none;font-size: 20px;">&times;</button></div>
-
-	</div>
+<?=$dialog->start()?>
 	<iframe
 		src="about:blank"
 		id="dialog_select_image_frame"
 		style="width: 90vw;height: 85vh;border: none;"
 	></iframe>
-</dialog>
+<?=$dialog->end()?>

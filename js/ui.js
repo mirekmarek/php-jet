@@ -112,6 +112,10 @@ const effects = {
 
 	fadeOut: ( id,speed, after ) => {
 		const target = document.getElementById(id);
+		if(!target) {
+			return;
+		}
+
 		const duration = effects.getDuration(speed);
 
 		if (window.getComputedStyle(target).display === 'none') {

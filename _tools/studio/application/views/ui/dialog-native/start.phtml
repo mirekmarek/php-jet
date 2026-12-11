@@ -1,0 +1,25 @@
+<?php
+
+use Jet\UI_dialog;
+use Jet\UI;
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ * @var UI_dialog $d
+ */
+$d = $this->getRaw( 'element' );
+
+$title_id = $d->getId().'_title';
+
+?>
+<dialog id="<?= $d->getId() ?>" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="<?= $title_id ?>" style="padding: 0px;border: none;background-color: transparent;">
+	<div class="modal-content">
+		<div class="modal-header" style="align-items: center">
+			<h1 class="modal-title" id="<?= $title_id ?>" style="font-size: 1.2rem"><?= $d->getTitle() ?></h1>
+			<button type="button" class="close" data-dismiss="modal" aria-label="<?= UI::_( 'Close' ) ?>" onclick="this.closest('dialog').close()">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		<div class="modal-body">
+

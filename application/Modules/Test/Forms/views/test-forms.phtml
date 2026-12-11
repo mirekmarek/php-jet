@@ -13,24 +13,38 @@ use Jet\MVC_Layout;
 
 $forms = $this->getRaw( 'forms' );
 
-MVC_Layout::getCurrentLayout()->requireJavascriptFile( SysConf_URI::getJs() . 'JetAjaxForm.js?v=1' );
+MVC_Layout::getCurrentLayout()->requireJavascriptFile( SysConf_URI::getJs() . 'JetAjaxForm.js' );
+MVC_Layout::getCurrentLayout()->requireJavascriptFile( SysConf_URI::getJs() . 'ui.js?v=1' );
 
 ?>
 <script type="text/javascript">
+	const Progress = {
+		show: () => {
+			visibility.show('__progress__');
+			document.getElementById('__progress_prc__').innerHTML = '';
+		},
+		hide: () => {
+			visibility.hide('__progress__');
+			document.getElementById('__progress_prc__').innerHTML = '';
+		},
+		setProgressStatus: ( status ) => {
+			document.getElementById('__progress_prc__').innerHTML = status;
+		}
+	};
+
 	const testSendForm = {
 		submit: function (id) {
 			JetAjaxForm.submit(id, {
 				showProgressIndicator: function (form) {
-					$('#__progress__').show();
-					$('#__progress_prc__').html('');
+					Progress.show();
 				},
 
 				hideProgressIndicator: function (form) {
-					$('#__progress__').hide();
+					Progress.hide();
 				},
 
 				onProgress: function (form, percent) {
-					$('#__progress_prc__').html(percent + '%');
+					Progress.setProgressStatus(percent + '%');
 				},
 
 				onSuccess: function (form, response_data) {
@@ -56,7 +70,6 @@ MVC_Layout::getCurrentLayout()->requireJavascriptFile( SysConf_URI::getJs() . 'J
     #__progress__ {
         z-index: 9999999999;
         position: fixed;
-        display: none;
         top: 0;
         left: 0;
         width: 100%;
@@ -108,8 +121,7 @@ MVC_Layout::getCurrentLayout()->requireJavascriptFile( SysConf_URI::getJs() . 'J
 
 
 
-<div id="__progress__">
-
+<div id="__progress__" style="display: none">
 	<div class="loading text-center">
 		<div id="__progress_prc__"></div>
 		<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>

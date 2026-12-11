@@ -15,7 +15,6 @@ use Jet\Tr;
 use Jet\UI;
 use Jet\UI_badge;
 use Jet\UI_button;
-use Jet\UI_dialog;
 use JetApplication\SysServices;
 use JetApplication\SysServices_Definition;
 use Jet\Form;
@@ -32,7 +31,7 @@ uasort( $list, function( SysServices_Definition $a, SysServices_Definition $b ) 
 	return strcmp( $a->getName(), $b->getName() );
 } );
 
-$schedule_dialog = UI::dialog('schedule_dialog', Tr::_('Schedule service outage'), UI_dialog::SIZE_LARGE);
+$schedule_dialog = UI::dialogNative('schedule_dialog', Tr::_('Schedule service outage') );
 ?>
 <form method="post" id="action_form" action="<?=Http_Request::currentURI()?>">
 	<input type="hidden" name="service_action" value="">
@@ -54,13 +53,13 @@ $schedule_dialog = UI::dialog('schedule_dialog', Tr::_('Schedule service outage'
 		
 		schedule: (service) => {
 			document.getElementById('<?=$schedule_form->field('service')->getId()?>').value = service;
-			$('#schedule_dialog').modal('show');
+			dialog.open('schedule_dialog');
 		},
 
 		doSchedule: () => {
 			JetAjaxForm.submit('<?=$schedule_form->getId()?>', {
 				onSuccess: () => {
-					$('#schedule_dialog').modal('hide');
+					dialog.close('schedule_dialog');
 				}
 			});
 		}

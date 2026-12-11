@@ -41,8 +41,8 @@ $_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
 };
 
 
-$save_as_new_dialog = UI::dialog('save_new_col_schema_dialog', $_('Save as new schema'));
-$update_dialog = UI::dialog('update_schema_dialog', $_('Update current schema'));
+$save_as_new_dialog = UI::dialogNative('save_new_col_schema_dialog', $_('Save as new schema'));
+$update_dialog = UI::dialogNative('update_schema_dialog', $_('Update current schema'));
 
 $add_form = $schema_manager->getAddSchemaForm();
 $update_form = $selected_schema->getUpdateSchemaForm();
@@ -285,7 +285,7 @@ $update_form = $selected_schema->getUpdateSchemaForm();
 			if (input) {
 				input.value = this.visible_cols.join('<?=Schema::COLS_SEPARATOR?>');
 			}
-			$('#<?=$save_as_new_dialog->getId()?>').modal('show');
+			dialog.open('<?=$save_as_new_dialog->getId()?>');
 		},
 
 		updateCurrentSchema() {
@@ -293,7 +293,7 @@ $update_form = $selected_schema->getUpdateSchemaForm();
 			if (input) {
 				input.value = this.visible_cols.join('<?=Schema::COLS_SEPARATOR?>');
 			}
-			$('#<?=$update_dialog->getId()?>').modal('show');
+			dialog.open('<?=$update_dialog->getId()?>');
 		}
 	};
 

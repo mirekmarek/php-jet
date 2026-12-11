@@ -26,6 +26,7 @@ $edit_form = $this->getRaw( 'edit_form' );
 $search_form = $this->getRaw( 'search_form' );
 
 $hidden_gallery = $gallery?->getIsHidden();
+
 ?>
 
 <?=$this->getRaw('dialog_tabs', '')?>
@@ -49,7 +50,7 @@ $hidden_gallery = $gallery?->getIsHidden();
 		<div style="justify-content:left;display: grid;grid-template-columns: auto auto 1fr;gap:20px;align-items: center">
 			<div>
 			<?php if( $edit_form && !$edit_form->getIsReadonly() && !$hidden_gallery ):
-				echo UI::button_save()->setOnClick( "$('#" . $edit_form->getId() . "').submit()" );
+				echo UI::button_save()->setOnClick( "document.getElementById('" . $edit_form->getId() . "').submit()" );
 			endif; ?>
 			</div>
 

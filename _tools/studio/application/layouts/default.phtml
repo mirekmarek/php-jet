@@ -28,26 +28,40 @@ use Jet\UI_icon;
 </head>
 
 <script type="text/javascript">
-	$(document).ready(function () {
+	document.addEventListener("DOMContentLoaded", () => {
 		const main_toolbar = document.getElementById("main-toolbar");
-		if(!main_toolbar) {
+		if (!main_toolbar) {
 			return;
 		}
 		const main_col = document.getElementById("main-col");
 		const main_toolbar_initial_offset = main_toolbar.offsetTop;
 		const main_toolbar_height = main_toolbar.offsetHeight;
-		const main_col_initial_padding_top = main_col.style.paddingTop;
+		const main_col_initial_padding_top = main_col ? main_col.style.paddingTop : "";
 
-		window.onscroll = function() {
+		window.addEventListener("scroll", () => {
 			if (window.scrollY > main_toolbar_initial_offset) {
 				main_toolbar.classList.add("main-toolbar-sticky");
-				main_col.style.paddingTop = main_toolbar_height+'px';
+				if (main_col) {
+					main_col.style.paddingTop = main_toolbar_height + "px";
+				}
 			} else {
 				main_toolbar.classList.remove("main-toolbar-sticky");
-				main_col.style.paddingTop = main_col_initial_padding_top;
+				if (main_col) {
+					main_col.style.paddingTop = main_col_initial_padding_top;
+				}
 			}
-		};
+		}, { passive: true });
 	});
+
+	const Progress = {
+		show: () => {
+			visibility.show('__progress__');
+		},
+		hide: () => {
+			visibility.hide('__progress__');
+		}
+	};
+
 </script>
 
 <body>
@@ -168,7 +182,6 @@ use Jet\UI_icon;
 	<main id="main-content">
 	<jet_layout_main_position/>
 	</main>
-
 
 	<div id="__progress__">
 		<div class="loading text-center">

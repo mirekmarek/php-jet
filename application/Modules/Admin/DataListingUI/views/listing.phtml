@@ -86,8 +86,8 @@ $grid = $listing->getGrid();
 			for (let i = 0; i < chb.length; i++) {
 				chb[i].checked = true;
 			}
-			$('#lisitn_btn_select_all').show();
-			$('#listing_btn_perform_operation').show();
+			visibility.show('lisitn_btn_select_all');
+			visibility.show('#listing_btn_perform_operation');
 		},
 		unselectAll: () => {
 			const chb = document.getElementsByClassName('listing-select-checkbox');
@@ -95,17 +95,17 @@ $grid = $listing->getGrid();
 			for (let i = 0; i < chb.length; i++) {
 				chb[i].checked = false;
 			}
-			$('#lisitn_btn_select_all').hide();
-			$('#listing_btn_perform_operation').hide();
+			visibility.hide('lisitn_btn_select_all');
+			visibility.hide('listing_btn_perform_operation');
 		},
 
 		toggle: () => {
 			if( List.getSelectedIds().length ) {
-				$('#lisitn_btn_select_all').show();
-				$('#listing_btn_perform_operation').show();
+				visibility.show('lisitn_btn_select_all');
+				visibility.show('listing_btn_perform_operation');
 			} else {
-				$('#lisitn_btn_select_all').hide();
-				$('#listing_btn_perform_operation').hide();
+				visibility.show('lisitn_btn_select_all');
+				visibility.show('listing_btn_perform_operation');
 			}
 		},
 

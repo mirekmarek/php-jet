@@ -22,6 +22,8 @@ use Closure;
 )]
 interface Application_Service_Admin_UI
 {
+	public function renderMainElements() : string;
+	
 	public function renderDeleteConfirmation(
 		Admin_CRUD_Entity_Interface $item,
 		?Application_Service_Admin_DataListingUI $listing_ui=null

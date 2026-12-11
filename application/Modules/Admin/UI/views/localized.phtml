@@ -15,7 +15,6 @@ use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
 use Jet\UI_button;
-use Jet\UI_dialog;
 use JetApplication\Application_Service_Admin;
 
 /**
@@ -67,7 +66,7 @@ $_ = function( string $text, array $data = [] ) use ($tr_dictionary) {
 };
 
 if($form_fields):
-	$copy_localized_dialog = UI::dialog('copy_localized_dialog', $_('Copy'), UI_dialog::SIZE_EXTRA_LARGE);
+	$copy_localized_dialog = UI::dialogNative('copy_localized_dialog', $_('Copy') );
 
 	echo $copy_localized_dialog->start();
 	?>
@@ -122,16 +121,6 @@ endif;
 			Cookies.set('selected_locale', locale, undefined, '/');
 		},
 
-		init: () => {
-			let tab = Cookies.get('selected_locale');
-
-			if(tab) {
-				$('.nav-tabs a[href="#' + tab + '"]').tab('show');
-			}
-		},
-
-
-
 		copyContentStart: ( source_locale, form, translate_content ) => {
 			LocalesBlock.copy_form = form;
 			LocalesBlock.translate_content = translate_content;
@@ -145,7 +134,7 @@ endif;
 				el.disabled = !el.checked;
 			} );
 
-			$('#copy_localized_dialog').modal('show');
+			dialog.open('copy_localized_dialog');
 		},
 
 		copyContentSourceSelected: ( source_locale ) => {
@@ -156,7 +145,7 @@ endif;
 		},
 
 		copyContent: async () => {
-			$('#__progress__').show();
+			Progress.show();
 
 			let source_locale = '';
 			let target_locales = [];
@@ -289,8 +278,8 @@ endif;
 				}
 			}
 
-			$('#__progress__').hide();
-			$('#copy_localized_dialog').modal('hide');
+			Progress.hide();
+			dialog.close('copy_localized_dialog');
 		}
 
 	};

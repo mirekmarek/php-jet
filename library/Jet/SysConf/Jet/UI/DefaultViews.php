@@ -75,6 +75,11 @@ class SysConf_Jet_UI_DefaultViews
 			'footer' => 'dialog/footer',
 			'end' => 'dialog/end',
 		],
+		'dialog-native' => [
+			'start' => 'dialog-native/start',
+			'footer' => 'dialog-native/footer',
+			'end' => 'dialog-native/end',
+		],
 		'data-grid' => [
 			'main' => 'data-grid',
 			'header' => 'data-grid/header',

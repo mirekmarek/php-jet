@@ -247,8 +247,6 @@ class Main extends Application_Service_General_ExportsManager implements
 				'till_date_time' => $till_date_time
 			]
 		);
-		
-		$export->planOutage( $from_date_time, $till_date_time );
 	}
 	
 	public function cancelPlannedOutage( Exports_Definition $export, int $plan_id ) : void

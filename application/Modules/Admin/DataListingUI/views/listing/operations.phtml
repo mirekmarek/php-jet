@@ -13,7 +13,6 @@ use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
 use Jet\UI_button;
-use Jet\UI_dialog;
 use JetApplication\Application_Service_Admin;
 
 /**
@@ -36,7 +35,7 @@ $_ = function( string $text, array $data=[] ) use ($tr_dictionary) : string {
 <script>
 	const ListOperation = {
 		showDialog: () => {
-			$('#perform_operation_dialog').modal('show');
+			dialog.open('perform_operation_dialog');
 
 			ListOperation.actualizeSelectedIds();
 		},
@@ -100,10 +99,9 @@ if($operations && $grid->getPaginator()->getDataItemsCount() ):
 	$buttons = '<div class="toolbar">'.implode(' ', $buttons).'</div>';
 	$grid->footer()->setPrepend( $buttons );
 	
-	$operation_dialog = UI::dialog(
+	$operation_dialog = UI::dialogNative(
 		id: 'perform_operation_dialog',
-		title: $_('Perform operation' ),
-		size: UI_dialog::SIZE_EXTRA_LARGE
+		title: $_('Perform operation' )
 	);
 	
 	?>
