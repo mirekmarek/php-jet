@@ -43,11 +43,12 @@ echo $form->start();
 echo $form->field('key');
 echo $form->field('base_id');
 ?>
-	<div class="row">
-		<div class="col-md-2"></div>
-		<div class="col-md-8">
+	<div style="display: grid;grid-template-columns: 1.75fr 4fr 4fr;">
+		<div></div>
+		<div>
 			<?=UI::button_save()?>
-			&nbsp;&nbsp;&nbsp;&nbsp;
+		</div>
+		<div style="text-align: right">
 			<?=UI::button( Tr::_('Generate a new key') )
 				->setUrl( Http_Request::currentURI(['action'=>'generate_key']) )
 				->setClass( UI_button::CLASS_DANGER )

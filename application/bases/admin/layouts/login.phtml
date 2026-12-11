@@ -21,19 +21,19 @@ require_once 'parts/init_libs.php';
 			background: #c9c9c9;
 			background: linear-gradient(#aaaaaa, #ffffff);
 		}
+
+		.login-wrapper {
+			min-height: 100dvh;
+			display: grid;
+			place-items: center;
+			padding: 1rem;
+		}
 	</style>
 
 </head>
 <body>
-
-<main class="container h-100">
-	<div class="row align-items-center h-100">
-		<div class="col-12 justify-content-center">
-			<jet_layout_main_position/>
-		</div>
-	</div>
-</main>
-
-
+	<main class="login-wrapper">
+		<jet_layout_main_position/>
+	</main>
 </body>
 </html>

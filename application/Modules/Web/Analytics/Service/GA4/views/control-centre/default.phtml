@@ -40,11 +40,11 @@ echo $form->field('google_id');
 echo $form->field('native_mode');
 
 ?>
-	<div class="row">
-		<div class="col-md-2"></div>
-		<div class="col-md-8">
+	<div style="display: grid;grid-template-columns: 1.75fr 8fr;">
+	    <div></div>
+		<div>
 			<?=UI::button_save()?>
 		</div>
 	</div>
-	<?php
+<?php
 echo $form->end();

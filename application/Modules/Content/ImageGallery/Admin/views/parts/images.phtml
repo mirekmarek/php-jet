@@ -30,7 +30,7 @@ if($select_image_mode) {
 
 if( count( $images ) ): ?>
 	<form action="<?= $delete_uri ?>" method="post">
-		<div class="row">
+		<div>
 			<?php foreach( $images as $image ): ?>
 				<div style="float:left;margin: 10px;overflow: hidden;">
 					<div class="thumbnail" style="height: <?=$select_image_mode?250:200?>px;width: 200px;padding:10px;overflow: hidden">

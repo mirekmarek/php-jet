@@ -107,7 +107,7 @@ if($operations && $grid->getPaginator()->getDataItemsCount() ):
 	?>
 	<?=$operation_dialog->start();?>
 	
-	<div style="display: grid;grid-template-columns: 1fr 3fr;gap: 10px;">
+	<div style="display: grid;grid-template-columns: 1fr 3fr;gap: 10px;width: 60vw;">
 		<div id="list_operation_menu">
 			<?php foreach($listing->getOperations() as $operation):
 				if(!$operation->canBeHandled()) continue;
@@ -119,7 +119,7 @@ if($operations && $grid->getPaginator()->getDataItemsCount() ):
 				><?=$operation->getTitle()?></div>
 			<?php endforeach; ?>
 		</div>
-		<div id="list_operation_forms">
+		<div id="list_operation_forms" style="height: 70vh">
 			<?php foreach($listing->getOperations() as $operation):
 				if(!$operation->canBeHandled()) continue;
 				?>

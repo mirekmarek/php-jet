@@ -5,4 +5,5 @@ return [
 	'Invalid value' => 'Neplatná hodnota',
 	'Google ID: ' => 'Google ID:',
 	'Native mode' => 'Nativní režim',
+	'Configuration has been saved' => 'Konfigurace byla uložena',
 ];

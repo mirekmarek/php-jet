@@ -18,4 +18,8 @@ return [
 	'Planned outages:' => 'Plánované odstávky:',
 	'From:' => 'Od:',
 	'Till:' => 'Do:',
+	'Key: ' => 'Klíč:',
+	'MVC Base ID: ' => 'ID MVC báze:',
+	'Generate a new key' => 'Vygenerovat nový klíč',
+	'Configuration has been saved' => 'Konfigurace byla uložena',
 ];

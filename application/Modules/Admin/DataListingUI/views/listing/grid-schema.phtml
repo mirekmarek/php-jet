@@ -74,35 +74,25 @@ $update_form = $selected_schema->getUpdateSchemaForm();
 
 
 
-	<div style="padding: 10px;" class="row">
-		<div class="col-12 col-lg-6">
-			<div class="card">
-				<div class="card-header bg-info"><?=$_('Available columns')?></div>
-				<div class="list-group" id="columns_not_selected">
-				</div>
-			</div>
+	<div style="padding: 10px;display: grid;grid-template-columns: 1fr 1fr;gap:20px" >
+        <div class="card">
+            <div class="card-header bg-info"><?=$_('Available columns')?></div>
+            <div class="list-group" id="columns_not_selected">
+            </div>
+        </div>
 
-		</div>
+        <div class="card">
+            <div class="card-header bg-success"><?=$_('Selected columns')?></div>
 
-		<div class="col-12 col-lg-6">
-			<div class="card">
-				<div class="card-header bg-success"><?=$_('Selected columns')?></div>
-
-				<div id="columns_selected" class="list-group" style="padding: 10px;">
-				</div>
-			</div>
-		</div>
+            <div id="columns_selected" class="list-group" style="padding: 10px;">
+            </div>
+        </div>
 	</div>
 
-	<div class="row">
-		<div class="col-12 col-lg-6">
-		</div>
-		<div class="col-12 col-lg-6">
+	<div style="text-align: right">
 			<?=UI::button($_('Set'))->setOnClick("DisplayedColumnsSetting.set()")->setClass(UI_button::CLASS_SUCCESS)->setIcon('check')?>
 			<?=UI::button($_('Sant and Update current schema'))->setOnClick("DisplayedColumnsSetting.updateCurrentSchema()")->setClass(UI_button::CLASS_PRIMARY)->setIcon('save')?>
 			<?=UI::button($_('Sant and Save as new schema'))->setOnClick("DisplayedColumnsSetting.saveNewSchema()")->setClass(UI_button::CLASS_PRIMARY)->setIcon('save')?>
-			<br><br>
-		</div>
 	</div>
 </div>
 

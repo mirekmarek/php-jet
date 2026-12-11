@@ -29,11 +29,8 @@ foreach($form->getFields() as $field ) {
 	echo $field;
 }
 ?>
-	<div class="row">
-		<div class="col-md-2"></div>
-		<div class="col-md-10">
+	<div style="text-align: right">
 			<?=$this->getRaw('confimation_button')?>
-		</div>
 	</div>
 	<?php
 echo $form->end();

@@ -58,9 +58,9 @@ echo $form->field('client_secret');
 echo $form->field('oauth_endpoint_URL');
 echo $form->field('token_endpoint_URL');
 ?>
-	<div class="row">
-		<div class="col-md-2"></div>
-		<div class="col-md-8">
+	<div style="display: grid;grid-template-columns: 1.75fr 8fr;">
+		<div></div>
+		<div>
 			<?=UI::button_save()?>
 		</div>
 	</div>
