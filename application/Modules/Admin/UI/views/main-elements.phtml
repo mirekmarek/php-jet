@@ -1,6 +1,34 @@
 <?php
 use Jet\Tr;
 ?>
+<style>
+	#__progress__ {
+		opacity: 0.8;
+		background-color: #ffffff;
+		border: none;
+		border-radius: 3px;
+		padding: 0px;
+	}
+
+	#__progress__:focus {
+		outline: 1px solid #626262;
+		outline-offset: 2px;
+	}
+
+	#__progress__ .loading {
+		width: 30vw;
+		height: 30vh;
+		opacity: 1;
+		padding: 20%;
+		color: #000000;
+		font-size: 18px;
+		text-align: center;
+	}
+
+	#__progress_prc__ {
+		padding: 10px;
+	}
+</style>
 <script>
 	document.addEventListener("DOMContentLoaded", () => {
 		const main_toolbar = document.getElementById("main-toolbar");
@@ -110,15 +138,16 @@ use Jet\Tr;
 				closeAllDropdowns();
 			}
 		});
+
 	});
 
 	const Progress = {
 		show: () => {
-			visibility.show('__progress__');
 			document.getElementById('__progress_prc__').innerHTML = '';
+			document.getElementById('__progress__').showModal();
 		},
 		hide: () => {
-			visibility.hide('__progress__');
+			document.getElementById('__progress__').close();
 			document.getElementById('__progress_prc__').innerHTML = '';
 		},
 		setProgressStatus: ( status ) => {
@@ -128,10 +157,10 @@ use Jet\Tr;
 </script>
 
 
-<div id="__progress__" style="display: none">
-	<div class="loading text-center">
-		<div id="__progress_prc__"></div>
-		<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i>
+<dialog id="__progress__">
+	<div class="loading">
 		<span class="sr-only"><?= Tr::_( 'Loading ...' ); ?></span>
+		<div><i class="fa fa-spinner fa-spin fa-3x fa-fw"></i></div>
+		<div id="__progress_prc__"></div>
 	</div>
-</div>
+</dialog>

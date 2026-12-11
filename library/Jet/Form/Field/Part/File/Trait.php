@@ -83,6 +83,10 @@ trait Form_Field_Part_File_Trait
 	 */
 	public function getMaximalFileSize(): int|null
 	{
+		if($this->maximal_file_size===null) {
+			$this->maximal_file_size = IO_File::getMaxUploadSize();
+		}
+		
 		return $this->maximal_file_size;
 	}
 	
