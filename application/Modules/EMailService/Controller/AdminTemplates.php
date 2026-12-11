@@ -10,6 +10,7 @@ namespace JetApplicationModule\EMailService;
 use http\Exception\RuntimeException;
 use Jet\Application;
 use Jet\DataListing;
+use Jet\EMail_Template;
 use Jet\Http_Headers;
 use Jet\Http_Request;
 use Jet\Mailing;
@@ -39,6 +40,8 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 	
 	public function getControllerRouter(): MVC_Controller_Router_CRUD
 	{
+		EMail_Template::installAllTemplates();
+		
 		if(!$this->router) {
 			$this->router = parent::getControllerRouter();
 			

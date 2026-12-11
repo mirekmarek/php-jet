@@ -44,8 +44,11 @@ class Validator_Email extends Validator
 	
 	public function validate_value( mixed $value ): bool
 	{
+		if(!$value) {
+			return true;
+		}
+		
 		if(
-			$value &&
 			!filter_var( $value, FILTER_VALIDATE_EMAIL )
 		) {
 			$this->setError( self::ERROR_CODE_INVALID_FORMAT );
