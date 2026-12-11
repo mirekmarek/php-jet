@@ -28,13 +28,12 @@ endforeach;
 ?>
 
 <?php if( !$form->getIsReadonly() ): ?>
-	<div class="row">
-		<div class="offset-md-3">
-			<input type="submit" class="btn btn-light" value="<?= Tr::_( 'Submit' ) ?>"/>
+	<div style="text-align: right">
+		<input type="submit" class="btn btn-primary" value="<?= Tr::_( 'Submit' ) ?>"/>
 
-			<input type="button" class="btn btn-light" value="<?= Tr::_( 'Submit (AJAX)' ) ?>"
-			       onclick="testSendForm.submit('<?= $form->getId() ?>')"/>
-		</div>
+		<input type="button" class="btn btn-secondary" value="<?= Tr::_( 'Submit (AJAX)' ) ?>"
+		       onclick="testSendForm.submit('<?= $form->getId() ?>')"/>
+
 	</div>
 <?php endif; ?>
 
