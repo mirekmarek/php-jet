@@ -41,4 +41,6 @@ return [
 	'Please enter username' => '',
 	'Please enter password' => '',
 	'Invalid value' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

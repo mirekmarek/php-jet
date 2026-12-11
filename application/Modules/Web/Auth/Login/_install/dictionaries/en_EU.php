@@ -23,4 +23,9 @@ return [
 	'Please enter username and password' => '',
 	'I forget my password' => '',
 	'Invalid value' => '',
+	'Sign In / Sign Up with your Facebook account' => '',
+	'Sign In / Sign Up with your GitHub account' => '',
+	'Sign In / Sign Up with your Google account' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

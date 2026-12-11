@@ -223,3 +223,10 @@ fieldset legend {
 	padding-bottom: 5px;
 	font-weight: bolder;
 }
+
+.form-layout {
+	justify-content: left;
+	display: grid;
+	grid-template-columns: auto 0.9fr;
+	gap: 20px;
+}

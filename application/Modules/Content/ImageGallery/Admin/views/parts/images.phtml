@@ -49,10 +49,10 @@ if( count( $images ) ): ?>
 									<?php endif; ?>
 									<?= $image->getFileName(); ?>
 								</div>
-								
+
 								<?php if($select_image_mode):
 									$thb = $image->getThumbnail(200, 200);
-								
+
 									?>
 									<div style="text-align: center">
 									<?= UI::button(
@@ -63,15 +63,18 @@ if( count( $images ) ): ?>
 									?>
 									</div>
 								<?php endif; ?>
-							
+
 						</div>
 					</div>
 				</div>
 			<?php endforeach; ?>
 		</div>
 
+		<div style="clear: both;">
 		<?php if( $delete_uri ): ?>
 			<?= UI::button_delete( Tr::_( 'Delete selected images' ) )->setType( UI_button::TYPE_SUBMIT ) ?>
 		<?php endif; ?>
+		</div>
 	</form>
-<?php endif;
+<?php endif; ?>
+

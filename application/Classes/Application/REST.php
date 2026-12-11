@@ -49,6 +49,9 @@ class Application_REST
 		
 		/** @phpstan-ignore argument.type */
 		Auth::setController( Application_Service_REST::AuthController() );
+		
+		Admin_Form_Field_ImageSelect::register();
+		
 	}
 
 }

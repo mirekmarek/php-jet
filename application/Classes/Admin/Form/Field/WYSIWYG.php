@@ -9,11 +9,12 @@
 namespace JetApplication;
 
 use Jet\Factory_Form;
+use Jet\Form_Field;
 use Jet\Form_Field_WYSIWYG;
 
 class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 {
-	public const TYPE = 'admin_WYSIWYG';
+	public const TYPE = Form_Field::TYPE_WYSIWYG;
 	
 	protected Admin_CRUD_Entity_Interface $context_object;
 	protected string $context_specification = '';
@@ -52,7 +53,7 @@ class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 	
 	public static function register() : void
 	{
-		Factory_Form::registerNewFieldType(
+		Factory_Form::setFieldClassName(
 			static::TYPE,
 			static::class
 		);
