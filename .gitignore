@@ -9,7 +9,7 @@ logs/**
 tmp/**
 cache/**
 images/gallery/**
-images/**
+files/**
 css/packages/**
 js/packages/**
 _tools/studio/css/packages/**
