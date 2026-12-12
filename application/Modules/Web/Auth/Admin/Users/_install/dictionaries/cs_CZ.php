@@ -61,5 +61,5 @@ return [
 	'Block users' => 'Zablokovat uživatele',
 	'Unblock users' => 'Odblokovat uživatele',
 	'Edit User <b>%TITLE%</b>' => 'Editace uživatele <b>%TITLE%</b>',
-	'Invalid e-mail domain' => '',
+	'Invalid e-mail domain' => 'Neplaná doména e-mailu',
 ];

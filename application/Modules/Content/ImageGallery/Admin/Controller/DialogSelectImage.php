@@ -87,7 +87,7 @@ class Controller_DialogSelectImage extends Controller_Main
 		
 		$image_meta_data = null;
 		if($image) {
-			$thb = $image->getThumbnail(200, 200);
+			$thb = $image->getThumbnail(Main::STD_THB_W, Main::STD_THB_H);
 			
 			$image_meta_data = [
 				'id' => $image->getId(),

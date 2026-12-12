@@ -42,4 +42,6 @@ return [
 	'Do you really want to delete this item?' => 'Opravdu si přejete smazat tuto galerii?',
 	'Uplad image' => 'Nahrát obrázek',
 	'Select image from the gallery' => 'Vyberte obrázek z galerie',
+	'Do you really want to delete those images?' => 'Opravdu si přejete smazat tyto obrázky?',
+	'Download image' => 'Stáhnout obrázek',
 ];

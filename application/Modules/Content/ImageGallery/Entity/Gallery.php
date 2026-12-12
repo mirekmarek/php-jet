@@ -22,7 +22,6 @@ use Jet\Form_Field;
 use Jet\Form_Field_FileImage;
 use Jet\Form_Field_Hidden;
 
-use Jet\MVC_Cache;
 use Jet\SysConf_Path;
 use Jet\Tr;
 use Jet\Data_Tree;
@@ -139,7 +138,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 
 
 	/**
-	 * @var iterable<Gallery_Image>|null
+	 * @var iterable<string,Gallery_Image>|null
 	 * @noinspection PhpDocFieldTypeMismatchInspection
 	 */
 	protected ?iterable $_images = null;
@@ -332,6 +331,38 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 
 		return false;
 	}
+	
+	/**
+	 * @param array<string> $image_ids
+	 * @return void
+	 */
+	public function sortImages( array $image_ids ) : void
+	{
+		$images = $this->getImages();
+		
+		$index = 0;
+		foreach($image_ids as $id) {
+			$image = $images[$id]??null;
+			if(!$image) {
+				continue;
+			}
+			
+			$image->setIndex( $index );
+			
+			$index++;
+		}
+	}
+	
+	public function resetImageSort() : void
+	{
+		$this->_images = null;
+		
+		$index = 0;
+		foreach($this->getImages() as $image) {
+			$image->setIndex( $index );
+			$index++;
+		}
+	}
 
 	/**
 	 * @return Gallery_Image[]
@@ -339,7 +370,15 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 	public function getImages(): iterable
 	{
 		if( $this->_images === null ) {
-			$this->_images = Gallery_Image::getList( $this->id );
+			$this->_images = [];
+			$images = Gallery_Image::getList( $this->id );
+			$images->getQuery()->setOrderBy('index');
+			
+			foreach($images as $image) {
+				$image->setGallery( $this );
+				$this->_images[$image->getId()] = $image;
+			}
+			
 		}
 
 		return $this->_images;
@@ -353,6 +392,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 	 */
 	public function addImage( string $source_file_path, ?string $source_file_name = null ): Gallery_Image
 	{
+		$this->getImages();
 
 		if( !$source_file_name ) {
 			$source_file_name = basename( $source_file_path );
@@ -367,10 +407,17 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 			$source_file_name = $pi['filename'] . '_' . $i . '.' . $pi['extension'];
 		}
 
-		$image = Gallery_Image::getNewImage( $this, $source_file_path, $source_file_name );
+		$image = Gallery_Image::newImage(
+			$this,
+			count($this->_images),
+			$source_file_path,
+			$source_file_name
+		);
 
 		/** @phpstan-ignore offsetAccess.nonOffsetAccessible */
-		$this->_images[] = $image;
+		$this->_images[$image->getId()] = $image;
+		
+		$image->setIndex( count($this->_images) );
 
 		return $image;
 
@@ -378,7 +425,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 
 	public function getBaseDirPath(): string
 	{
-		$base_dir = SysConf_Path::getImages() . 'gallery/';
+		$base_dir = SysConf_Path::getImages() . 'gallery/'.$this->getId().'/';
 		if( !IO_Dir::exists( $base_dir ) ) {
 			IO_Dir::create( $base_dir );
 		}
@@ -388,7 +435,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 	
 	public function getBaseURI(): string
 	{
-		return SysConf_URI::getImages() . 'gallery/';
+		return SysConf_URI::getImages() . 'gallery/'.$this->getId().'/';
 	}
 
 	public function getEditForm(): Form
@@ -529,9 +576,6 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 			return false;
 		}
 
-		$this->_images = null;
-
-		MVC_Cache::reset();
 
 		return $new_images;
 	}

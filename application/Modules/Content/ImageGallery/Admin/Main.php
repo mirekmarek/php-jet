@@ -20,6 +20,9 @@ use JetApplication\Admin_CRUD_Entity_Interface;
  */
 class Main extends Application_Module implements Application_Service_Admin_ImageManager
 {
+	public const STD_THB_W = 180;
+	public const STD_THB_H = 180;
+	
 	public const ADMIN_MAIN_PAGE = 'images';
 	
 	public const ACTION_GET_GALLERY = 'get_gallery';

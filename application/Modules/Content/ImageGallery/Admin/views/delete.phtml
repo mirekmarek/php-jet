@@ -9,11 +9,11 @@ use Jet\MVC_View;use JetApplication\Application_Service_Admin;use JetApplication
  */
 $gallery  = $this->getRaw('gallery')
 ?>
-<?php require 'parts/js.phtml'; ?>
+<?php require 'gallery/js.phtml'; ?>
 
 
 <div id="main-col" class="layout">
-	<?php require 'parts/galleries.phtml'; ?>
+	<?php require 'gallery/galleries.phtml'; ?>
 	<div>
 		<?=Application_Service_Admin::UI()->renderDeleteConfirmation( $gallery, null );?>
 	</div>

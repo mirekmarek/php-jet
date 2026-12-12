@@ -81,29 +81,21 @@ class Controller_Main extends MVC_Controller_Default
 
 			$this->router->addAction( 'image_upload' )
 				->setResolver( function() use ( $id, $action ) {
-					return (
-						$action == 'image_upload' &&
-						($this->gallery = Gallery::get( $id ))
-					);
+					return $this->router->resolveItemAction('image_upload');
 				} )
 				->setURICreator( function( $gallery_id ) {
 					return Http_Request::currentURI( [
-						'action' => 'image_upload',
-						'id'     => $gallery_id
+						'action' => 'image_upload'
 					] );
 				} );
 
 			$this->router->addAction( 'image_delete' )
 				->setResolver( function() use ( $id, $action ) {
-					return (
-						$action == 'image_delete' &&
-						($this->gallery = Gallery::get( $id ))
-					);
+					return $this->router->resolveItemAction('image_delete');
 				} )
-				->setURICreator( function( $gallery_id ) {
+				->setURICreator( function() {
 					return Http_Request::currentURI( [
-						'action' => 'image_delete',
-						'id'     => $gallery_id
+						'action' => 'image_delete'
 					] );
 				} );
 
@@ -236,6 +228,13 @@ class Controller_Main extends MVC_Controller_Default
 
 			Http_Headers::reload();
 		}
+		
+		$sort_images = Http_Request::POST()->getRaw('sort_images');
+		if($sort_images) {
+			$image_ids = explode(',', $sort_images);
+			$gallery->sortImages( $image_ids );
+			AJAX::operationResponse(true);
+		}
 
 		$this->view->setVar( 'gallery', $gallery );
 		$this->view->setVar( 'edit_form', $edit_form );
@@ -245,10 +244,7 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'edit' );
 	}
 
-
-	/**
-	 *
-	 */
+	
 	public function view_Action(): void
 	{
 		$gallery = $this->gallery;
@@ -266,10 +262,7 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'edit' );
 
 	}
-
-	/**
-	 *
-	 */
+	
 	public function delete_Action(): void
 	{
 		$gallery = $this->gallery;
@@ -278,24 +271,24 @@ class Controller_Main extends MVC_Controller_Default
 
 		$this->view->setVar('gallery', $gallery);
 		$parent_id = $gallery->getParentId();
-
-		/*
-		$gallery->delete();
-
-		Logger::success(
-			event: 'gallery_deleted',
-			event_message: 'Gallery deleted',
-			context_object_id: $gallery->getId(),
-			context_object_name: $gallery->getTitle(),
-			context_object_data: $gallery
-		);
-
-		UI_messages::warning(
-			Tr::_( 'Gallery <b>%TITLE%</b> has been deleted', ['TITLE' => $gallery->getTitle()] )
-		);
-
-		Http_Headers::reload( ['id' => $parent_id], ['action'] );
-		*/
+		
+		if( Http_Request::POST()->getString( 'delete' ) == 'yes' ) {
+			$gallery->delete();
+			
+			Logger::success(
+				event: 'gallery_deleted',
+				event_message: 'Gallery deleted',
+				context_object_id: $gallery->getId(),
+				context_object_name: $gallery->getTitle(),
+				context_object_data: $gallery
+			);
+			
+			UI_messages::warning(
+				Tr::_( 'Gallery <b>%TITLE%</b> has been deleted', ['TITLE' => $gallery->getTitle()] )
+			);
+			
+			Http_Headers::reload( ['id' => $parent_id], ['action'] );
+		}
 		
 		$this->view->setVar( 'gallery', $gallery );
 		$this->view->setVar( 'selected_id', $gallery->getId() );
@@ -305,9 +298,6 @@ class Controller_Main extends MVC_Controller_Default
 	}
 
 
-	/**
-	 *
-	 */
 	public function image_upload_Action(): void
 	{
 		$gallery = $this->gallery;
@@ -363,6 +353,7 @@ class Controller_Main extends MVC_Controller_Default
 		endforeach;
 
 		$this->view->setVar( 'gallery', $gallery );
+		$this->view->setVar( 'edit_form', $gallery->getEditForm() );
 		$this->view->setVar( 'upload_form', $upload_form );
 
 		$this->_initGalleries();
@@ -370,46 +361,59 @@ class Controller_Main extends MVC_Controller_Default
 		AJAX::operationResponse(
 			$ok,
 			[
-				'images_area'          => $this->view->render( 'parts/images' ),
+				'images'               => $this->view->render( 'gallery/images' ),
 				'system-messages-area' => $result_message
 			] );
 
 	}
 
 
-	/**
-	 *
-	 */
 	public function image_delete_Action(): void
 	{
 		$gallery = $this->gallery;
 
 
 		$POST = Http_Request::POST();
-
-		if( $POST->exists( 'images' ) ) {
-
-			foreach( $POST->getRaw( 'images' ) as $image_id ) {
-				$image = Gallery_Image::get( $image_id );
-				if( $image ) {
-					$image->delete();
-
-					UI_messages::warning(
-						Tr::_( 'Image <b>%TITLE%</b> has been deleted', ['TITLE' => $image->getFileName()] )
-					);
-
-
-					Logger::success(
-						event: 'image_deleted',
-						event_message: 'Image deleted',
-						context_object_id: $image->getId(),
-						context_object_name: $image->getFileName(),
-						context_object_data: $image
-					);
-
-				}
+		
+		$result_message = '';
+		
+		
+		$image_ids = explode(',', $POST->getString('image_ids'));
+		
+		foreach( $image_ids as $image_id ) {
+			
+			$image = Gallery_Image::get( $image_id );
+			if( !$image ) {
+				continue;
 			}
-			Http_Headers::reload( ['id' => $gallery->getId()], ['action'] );
+			
+			$image->delete();
+			
+			$result_message .= UI_messages::createWarning(
+				Tr::_( 'Image <b>%TITLE%</b> has been deleted', ['TITLE' => $image->getFileName()] )
+			);
+			
+			
+			Logger::success(
+				event: 'image_deleted',
+				event_message: 'Image deleted',
+				context_object_id: $image->getId(),
+				context_object_name: $image->getFileName(),
+				context_object_data: $image
+			);
 		}
+		
+		$gallery->resetImageSort();
+		
+		$this->view->setVar( 'gallery', $gallery );
+		$this->view->setVar( 'edit_form', $gallery->getEditForm() );
+		
+		AJAX::operationResponse(
+			true,
+			[
+				'images'              => $this->view->render( 'gallery/images' ),
+				'system-messages-area' => $result_message
+			] );
+		
 	}
 }

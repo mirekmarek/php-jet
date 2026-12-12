@@ -1,6 +1,12 @@
 <?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
 
-namespace JetApplicationModule\Admin\Content\Images;
+namespace JetApplicationModule\Content\ImageGallery\Admin;
 
 use Jet\Form_Field;
 use Jet\MVC_View;
@@ -25,7 +31,7 @@ if($image_id) {
 	$image = Gallery_Image::get( $image_id );
 	
 	if($image) {
-		$image_thb_url = $image->getThumbnail(200, 200)->getURI();
+		$image_thb_url = $image->getThumbnail(Main::STD_THB_W, Main::STD_THB_H)->getURI();
 	}
 }
 

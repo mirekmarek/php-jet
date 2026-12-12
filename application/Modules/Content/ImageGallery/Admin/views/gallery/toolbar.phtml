@@ -30,9 +30,8 @@ $hidden_gallery = $gallery?->getIsHidden();
 ?>
 
 <?=$this->getRaw('dialog_tabs', '')?>
-<div id="main-toolbar">
-	<div class="toolbar <?=$hidden_gallery?'':'layout'?>">
-		<div style="justify-content:left;display: grid;gap:20px;grid-template-columns: 1fr auto;">
+<div id="main-toolbar" class="toolbar gallery-toolbar <?=$hidden_gallery?'':'layout'?>">
+		<div class="selection-buttons">
 			<?php if(!$hidden_gallery): ?>
 			<div>
 				<form method="get" style="display: inline; margin: 0;">
@@ -47,27 +46,41 @@ $hidden_gallery = $gallery?->getIsHidden();
 			</div>
 			<?php endif; ?>
 		</div>
-		<div style="justify-content:left;display: grid;grid-template-columns: auto auto 1fr;gap:20px;align-items: center">
-			<div>
+		<div class="gallery-buttons">
+			<div class="save">
 			<?php if( $edit_form && !$edit_form->getIsReadonly() && !$hidden_gallery ):
 				echo UI::button_save()->setOnClick( "document.getElementById('" . $edit_form->getId() . "').submit()" );
 			endif; ?>
 			</div>
 
-			<?php if( $gallery && !$gallery->getIsNew() ):
-				if( $edit_form && !$edit_form->getIsReadonly() ): ?>
-					<div id="upload_form_area">
-						<?php require 'upload-form.phtml' ?>
-					</div>
-				<?php endif; ?>
-				<?php if( $edit_form && ($delete_uri = $router->action( 'delete' )->URI( $gallery->getId() )) && !$hidden_gallery ): ?>
-					<div style="text-align: right;padding-right: 20px">
-						<?= UI::button_delete( ' ' )->setUrl( $delete_uri )->setSize( UI_button::SIZE_EXTRA_SMALL ); ?>
-					</div>
-				<?php endif;
+			<?php if( $gallery && !$gallery->getIsNew() ): ?>
 
-			endif; ?>
+				<div class="upload" id="upload_form_area">
+					<?php if( $edit_form && !$edit_form->getIsReadonly() ):
+						require 'upload-form.phtml';
+					endif; ?>
+				</div>
+
+				<div class="delete_images">
+				<?php
+				if( ($router->action( 'image_delete' )->authorize()) ):
+					echo UI::button_delete( Tr::_('Delete selected images') )
+							->setOnClick("imageGallery.deleteImages();")
+							->setId('delete_image_button')
+							->addCustomCssStyle("display:none");
+				endif;
+				?>
+				</div>
+
+
+				<div class="delete_gallery">
+				<?php
+				if( ($delete_uri = $router->action( 'delete' )->URI( $gallery->getId() )) && !$hidden_gallery ):
+					echo UI::button_delete( Tr::_('Delete this gallery') )->setUrl( $delete_uri )->setSize( UI_button::SIZE_EXTRA_SMALL );
+				endif;
+				?>
+				</div>
+
+			<?php endif; ?>
 		</div>
-
-	</div>
 </div>
