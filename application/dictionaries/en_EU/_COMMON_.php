@@ -31,4 +31,6 @@ return [
 	'Breadcrumb' => '',
 	'Switch language, current language: %locale_name%' => '',
 	'Switch to %locale_name%' => '',
+	'What to affect:' => '',
+	'Manually selected items' => '',
 ];

@@ -16,6 +16,13 @@ $steps = $this->getRaw('steps');
 
 ?>
 <style>
+	.install-step {
+		justify-content: left;
+		display: grid;
+		grid-template-columns: 30px auto auto;
+		gap: 30px
+	}
+
 	.loader {
 		transform: rotateZ(45deg);
 		perspective: 1000px;
