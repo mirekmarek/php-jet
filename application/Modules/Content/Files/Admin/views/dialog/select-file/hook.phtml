@@ -1,0 +1,106 @@
+<?php
+
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\MVC;
+use Jet\UI;
+
+/**
+ * @var MVC_View $this
+ */
+
+$dialog = UI::dialogNative('dialog_select_file', Tr::_( 'Select file' ));
+
+?>
+<script type="text/javascript">
+	function dialogSelectFile_select( file ) {
+		dialogSelectFile.select( file );
+	}
+	
+	const dialogSelectFile = {
+		open: (onSelect, context_object_class, context_object_id, context_specification) => {
+			dialog_select_file_frame.src = '<?= MVC::getPage( 'dialog-select-file' )->getURLPath() ?>'
+				+'?context_object_class='+encodeURIComponent(context_object_class)
+				+'&context_object_id='+encodeURIComponent(context_object_id)
+				+'&context_specification='+encodeURIComponent(context_specification);
+
+			dialogSelectFile.onSelect = onSelect;
+			document.getElementById('dialog_select_file').showModal();
+		},
+
+		close: () => {
+			document.getElementById('dialog_select_file').close();
+		},
+
+		select: ( file ) => {
+			dialogSelectFile.onSelect( file );
+			dialogSelectFile.close();
+		}
+	};
+	
+	const selectFile = {
+		selecting_right_now: false,
+
+		getFileMetaData: async ( file_id, onLoad ) => {
+
+			const response = await fetch(
+				'<?=MVC::getPage('dialog-select-file')?->getURLPath(GET_params: ['action'=>'get_file_meta_data'])?>&file_id='+encodeURIComponent(file_id)
+			);
+			const response_data = await response.json();
+
+			if(response_data['result']!='ok') {
+				alert( response_data['data']['error_message'] );
+				return;
+			}
+
+			console.debug(response_data['data']['file']);
+			onLoad( response_data['data']['file'] );
+		},
+
+		actualizeSelectedFile: ( id, file ) => {
+			const info_el = document.getElementById('select_file_info_'+id);
+			if(!file) {
+				info_el.textContent = '';
+				visibility.hide('select_file_info_'+id);
+				visibility.hide('select_file_unselect_btn_'+id);
+				visibility.show('select_file_no_file_'+id);
+			} else {
+				info_el.textContent = file['file_name'] + (file['file_size'] ? ' (' + file['file_size'] + ')' : '');
+				visibility.show('select_file_info_'+id);
+				visibility.show('select_file_unselect_btn_'+id);
+				visibility.hide('select_file_no_file_'+id);
+			}
+		},
+
+		select: (id, context_object_class, context_object_id, context_specification ) => {
+			dialogSelectFile.open(function( file ) {
+				selectFile.selecting_right_now  = true;
+				document.getElementById(id).value = file.id;
+				selectFile.selecting_right_now  = false;
+
+				selectFile.actualizeSelectedFile( id, file );
+			}, context_object_class, context_object_id, context_specification );
+		},
+		unselect: (id) => {
+			selectFile.selecting_right_now  = true;
+			document.getElementById(id).value = '';
+			selectFile.selecting_right_now  = false;
+			selectFile.actualizeSelectedFile( id, null );
+		},
+		selectURL: ( onSelect, context_object_class, context_object_id, context_specification ) => {
+			dialogSelectFile.open( ( file )=>{
+				onSelect(file['URI']);
+			}, context_object_class, context_object_id, context_specification );
+		}
+	};
+</script>
+
+<?=$dialog->start()?>
+	<iframe
+		src="about:blank"
+		id="dialog_select_file_frame"
+		style="width: 90vw;height: 85vh;border: none;"
+	></iframe>
+<?=$dialog->end()?>

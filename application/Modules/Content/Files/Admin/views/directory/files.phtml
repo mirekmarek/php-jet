@@ -1,0 +1,141 @@
+<?php
+
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\Data_Text;
+use Jet\Form;
+use Jet\Locale;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_button;
+use Jet\UI_icon;
+use JetApplicationModule\Content\Files\Entity\Directory;
+
+use Jet\Form_Field_File;
+use Jet\MVC_View;
+use JetApplicationModule\Content\Files\Entity\Directory_File;
+
+/**
+ * @var MVC_View $this
+ * @var Directory $directory
+ * @var Form $edit_form
+ * @var Form_Field_File $files_field
+ */
+$directory = $this->getRaw( 'directory' );
+$edit_form = $this->getRaw( 'edit_form' );
+
+$router = $this->getController()->getControllerRouter();
+
+$delete_uri = $router->action( 'file_delete' )->URI( $directory->getId() );
+
+$select_file_mode = $this->getBool('select_file_mode');
+
+$getFileIcon = static function( Directory_File $file ): string {
+	$mime_type = strtolower( $file->getFileMimeType() );
+
+	$exact_map = [
+		'application/pdf' => 'file-pdf',
+
+		'application/msword' => 'file-word',
+		'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'file-word',
+		'application/vnd.oasis.opendocument.text' => 'file-word',
+		'application/rtf' => 'file-word',
+
+		'application/vnd.ms-excel' => 'file-excel',
+		'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'file-excel',
+		'application/vnd.oasis.opendocument.spreadsheet' => 'file-excel',
+		'text/csv' => 'file-csv',
+
+		'application/vnd.ms-powerpoint' => 'file-powerpoint',
+		'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'file-powerpoint',
+		'application/vnd.oasis.opendocument.presentation' => 'file-powerpoint',
+
+		'application/zip' => 'file-zipper',
+		'application/x-zip-compressed' => 'file-zipper',
+		'application/x-rar-compressed' => 'file-zipper',
+		'application/vnd.rar' => 'file-zipper',
+		'application/x-7z-compressed' => 'file-zipper',
+		'application/gzip' => 'file-zipper',
+		'application/x-tar' => 'file-zipper',
+		'application/x-bzip2' => 'file-zipper',
+
+		'application/json' => 'file-code',
+		'application/xml' => 'file-code',
+		'text/xml' => 'file-code',
+		'text/html' => 'file-code',
+		'text/css' => 'file-code',
+		'text/javascript' => 'file-code',
+		'application/javascript' => 'file-code',
+		'application/x-httpd-php' => 'file-code',
+		'application/sql' => 'file-code',
+	];
+
+	if( isset( $exact_map[$mime_type] ) ) {
+		return $exact_map[$mime_type];
+	}
+
+	if( str_starts_with( $mime_type, 'image/' ) ) {
+		return 'file-image';
+	}
+
+	if( str_starts_with( $mime_type, 'video/' ) ) {
+		return 'file-video';
+	}
+
+	if( str_starts_with( $mime_type, 'audio/' ) ) {
+		return 'file-audio';
+	}
+
+	if( str_starts_with( $mime_type, 'text/' ) ) {
+		return 'file-lines';
+	}
+
+	return 'file';
+};
+
+foreach( $directory->getFiles() as $file):
+	$id = $file->getId();
+	$url = $file->getURI();
+	$file_name = Data_Text::htmlSpecialChars( $file->getFileName() );
+	$file_size = Locale::size( $file->getFileSize() );
+
+	?>
+	<div class="file" >
+		<div class="actions">
+			<div class="delete-select">
+				<?php if($delete_uri):?>
+					<input type="checkbox" value="<?=$id?>" data-filename="<?=$file_name?>" class="select_file_checkbox" onchange="fileManager.deleteFilesButtonToggle()"/>
+				<?php endif; ?>
+			</div>
+			<div class="change-order">
+				<?php if(!$edit_form->getIsReadonly()):?>
+					<?=UI::icon('sort')->addCustomCssClass('file-sort')->setCustomTagAttribute('data-id', $file->getId())?>
+				<?php endif; ?>
+			</div>
+			<div class="download">
+				<a href="<?=$url?>" download target="_blank"><?=UI::icon('download')->setTitle(Tr::_('Download file'))?></a>
+			</div>
+			<div class="delete">
+				<?php if($delete_uri):?>
+					<?=UI::button_delete(' ')->setOnClick("fileManager.deleteFile('{$id}', '".addslashes($file_name)."');")->setSize(UI_button::SIZE_EXTRA_SMALL)?>
+				<?php endif; ?>
+			</div>
+		</div>
+		<div class="file-icon" data-file="<?=$id?>">
+			<?=UI::icon( $getFileIcon($file) )->setSize(UI_icon::SIZE_EXTRA_LARGE)?>
+
+		</div>
+		<div class="file-size"><?=$file_size?></div>
+		<div class="select-file">
+			<?php if($select_file_mode):
+				echo UI::button( Tr::_('Select file') )
+						->setOnClick("parent.dialogSelectFile_select({id:'".$file->getId()."',URI:'".$url."',file_name:'".addslashes($file_name)."',file_size:'".$file_size."'})")
+						->setClass(UI_button::CLASS_SUCCESS)
+						->setSize(UI_button::SIZE_SMALL);
+			endif; ?>
+		</div>
+		<div class="file-name" title="<?=$file_name?>"><?=$file_name?></div>
+	</div>
+<?php
+
+endforeach; ?>

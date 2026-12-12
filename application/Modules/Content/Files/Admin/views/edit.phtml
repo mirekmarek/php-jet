@@ -1,0 +1,80 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\Form;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_dialogNative;
+use JetApplicationModule\Content\Files\Entity\Directory;
+
+/**
+ * @var Directory $directory
+ * @var MVC_View $this
+ * @var Form $edit_form
+ */
+$directory = $this->getRaw( 'directory' );
+$edit_form = $this->getRaw( 'edit_form' );
+
+$router = $this->getController()->getControllerRouter();
+
+$delete_file_action = $router->getAction('file_delete');
+?>
+<?php require 'directory/js.phtml'; ?>
+
+<?php require 'directory/toolbar.phtml' ?>
+
+<div id="main-col" class="<?=$directory->getIsHidden() ? '' :'layout'?>">
+	<?php if(!$directory->getIsHidden()): ?>
+	    <?php require 'directory/directories.phtml'; ?>
+	<?php endif; ?>
+	<div style="display: grid;grid-template-columns: 1fr;grid-template-rows: auto 1fr;">
+		<div id="edit_form_area">
+			<?php require 'directory/edit-form.phtml' ?>
+		</div>
+		<div id="files">
+			<?php require 'directory/files.phtml'; ?>
+		</div>
+	</div>
+</div>
+
+<?php
+
+if($delete_file_action->authorize()):
+	$delete_dialog = new UI_dialogNative( 'delete_file_confirm', Tr::_( 'Do you really want to delete those files?' ) );
+
+	echo $delete_dialog->start();
+	?>
+	<div id="file_delete_confirm_area">
+
+	</div>
+	<?php
+	echo $delete_dialog->footer();
+	echo UI::button_delete()->setOnClick( "fileManager.deleteConfirm();" );
+	echo $delete_dialog->end();
+	?>
+
+	<form method="post" action="<?=$delete_file_action->URI()?>" name="post" id="delete_files_form">
+		<input type="hidden" name="file_ids" id="delete_file_ids">
+	</form>
+
+<?php
+endif;
+
+if(!$edit_form->getIsReadonly()):
+?>
+	<form method="post" name="post" id="sort_files_form">
+		<input type="hidden" name="sort_files" id="sort_file_ids">
+	</form>
+	<script>
+		fileManager.initSort();
+	</script>
+<?php
+endif;

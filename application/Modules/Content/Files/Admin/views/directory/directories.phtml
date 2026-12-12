@@ -1,0 +1,20 @@
+<?php
+
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ */
+
+$search = $this->getRaw( 'search' );
+?>
+<div id="directories-area">
+	<?php
+	if( $search )
+		require 'directories/search-result.phtml';
+	else
+		require 'directories/tree.phtml';
+	?>
+</div>

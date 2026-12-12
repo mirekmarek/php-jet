@@ -1,0 +1,41 @@
+<?php
+
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\Form;
+use Jet\Form_Renderer;
+use Jet\MVC_View;
+use JetApplicationModule\Content\Files\Entity\Directory;
+
+
+/**
+ * @var MVC_View $this
+ * @var Form $edit_form
+ * @var Directory $directory
+ */
+$directory = $this->getRaw( 'directory' );
+if($directory->getIsHidden()) {
+	return;
+}
+
+$edit_form = $this->getRaw( 'edit_form' );
+
+$edit_form->renderer()->setDefaultLabelWidth(
+	[
+		Form_Renderer::LJ_SIZE_SMALL => 3,
+		Form_Renderer::LJ_SIZE_MEDIUM => 3,
+	]
+);
+$edit_form->renderer()->setDefaultFieldWidth(
+	[
+		Form_Renderer::LJ_SIZE_SMALL => 8,
+		Form_Renderer::LJ_SIZE_MEDIUM => 8
+	]
+);
+
+echo $edit_form->start();
+
+echo $edit_form->field('internal_name');
+echo $edit_form->field('internal_description');
+
+echo $edit_form->end();

@@ -13,7 +13,6 @@ namespace JetApplicationModule\Content\ImageGallery\Entity;
  */
 class Gallery_Config
 {
-//TODO: fongigurable ...
 	/**
 	 *
 	 * @var int

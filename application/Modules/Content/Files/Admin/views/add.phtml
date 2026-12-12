@@ -1,0 +1,23 @@
+<?php
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ */
+
+?>
+<?php require 'directory/js.phtml'; ?>
+
+<?php require 'directory/toolbar.phtml' ?>
+
+<div id="main-col" class="layout">
+	<?php require 'directory/directories.phtml'; ?>
+
+	<div>
+		<div id="edit_form_area">
+			<?php require 'directory/edit-form.phtml' ?>
+		</div>
+	</div>
+</div>

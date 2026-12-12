@@ -1,0 +1,99 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\Form_Field;
+use Jet\Locale;
+use Jet\MVC_View;
+use Jet\UI;
+use Jet\Tr;
+use Jet\UI_button;
+use JetApplicationModule\Content\Files\Entity\Directory_File;
+
+
+/**
+ * @var MVC_View $this
+ * @var Form_Field $form_field
+ */
+
+$form_field = $this->getRaw('form_field');
+
+$file_id = $form_field->getValue();
+
+$file = null;
+$file_label = '';
+if($file_id) {
+	$file = Directory_File::get( $file_id );
+	
+	if($file) {
+		$file_label = $file->getFileName() . ' (' . Locale::size( $file->getFileSize() ) . ')';
+	}
+}
+
+$context_object_class = $this->getString( 'context_object_class' );
+$context_object_id = $this->getString( 'context_object_id' );
+$context_specification = $this->getString( 'context_specification' );
+
+?>
+<div class="select-file-widget" id="select_file_<?=$form_field->getId()?>">
+	<div class="select-file-widget-input">
+		<?=$form_field->input()?>
+	</div>
+	<div class="select-file-widget-no-file fa fa-file" id="select_file_no_file_<?=$form_field->getId()?>" style="display: <?=$file?'none':''?>">
+	</div>
+	<div class="select-file-widget-info" id="select_file_info_<?=$form_field->getId()?>" style="display: <?=$file?'':'none'?>">
+		<?=htmlspecialchars($file_label)?>
+	</div>
+
+	<?=UI::button(Tr::_('Select file'))
+		->setClass(UI_button::CLASS_SECONDARY)
+		->addCustomCssClass('select-file-widget-button-select')
+		->setOnClick("selectFile.select('{$form_field->getId()}', '$context_object_class', '$context_object_id', '$context_specification');")?>
+	<?=UI::button(' ')
+		->setIcon('square-xmark')
+		->setClass(UI_button::CLASS_INFO)
+		->addCustomCssClass('select-file-widget-button-unselect')
+		->setOnClick("selectFile.unselect('{$form_field->getId()}')")
+		->setId('select_file_unselect_btn_'.$form_field->getId())
+		->addCustomCssStyle('display:'.($file?'':'none'))?>
+
+</div>
+
+<script>
+	{
+		const file_hidden_input = document.getElementById('<?= $form_field->getId() ?>');
+
+		const proto = Object.getPrototypeOf(file_hidden_input);
+		const descriptor = Object.getOwnPropertyDescriptor(proto, 'value');
+
+		Object.defineProperty(file_hidden_input, 'value', {
+			configurable: true,
+			get: function () {
+				return descriptor.get.call(this);
+			},
+			set: function (val) {
+				const old_val = descriptor.get.call(this);
+				descriptor.set.call(this, val);
+
+				if (selectFile.selecting_right_now || String(old_val) === String(val ?? '')) {
+					return;
+				}
+
+				if (!val) {
+					selectFile.actualizeSelectedFile(file_hidden_input.id, null);
+					return;
+				}
+
+				selectFile.getFileMetaData(val, (file) => {
+					selectFile.actualizeSelectedFile(file_hidden_input.id, file);
+				});
+			}
+		});
+	}
+</script>

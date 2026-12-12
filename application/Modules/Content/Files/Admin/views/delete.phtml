@@ -1,0 +1,22 @@
+<?php
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\MVC_View;
+use JetApplication\Application_Service_Admin;
+use JetApplicationModule\Content\Files\Entity\Directory;
+
+/**
+ * @var MVC_View $this
+ * @var Directory $directory
+ */
+$directory = $this->getRaw('directory');
+?>
+<?php require 'directory/js.phtml'; ?>
+
+
+<div id="main-col" class="layout">
+	<?php require 'directory/directories.phtml'; ?>
+	<div>
+		<?=Application_Service_Admin::UI()->renderDeleteConfirmation( $directory, null );?>
+	</div>
+</div>

@@ -1,0 +1,30 @@
+<?php
+namespace JetApplicationModule\Content\Files\Admin;
+
+use Jet\MVC_View;
+use JetApplicationModule\Content\Files\Entity\Directory;
+
+/**
+ * @var MVC_View $this
+ * @var Directory[] $directories
+ * @var Directory $directory
+ */
+$directories = $this->getRaw( 'directories' );
+$current_directory = $this->getRaw( 'directory' );
+$router = $this->getController()->getControllerRouter();
+
+?>
+
+<table class="table table-striped">
+	<?php foreach( $directories as $directory ): ?>
+		<tr>
+			<td>
+				<?php if( $current_directory && $current_directory->getId() == $directory->getId() ): ?>
+					<strong><?= $directory->getTitle() ?></strong>
+				<?php else: ?>
+					<a href="<?= $router->action( 'edit' )->URI( $directory->getId() ); ?>"><?= $directory->getTitle() ?></a>
+				<?php endif; ?>
+			</td>
+		</tr>
+	<?php endforeach; ?>
+</table>
