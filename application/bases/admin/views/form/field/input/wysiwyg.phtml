@@ -33,13 +33,6 @@ ob_start();
 		config.language = '<?= $language ?>';
 		config.language_url = 'https://cdn.jsdelivr.net/npm/tinymce-i18n@23.10.9/langs6/<?= $language ?>.js';
 
-
-		config.setup = function (editor) {
-			editor.on('change keyup SetContent', function () {
-				editor.save();
-			});
-		};
-
 		config.file_picker_types = 'image';
 		config.file_picker_callback = function (callback, value, meta) {
 			if (meta.filetype === 'image') {
@@ -57,7 +50,7 @@ ob_start();
 		config.setup = function (editor) {
 			let is_syncing_from_editor = false;
 
-			editor.on('change keyup SetContent', function () {
+			editor.on('change blur SetContent', function () {
 				is_syncing_from_editor = true;
 				editor.save();
 				is_syncing_from_editor = false;
@@ -93,6 +86,7 @@ ob_start();
 	if (!$r->getEditorConfig()) {
 		$r->setEditorConfig([
 				'height' => 600,
+				'directionality' => 'ltr',
 				'skin' => 'tinymce-5',
 				'menubar' => false,
 				'branding' => false,
