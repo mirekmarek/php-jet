@@ -25,6 +25,7 @@ SysConf_Path::setBase( $studio_base );
 SysConf_Path::setCss( $studio_base . 'css/' );
 SysConf_Path::setJs( $studio_base . 'js/' );
 SysConf_Path::setImages( $studio_base . 'images/' );
+SysConf_Path::setFiles( $studio_base . 'files/' );
 SysConf_Path::setLogs( $studio_base . 'logs/' );
 SysConf_Path::setTmp( $studio_base . 'tmp/' );
 SysConf_Path::setApplication( $studio_application );

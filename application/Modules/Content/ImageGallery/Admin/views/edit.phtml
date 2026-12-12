@@ -12,7 +12,6 @@ use Jet\Form;
 use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
-use Jet\UI_dialog;
 use Jet\UI_dialogNative;
 use JetApplicationModule\Content\ImageGallery\Entity\Gallery;
 
@@ -49,7 +48,7 @@ $delete_image_action = $router->getAction('image_delete');
 <?php
 
 if($delete_image_action->authorize()):
-	$delete_dialog = new UI_dialogNative( 'delete_image_confirm', Tr::_( 'Do you really want to delete those images?' ), UI_dialog::SIZE_LARGE );
+	$delete_dialog = new UI_dialogNative( 'delete_image_confirm', Tr::_( 'Do you really want to delete those images?' ) );
 
 	echo $delete_dialog->start();
 	?>
