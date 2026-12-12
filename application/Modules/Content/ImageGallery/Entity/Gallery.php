@@ -138,7 +138,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 
 
 	/**
-	 * @var iterable<string,Gallery_Image>|null
+	 * @var array<string,Gallery_Image>|null
 	 * @noinspection PhpDocFieldTypeMismatchInspection
 	 */
 	protected ?iterable $_images = null;
@@ -365,9 +365,9 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 	}
 
 	/**
-	 * @return Gallery_Image[]
+	 * @return array<string,Gallery_Image>
 	 */
-	public function getImages(): iterable
+	public function getImages(): array
 	{
 		if( $this->_images === null ) {
 			$this->_images = [];
@@ -413,8 +413,7 @@ class Gallery extends DataModel implements Admin_CRUD_Entity_Interface
 			$source_file_path,
 			$source_file_name
 		);
-
-		/** @phpstan-ignore offsetAccess.nonOffsetAccessible */
+		
 		$this->_images[$image->getId()] = $image;
 		
 		$image->setIndex( count($this->_images) );

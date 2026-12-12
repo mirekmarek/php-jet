@@ -80,7 +80,7 @@ class Controller_Main extends MVC_Controller_Default
 				} );
 
 			$this->router->addAction( 'image_upload' )
-				->setResolver( function() use ( $id, $action ) {
+				->setResolver( function() {
 					return $this->router->resolveItemAction('image_upload');
 				} )
 				->setURICreator( function( $gallery_id ) {
@@ -90,7 +90,7 @@ class Controller_Main extends MVC_Controller_Default
 				} );
 
 			$this->router->addAction( 'image_delete' )
-				->setResolver( function() use ( $id, $action ) {
+				->setResolver( function() {
 					return $this->router->resolveItemAction('image_delete');
 				} )
 				->setURICreator( function() {
