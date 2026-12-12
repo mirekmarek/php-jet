@@ -18,13 +18,13 @@ class Gallery_Config
 	 *
 	 * @var int
 	 */
-	protected static int $default_max_w = 800;
+	protected static int $default_max_w = 1920;
 
 	/**
 	 *
 	 * @var int
 	 */
-	protected static int $default_max_h = 600;
+	protected static int $default_max_h = 1080;
 
 	/**
 	 * @return int
