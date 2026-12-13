@@ -31,4 +31,6 @@ return [
 	'Please enter a value' => '',
 	'Invalid value' => '',
 	'Out of range' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

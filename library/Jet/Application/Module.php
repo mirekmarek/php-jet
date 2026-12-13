@@ -8,6 +8,8 @@
 
 namespace Jet;
 
+use Throwable;
+
 /**
  *
  */
@@ -55,8 +57,7 @@ abstract class Application_Module extends BaseObject
 			
 			Translator::installApplicationModuleDictionaries( $this->module_manifest );
 
-		} catch( \Exception $e ) {
-
+		} catch( Throwable $e ) {
 			throw new Application_Modules_Exception(
 				'Error while processing installation script: ' . get_class( $e ) . '::' . $e->getMessage(),
 				Application_Modules_Exception::CODE_FAILED_TO_INSTALL_MODULE

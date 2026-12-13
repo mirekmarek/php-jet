@@ -220,7 +220,7 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 			$this->error_message = $this->view->render( 'modules-installation-result' );
 		}
 		
-		return true;
+		return $OK;
 		
 		
 	}

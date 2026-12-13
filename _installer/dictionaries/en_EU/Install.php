@@ -8,4 +8,6 @@ return [
 	'Creating default template' => '',
 	'OK' => '',
 	'Installing ...' => '',
+	'Module' => '',
+	'Result' => '',
 ];

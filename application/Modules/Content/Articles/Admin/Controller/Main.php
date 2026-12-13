@@ -43,6 +43,8 @@ class Controller_Main extends Admin_CRUD_Controller
 	protected function newItemFactory(): Admin_CRUD_Entity_Interface
 	{
 		$new_item = new Article();
+		$new_item->initLocalized();
+		
 		foreach($new_item::getLocales() as $locale) {
 			$new_item->getLocalized( $locale )->setDateTime( Data_DateTime::now() );
 		}

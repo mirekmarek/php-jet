@@ -8,6 +8,8 @@
 
 namespace Jet;
 
+use Throwable;
+
 /**
  *
  */
@@ -241,8 +243,7 @@ class Application_Modules_Handler_Default extends Application_Modules_Handler
 
 			$this->moduleInstance( $module_name )->install();
 
-		} catch( \Exception $e ) {
-
+		} catch( Throwable $e ) {
 			$this->activated_modules_list = $original_activated_modules_list;
 			throw new Application_Modules_Exception(
 				$e->getMessage(), Application_Modules_Exception::CODE_FAILED_TO_INSTALL_MODULE

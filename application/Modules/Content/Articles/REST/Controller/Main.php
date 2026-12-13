@@ -110,6 +110,7 @@ class Controller_Main extends MVC_Controller_REST
 	public function add_Action(): void
 	{
 		$article = new Article();
+		$article->initLocalized();
 
 		$form = $article->getEditForm();
 

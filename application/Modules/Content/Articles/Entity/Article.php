@@ -21,9 +21,7 @@ use Jet\MVC_Cache;
 use JetApplication\Admin_CRUD_Entity_Interface;
 use JetApplication\Application_Web;
 
-/**
- *
- */
+
 #[DataModel_Definition(
 	name: 'article',
 	database_table_name: 'articles',
@@ -84,18 +82,11 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 	protected array $localized = [];
 	
 	
-	public function __construct()
+	public function initLocalized() : void
 	{
-		parent::__construct();
-		$this->afterLoad();
-	}
-
-	public function afterLoad(): void
-	{
-
 		$localized = [];
 		foreach( static::getLocales() as $lc_str => $locale ) {
-
+			
 			if( !isset( $this->localized[$lc_str] ) ) {
 				
 				$localized[$lc_str] = new Article_Localized( $this->getId(), $locale );
@@ -107,7 +98,6 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		}
 		
 		$this->localized = $localized;
-
 	}
 
 	/**
