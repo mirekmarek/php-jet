@@ -8,8 +8,10 @@
 
 namespace JetApplicationModule\Content\Articles\Entity;
 
+use Jet\Data_DateTime;
 use Jet\DataModel;
 use Jet\DataModel_Definition;
+use Jet\DataModel_Fetch_Instances;
 use Jet\DataModel_Related_1toN;
 use Jet\DataModel_IDController_Passive;
 
@@ -21,10 +23,10 @@ use Jet\Data_Text;
 use Jet\Form_Field;
 use JetApplication\Admin_Form_Field_ImageSelect;
 use JetApplication\Admin_Form_Field_WYSIWYG;
+use JetApplication\Application_Service_General;
+use JetApplication\Application_Service_General_ImageManager_Image;
 
-/**
- *
- */
+
 #[DataModel_Definition(
 	name: 'article_localized',
 	database_table_name: 'articles_localized',
@@ -59,7 +61,20 @@ class Article_Localized extends DataModel_Related_1toN
 	)]
 	protected bool $is_active = true;
 	
-
+	#[DataModel_Definition(
+		type: DataModel::TYPE_DATE_TIME,
+	)]
+	#[Form_Definition(
+		type: Form_Field::TYPE_DATE_TIME,
+		label: 'Date and time:',
+		is_required: false,
+		error_messages: [
+			Form_Field::ERROR_CODE_INVALID_FORMAT => 'Invalid date format'
+		]
+	)]
+	protected ?Data_DateTime $date_time = null;
+	
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 255,
@@ -127,59 +142,37 @@ class Article_Localized extends DataModel_Related_1toN
 		$this->locale = $locale;
 	}
 
-	/**
-	 * @return Article
-	 */
 	public function getArticle(): Article
 	{
 		return $this->_article;
 	}
 
-	/**
-	 * @param Article $article
-	 */
 	public function setArticle( Article $article ): void
 	{
 		$this->_article = $article;
 	}
 
 
-	/**
-	 * @return string
-	 */
 	public function getArrayKeyValue(): string
 	{
 		return $this->locale->toString();
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getArticleId(): string
 	{
 		return $this->article_id;
 	}
 
-	/**
-	 * @param string $article_id
-	 */
 	public function setArticleId( string $article_id ): void
 	{
 		$this->article_id = $article_id;
 	}
-
-
-	/**
-	 * @return Locale
-	 */
+	
 	public function getLocale(): Locale
 	{
 		return $this->locale;
 	}
 
-	/**
-	 * @param Locale|string $locale
-	 */
 	public function setLocale( Locale|string $locale ): void
 	{
 		if( !($locale instanceof Locale) ) {
@@ -199,34 +192,32 @@ class Article_Localized extends DataModel_Related_1toN
 	}
 	
 	
-
-	/**
-	 * @return string
-	 */
+	public function getDateTime(): ?Data_DateTime
+	{
+		return $this->date_time;
+	}
+	
+	public function setDateTime( Data_DateTime|string $date_time ): void
+	{
+		$this->date_time = Data_DateTime::catchDateTime( $date_time );
+	}
+	
+	
 	public function getURL(): string
 	{
 		return MVC::getPage()->getURL( [$this->getURIFragment()], [] );
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getURIFragment(): string
 	{
 		return $this->URI_fragment;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getTitle(): string
 	{
 		return $this->title;
 	}
 
-	/**
-	 * @param string $title
-	 */
 	public function setTitle( string $title ): void
 	{
 		$this->title = $title;
@@ -240,12 +231,6 @@ class Article_Localized extends DataModel_Related_1toN
 		$this->URI_fragment = $this->generateUrlFragment( $this->title, $check_callback, '.html' );
 	}
 
-	/**
-	 *
-	 * @param string $URI_fragment
-	 *
-	 * @return bool
-	 */
 	public function getUriFragmentExists( string $URI_fragment ): bool
 	{
 		$q = [
@@ -261,19 +246,7 @@ class Article_Localized extends DataModel_Related_1toN
 
 		return (bool)static::getBackendInstance()->getCount( static::createQuery( $q ) );
 	}
-
-	/**
-	 * Generates URI fragment:
-	 *
-	 *
-	 * @param string $URI_fragment
-	 *
-	 * @param callable $exists_checker
-	 * @param string $suffix (optional) example: .html
-	 * @param bool $remove_accents (optional, Default: true)
-	 *
-	 * @return string
-	 */
+	
 	public function generateUrlFragment( string $URI_fragment,
 	                                     callable $exists_checker,
 	                                     string $suffix = '',
@@ -336,52 +309,98 @@ class Article_Localized extends DataModel_Related_1toN
 		return $URI_fragment . $suffix;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getAnnotation(): string
 	{
 		return $this->annotation;
 	}
 
-	/**
-	 * @param string $annotation
-	 */
 	public function setAnnotation( string $annotation ): void
 	{
 		$this->annotation = $annotation;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getText(): string
 	{
 		return $this->text;
 	}
-
-	/**
-	 * @param string $text
-	 */
+	
 	public function setText( string $text ): void
 	{
 		$this->text = $text;
 	}
 
-	/**
-	 * @param string $value
-	 */
 	public function setTitleImage( string $value ) : void
 	{
 		$this->title_image = $value;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getTitleImage() : string
 	{
 		return $this->title_image;
 	}
-
+	
+	public function getTitleImg() : ?Application_Service_General_ImageManager_Image
+	{
+		if(!$this->title_image) {
+			return null;
+		}
+		
+		return Application_Service_General::ImageManager()?->getImage( $this->title_image )??null;
+	}
+	
+	/**
+	 * @return array<static>|DataModel_Fetch_Instances
+	 */
+	public static function getListForCurrentLocale(): array|DataModel_Fetch_Instances
+	{
+		$list = static::fetchInstances(
+			[
+				'locale' => MVC::getLocale(),
+				'AND',
+				'is_active' => true
+			]
+		);
+		$list->getQuery()->setOrderBy( '-date_time' );
+		
+		return $list;
+	}
+	
+	/**
+	 * @param Locale $locale
+	 * @return array<static>|DataModel_Fetch_Instances
+	 */
+	public static function getListForLocale( Locale $locale ): array|DataModel_Fetch_Instances
+	{
+		$list = static::fetchInstances(
+			[
+				'locale' => $locale,
+			]
+		);
+		
+		$list->getQuery()->setOrderBy( '-date_time' );
+		
+		return $list;
+	}
+	
+	
+	
+	public static function resolveArticleByURL( string $path, Locale $locale ): static|null
+	{
+		$current_article = null;
+		if( str_ends_with( $path, '.html' ) ) {
+			$current_article = Article_Localized::load(
+				[
+					'URI_fragment' => $path,
+					'AND',
+					'locale'       => $locale
+				]
+			);
+		}
+		
+		/**
+		 * @var static|null $current_article
+		 */
+		return $current_article;
+	}
+	
 }

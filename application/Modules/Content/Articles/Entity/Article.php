@@ -14,7 +14,6 @@ use Jet\DataModel_Fetch_Instances;
 use Jet\Form_Definition;
 use Jet\Form_Field;
 use Jet\Locale;
-use Jet\Data_DateTime;
 use Jet\MVC;
 use Jet\DataModel_IDController_UniqueString;
 use Jet\Form;
@@ -46,19 +45,6 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		is_id: true
 	)]
 	protected string $id = '';
-	
-	#[DataModel_Definition(
-		type: DataModel::TYPE_DATE_TIME,
-	)]
-	#[Form_Definition(
-		type: Form_Field::TYPE_DATE_TIME,
-		label: 'Date and time:',
-		is_required: false,
-		error_messages: [
-			Form_Field::ERROR_CODE_INVALID_FORMAT => 'Invalid date format'
-		]
-	)]
-	protected ?Data_DateTime $date_time = null;
 
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
@@ -104,9 +90,6 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		$this->afterLoad();
 	}
 
-	/**
-	 *
-	 */
 	public function afterLoad(): void
 	{
 
@@ -135,13 +118,7 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		/** @phpstan-ignore return.type */
 		return Application_Web::getBase()->getLocales();
 	}
-
-	/**
-	 *
-	 * @param string $id
-	 *
-	 * @return static|null
-	 */
+	
 	public static function get( string $id ): static|null
 	{
 		return static::load( $id );
@@ -156,28 +133,11 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		return static::fetchInstances();
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getId(): string
 	{
 		return $this->id;
 	}
-
-
-	/**
-	 * @return Data_DateTime
-	 */
-	public function getDateTime(): Data_DateTime
-	{
-		return $this->date_time;
-	}
-
-	/**
-	 * @param Locale|null $locale
-	 *
-	 * @return Article_Localized
-	 */
+	
 	public function getLocalized( ?Locale $locale = null ): Article_Localized
 	{
 		if( !$locale ) {
@@ -185,125 +145,9 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		}
 		return $this->localized[$locale->toString()];
 	}
-
-	/**
-	 * @param Data_DateTime|string $date_time
-	 */
-	public function setDateTime( Data_DateTime|string $date_time ): void
-	{
-		$this->date_time = Data_DateTime::catchDateTime( $date_time );
-	}
-
-	/**
-	 * @return array<static>|DataModel_Fetch_Instances
-	 */
-	public static function getListForCurrentLocale(): array|DataModel_Fetch_Instances
-	{
-		$list = static::fetchInstances(
-			[
-				'article_localized.locale' => MVC::getLocale(),
-				'AND',
-				'article_localized.is_active' => true
-			]
-		);
-		$list->getQuery()->setOrderBy( '-date_time' );
-
-		return $list;
-	}
-	
-	/**
-	 * @return array<static>|DataModel_Fetch_Instances
-	 */
-	public static function getListForLocale( Locale $locale ): array|DataModel_Fetch_Instances
-	{
-		$list = static::fetchInstances(
-			[
-				'article_localized.locale' => $locale,
-			]
-		);
-		$list->getQuery()->setOrderBy( '-date_time' );
-		
-		return $list;
-	}
-	
-
-	/**
-	 * @param string $path
-	 * @param Locale $locale
-	 *
-	 * @return static|null
-	 */
-	public static function resolveArticleByURL( string $path, Locale $locale ): static|null
-	{
-		$current_article = null;
-		if( str_ends_with( $path, '.html' ) ) {
-			$current_article = static::load(
-				[
-					'article_localized.URI_fragment' => $path,
-					'AND',
-					'article_localized.locale'       => $locale
-				]
-			);
-		}
-
-		/**
-		 * @var static|null $current_article
-		 */
-		return $current_article;
-	}
-
-	/**
-	 * @param Locale|null $locale
-	 * @return string
-	 */
-	public function getUrl( ?Locale $locale=null ): string
-	{
-		return $this->getLocalized($locale)->getURL();
-	}
-
-	/**
-	 * @param Locale|null $locale
-	 * @return string
-	 */
-	public function getTitle( ?Locale $locale=null ): string
-	{
-		return $this->getLocalized($locale)->getTitle();
-	}
-
-
-	/**
-	 * @param Locale|null $locale
-	 * @return string
-	 */
-	public function getAnnotation( ?Locale $locale=null ): string
-	{
-		return $this->getLocalized($locale)->getAnnotation();
-	}
 	
 	
-	/**
-	 * @param Locale|null $locale
-	 * @return string
-	 */
-	public function getText( ?Locale $locale=null ): string
-	{
-		return $this->getLocalized($locale)->getText();
-	}
-	
-	
-	/**
-	 * @param Locale|null $locale
-	 * @return string
-	 */
-	public function getTitleImage( ?Locale $locale=null ): string
-	{
-		return $this->getLocalized($locale)->getTitleImage();
-	}
-	
 
-	/**
-	 * @return Form
-	 */
 	public function getEditForm(): Form
 	{
 		if( $this->_form_edit === null ) {
@@ -313,18 +157,11 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		return $this->_form_edit;
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function catchEditForm(): bool
 	{
 		return $this->getEditForm()->catch();
 	}
-
-
-	/**
-	 * @return Form
-	 */
+	
 	public function getAddForm(): Form
 	{
 		if( !$this->_form_add ) {
@@ -334,33 +171,23 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 		return $this->_form_add;
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function catchAddForm(): bool
 	{
 		return $this->getAddForm()->catch();
 	}
 
-	/**
-	 *
-	 */
+
 	public function afterUpdate(): void
 	{
 		MVC_Cache::reset();
 	}
 
-	/**
-	 *
-	 */
+
 	public function afterDelete(): void
 	{
 		MVC_Cache::reset();
 	}
 
-	/**
-	 *
-	 */
 	public function afterAdd(): void
 	{
 		MVC_Cache::reset();
@@ -384,5 +211,10 @@ class Article extends DataModel implements Admin_CRUD_Entity_Interface
 	public function getInternalDescription() : string
 	{
 		return $this->internal_description;
+	}
+	
+	public function getTitle(): string
+	{
+		return $this->getInternalName();
 	}
 }

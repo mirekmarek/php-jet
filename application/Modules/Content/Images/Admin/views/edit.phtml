@@ -1,0 +1,80 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Images\Admin;
+
+use Jet\Form;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_dialogNative;
+use JetApplicationModule\Content\Images\Entity\Gallery;
+
+/**
+ * @var Gallery $gallery
+ * @var MVC_View $this
+ * @var Form $edit_form
+ */
+$gallery = $this->getRaw( 'gallery' );
+$edit_form = $this->getRaw( 'edit_form' );
+
+$router = $this->getController()->getControllerRouter();
+
+$delete_image_action = $router->getAction('image_delete');
+?>
+<?php require 'gallery/js.phtml'; ?>
+
+<?php require 'gallery/toolbar.phtml' ?>
+
+<div id="main-col" class="<?=$gallery->getIsHidden() ? '' :'layout'?>">
+	<?php if(!$gallery->getIsHidden()): ?>
+	    <?php require 'gallery/galleries.phtml'; ?>
+	<?php endif; ?>
+	<div style="display: grid;grid-template-columns: 1fr;grid-template-rows: auto 1fr;">
+		<div id="edit_form_area">
+			<?php require 'gallery/edit-form.phtml' ?>
+		</div>
+		<div  id="images">
+			<?php require 'gallery/images.phtml'; ?>
+		</div>
+	</div>
+</div>
+
+<?php
+
+if($delete_image_action->authorize()):
+	$delete_dialog = new UI_dialogNative( 'delete_image_confirm', Tr::_( 'Do you really want to delete those images?' ) );
+
+	echo $delete_dialog->start();
+	?>
+	<div id="image_delete_confirm_area">
+
+	</div>
+	<?php
+	echo $delete_dialog->footer();
+	echo UI::button_delete()->setOnClick( "ImagesHandler.deleteConfirm();" );
+	echo $delete_dialog->end();
+	?>
+
+	<form method="post" action="<?=$delete_image_action->URI()?>" name="post" id="delete_images_form">
+		<input type="hidden" name="image_ids" id="delete_image_ids">
+	</form>
+
+<?php
+endif;
+
+if(!$edit_form->getIsReadonly()):
+?>
+	<form method="post" name="post" id="sort_images_form">
+		<input type="hidden" name="sort_images" id="sort_image_ids">
+	</form>
+	<script>
+		ImagesHandler.initSort();
+	</script>
+<?php
+endif;

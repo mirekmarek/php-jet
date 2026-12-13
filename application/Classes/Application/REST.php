@@ -41,13 +41,10 @@ class Application_REST
 	 */
 	public static function init( MVC_Router $router ): void
 	{
-		/** @phpstan-ignore argument.type */
 		Logger::setLogger( Application_Service_REST::Logger() );
 		
-		/** @phpstan-ignore argument.type */
 		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
 		
-		/** @phpstan-ignore argument.type */
 		Auth::setController( Application_Service_REST::AuthController() );
 		
 		Admin_Form_Field_ImageSelect::register();

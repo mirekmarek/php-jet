@@ -8,10 +8,10 @@
 namespace JetApplicationModule\Content\Articles\Admin;
 
 use Jet\UI;
-use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
+use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
 use JetApplicationModule\Content\Articles\Entity\Article;
 
-class Listing_Column_Title extends Admin_CRUD_Listing_Column_StandardLink
+class Listing_Column_Title extends Admin_CRUD_Listing_Column_SimpleText
 {
 	public const KEY = 'title';
 	protected string $title = 'Title';

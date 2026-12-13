@@ -17,7 +17,6 @@ class SysServices {
 	
 	public static function getManager() : ?Application_Service_General_SysServices
 	{
-		/** @phpstan-ignore return.type */
 		return Application_Service_General::SysServices();
 	}
 	

@@ -40,7 +40,7 @@ class Listing extends DataListing
 				'article.id',
 				'article.internal_name',
 				'article.internal_description',
-				'article.date_time',
+				'article_localized.date_time',
 				'article_localized.title',
 			]
 		);

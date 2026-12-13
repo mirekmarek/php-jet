@@ -8,8 +8,7 @@
 
 namespace JetApplication\Installer;
 
-use Error;
-use Exception;
+
 use Jet\AJAX;
 use Jet\Application_Modules;
 use Jet\DataModel;
@@ -22,6 +21,7 @@ use Jet\Tr;
 use Jet\Translator;
 use Jet\UI_messages;
 use ReflectionClass;
+use Throwable;
 
 
 /**
@@ -137,7 +137,7 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 			$result[$class] = true;
 			try {
 				DataModel_Helper::create( $class );
-			} catch( Error|Exception $e ) {
+			} catch( Throwable $e ) {
 				$result[$class] = $e->getMessage();
 				$OK = false;
 			}
@@ -185,14 +185,13 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 		foreach( $selected_modules as $module_name ) {
 			$result[$module_name] = true;
 			
-			if( $all_modules[$module_name]->isActivated() ) {
+			if( $all_modules[$module_name]->isInstalled() ) {
 				continue;
 			}
 			
 			try {
 				Application_Modules::installModule( $module_name );
-				/** @phpstan-ignore catch.neverThrown */
-			} catch( Error|Exception $e ) {
+			} catch( Throwable $e ) {
 				$result[$module_name] = $e->getMessage();
 				
 				$OK = false;
@@ -204,8 +203,7 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 			
 			try {
 				Application_Modules::activateModule( $module_name );
-				/** @phpstan-ignore catch.neverThrown */
-			} catch( Error|Exception $e ) {
+			} catch( Throwable $e ) {
 				$result[$module_name] = $e->getMessage();
 				$OK = false;
 			}
@@ -255,7 +253,7 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 				}
 			}
 			
-		} catch( Error|Exception $e ) {
+		} catch( Throwable $e ) {
 			$this->error_message = UI_messages::createDanger(
 				Tr::_( 'Something went wrong: %error%', ['error' => $e->getMessage()], Translator::COMMON_DICTIONARY )
 			);

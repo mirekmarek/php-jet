@@ -34,7 +34,6 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 	<?= $form->field( 'internal_name' ) ?>
 	<?= $form->field( 'internal_description' ) ?>
-	<?= $form->field( 'date_time' ) ?>
 
 	<fieldset>
 		<legend><?=Tr::_('Content')?></legend>
@@ -58,6 +57,7 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 				echo $form->field( $prefix . 'is_active' );
 				echo $image_field;
+				echo $form->field( $prefix . 'date_time' );
 				echo $form->field( $prefix . 'title' );
 				echo $form->field( $prefix . 'annotation' );
 				echo $text_field;

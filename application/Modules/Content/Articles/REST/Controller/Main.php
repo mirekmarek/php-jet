@@ -97,7 +97,7 @@ class Controller_Main extends MVC_Controller_REST
 					Article::getList(),
 					[
 						'title'     => 'article_localized.title',
-						'date_time' => 'article.date_time'
+						'date_time' => 'article_localized.date_time'
 					]
 				)
 			)

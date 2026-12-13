@@ -50,12 +50,9 @@ class Application_Admin
 	{
 		static::handleLocaleSwitch( $router );
 		
-		/** @phpstan-ignore argument.type */
 		Logger::setLogger( Application_Service_Admin::Logger() );
-		/** @phpstan-ignore argument.type */
 		Auth::setController( Application_Service_Admin::AuthController() );
 		
-		/** @phpstan-ignore argument.type */
 		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
 		
 		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );

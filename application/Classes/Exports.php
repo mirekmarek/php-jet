@@ -23,7 +23,6 @@ class Exports
 	
 	public static function getManager() : ?Application_Service_General_ExportsManager
 	{
-		/** @phpstan-ignore return.type */
 		return Application_Service_General::Exports();
 	}
 	

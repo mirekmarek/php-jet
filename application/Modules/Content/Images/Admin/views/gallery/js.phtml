@@ -1,0 +1,358 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Images\Admin;
+
+use Jet\MVC_View;
+use JetApplicationModule\Content\Images\Entity\Gallery;
+
+/**
+ * @var Gallery $gallery
+ * @var MVC_View $this
+ */
+$gallery = $this->getRaw( 'gallery' );
+
+$router = $this->getController()->getControllerRouter();
+
+?>
+<style>
+	.layout {
+		display: grid;
+		grid-template-columns: 1fr 3fr;
+		gap:10px
+	}
+
+	#galeries-area {
+	}
+
+	#images {
+		background-color: #f0f0f0;
+		border-radius: 5px;
+		margin: 10px;
+		padding: 10px;
+		overflow: auto;
+	}
+
+	#images .image {
+		width: 200px;
+		float: left;
+		margin: 5px;
+		border: 1px solid #c9c9c9;
+		border-radius: 5px;
+		background-color: #ffffff;
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: 180px 20px 30px auto;
+	}
+
+	#images .image .thumbnail {
+		position: relative;
+		background-position: center center;
+		background-repeat: no-repeat;
+	}
+
+	#images .image .thumbnail input {
+		position: absolute;
+		bottom: 15px;
+		right: 15px;
+	}
+
+	#images .image .file-name {
+		font-size: 12px;
+		padding-left: 8px;
+		padding-right: 8px;
+		line-height: 14px;
+		height: 2.4lh;
+		overflow: hidden;
+		word-wrap: break-word;
+		text-align: center
+	}
+
+	#images .image .actions {
+		justify-content: left;
+		padding: 5px;
+		display: grid;
+		grid-template-columns: auto auto 1fr;
+		gap: 15px;
+		align-items: center
+	}
+
+	#images .image .actions .change-order {
+	}
+
+	#images .image .actions .download {
+	}
+
+	#images .image .actions .delete {
+		padding-right: 5px;
+		text-align: right;
+	}
+
+	#images .image .select-image {
+		text-align: center;
+	}
+
+	#images .image .select-image>button {
+		margin: 10px;
+	}
+
+	#image_delete_confirm_area {
+		height: 60vh;
+		width: 80vw;
+		overflow: auto;
+	}
+
+	.image-delete-thumbnail {
+		width: 200px;
+		height: 200px;
+		float: left;
+		margin: 5px;
+		border: 1px solid #c9c9c9;
+		border-radius: 5px;
+		background-color: #ffffff;
+		background-position: center center;
+		background-repeat: no-repeat;
+	}
+
+	.gallery-toolbar .selection-buttons {
+		justify-content: left;
+		display: grid;
+		gap: 20px;
+		grid-template-columns: 1fr auto;
+	}
+
+	.gallery-toolbar .gallery-buttons {
+		justify-content:left;display: grid;grid-template-columns: auto auto auto 1fr;gap:20px;align-items: center
+	}
+
+	.gallery-toolbar .gallery-buttons .save {
+
+	}
+
+	.gallery-toolbar .gallery-buttons .upload {
+
+	}
+
+	.gallery-toolbar .gallery-buttons .delete_images {
+
+	}
+
+	.gallery-toolbar .gallery-buttons .delete_gallery {
+		text-align: right;
+	}
+
+	#images .image {
+		cursor: grab;
+	}
+
+	#images .image:active {
+		cursor: grabbing;
+	}
+
+</style>
+<script>
+	const ImagesHandler = {
+		uploadImage: function (form_id) {
+			JetAjaxForm.submitMultiUpload(form_id, 'file', {
+				showProgressIndicator: function (form) {
+					Progress.show();
+				},
+
+				hideProgressIndicator: function (form) {
+					Progress.hide();
+				},
+
+				onProgress: function (form, percent) {
+					Progress.setProgressStatus( percent + '%' );
+				},
+
+				onSuccess: function (form, response_data) {
+				},
+
+				onFormError: function (form, response_data) {
+				},
+
+				onAccessDenied: function (form) {
+					alert('Access denied!');
+				},
+
+				onError: function (form) {
+					alert('Unknown error ...');
+				}
+			});
+		},
+
+		getSelectedImage: () => {
+			return Array.from(document.querySelectorAll('#images .select_image_checkbox:checked'))
+				.map((checkbox) => ({
+					id: checkbox.value,
+					thb_url: checkbox.dataset['thburl']
+				}));
+
+		},
+
+		deleteImagesButtonToggle: () => {
+			if(ImagesHandler.getSelectedImage().length) {
+				visibility.show( 'delete_image_button' );
+			} else {
+				visibility.hide( 'delete_image_button' );
+			}
+		},
+
+		deleteImage: ( id, thb_url ) => {
+			ImagesHandler._delete([{
+				id: id,
+				thb_url: thb_url
+			}]);
+		},
+
+		deleteImages: () => {
+			const images = ImagesHandler.getSelectedImage();
+			if(images.length) {
+				ImagesHandler._delete(images);
+			}
+		},
+
+		_delete: ( images ) => {
+
+			let html = '';
+			let image_ids = [];
+			for(let i=0;i<images.length;i++) {
+				let image = images[i];
+				image_ids.push( image['id'] );
+
+				html += '<div class="image-delete-thumbnail" style="background-image: url('+image['thb_url']+');"></div>';
+			}
+
+			document.getElementById('delete_image_ids').value = image_ids.join(',');
+			document.getElementById('image_delete_confirm_area').innerHTML = html;
+			dialog.open('delete_image_confirm');
+		},
+
+		deleteConfirm: async () => {
+
+			JetAjaxForm.submit('delete_images_form', {
+				showProgressIndicator: function (form) {
+					Progress.show();
+				},
+
+				hideProgressIndicator: function (form) {
+					Progress.hide();
+				},
+
+				onSuccess: function (form, response_data) {
+					ImagesHandler.deleteImagesButtonToggle();
+				},
+
+				onFormError: function (form, response_data) {
+					ImagesHandler.deleteImagesButtonToggle();
+				}
+
+			});
+
+			dialog.close('delete_image_confirm');
+
+		},
+
+		initSort: () => {
+			const images = document.getElementById('images');
+			if (!images || !images.querySelector('.image-sort')) {
+				return;
+			}
+
+			let dragged_item = null;
+			let initial_order = [];
+
+			const setupDraggables = () => {
+				images.querySelectorAll(':scope > .image').forEach((card) => {
+					card.draggable = true;
+					card.querySelectorAll('a').forEach((a) => {
+						a.draggable = false;
+					});
+				});
+			};
+
+			setupDraggables();
+
+			const observer = new MutationObserver(setupDraggables);
+			observer.observe(images, { childList: true });
+
+			images.addEventListener('dragstart', (e) => {
+				dragged_item = e.target.closest('#images > .image');
+				if (!dragged_item) {
+					return;
+				}
+
+				initial_order = Array.from(images.querySelectorAll(':scope > .image'));
+
+				e.dataTransfer.effectAllowed = 'move';
+				e.dataTransfer.setData('text/plain', ''); // Nutné pro Firefox
+
+				requestAnimationFrame(() => {
+					dragged_item.style.opacity = '0.4';
+				});
+			});
+
+			images.addEventListener('dragover', (e) => {
+				e.preventDefault();
+				e.dataTransfer.dropEffect = 'move';
+
+				const target_item = e.target.closest('#images > .image');
+				if (!target_item || target_item === dragged_item) {
+					return;
+				}
+
+				const children = Array.from(images.querySelectorAll(':scope > .image'));
+				const dragged_index = children.indexOf(dragged_item);
+				const target_index = children.indexOf(target_item);
+
+				if (dragged_index < target_index) {
+					target_item.after(dragged_item);
+				} else {
+					target_item.before(dragged_item);
+				}
+			});
+
+			images.addEventListener('dragend', () => {
+				if (!dragged_item) {
+					return;
+				}
+
+				dragged_item.style.opacity = '';
+				dragged_item = null;
+
+				const current_order = Array.from(images.querySelectorAll(':scope > .image'));
+				const has_changed = current_order.some((el, index) => el !== initial_order[index]);
+
+				if (has_changed) {
+					let sort_items = Array.from(images.querySelectorAll('#images .image-sort'));
+					let sort_ids = [];
+					sort_items.forEach((item)=>{
+						sort_ids.push( item.dataset['id'] );
+					});
+
+					sort_ids = sort_ids.join(',');
+
+					document.getElementById('sort_image_ids').value = sort_ids;
+
+					JetAjaxForm.submit('sort_images_form', {
+						showProgressIndicator: function (form) {
+							//Progress.show();
+						},
+
+						hideProgressIndicator: function (form) {
+							//Progress.hide();
+						}
+					});
+
+				}
+			});
+		}
+	};
+
+</script>

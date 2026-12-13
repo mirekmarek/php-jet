@@ -1,13 +1,12 @@
 <?php
-use JetApplicationModule\Content\Articles\Entity\Article;
-use JetApplication\Application_Service_Web;
+use JetApplicationModule\Content\Articles\Entity\Article_Localized;
 use Jet\Data_Paginator;
 use Jet\Locale;
 use Jet\MVC_View;
 
 /**
  * @var MVC_View $this
- * @var Article[] $articles_list
+ * @var Article_Localized[] $articles_list
  * @var Data_Paginator $paginator
  */
 $articles_list = $this->getRaw( 'articles_list' );
@@ -16,12 +15,8 @@ $paginator = $this->getRaw( 'paginator' );
 ?>
 
 <?php foreach( $articles_list as $article ):
-	if($article->getTitleImage()) {
-		$thb = Application_Service_Web::ImageManager()?->generateThbURI( $article->getTitleImage(), 100, 100 );
-	} else {
-		$thb = null;
-	}
-	$url = $article->getUrl();
+	$thb = $article->getTitleImg()?->getThumbnail( 100, 100);
+	$url = $article->getURL();
 	?>
 	<div style="display: grid;grid-template-columns: 120px 1fr;align-items: center">
 		<div>

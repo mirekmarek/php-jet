@@ -26,12 +26,12 @@ abstract class Admin_CRUD_Listing_Column_SimpleText extends DataListing_Column
 		
 	}
 	
-	public function getExportHeader(): string
+	public function getExportHeader(): null|string|array
 	{
 		return $this->getTitle();
 	}
 	
-	public function getExportData( mixed $item ): string
+	public function getExportData( mixed $item ): float|int|bool|string|array|object
 	{
 		return $this->getText( $item );
 	}

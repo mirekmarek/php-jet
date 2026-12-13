@@ -30,13 +30,21 @@ class Application_Service_REST
 		return static::$list;
 	}
 	
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_REST_Logger)|null
+	 */
 	public static function Logger() : null|Application_Module|Application_Service_REST_Logger
 	{
+		/** @phpstan-ignore return.type */
 		return static::getList()->get( Application_Service_REST_Logger::class );
 	}
 	
+	/**
+	 * @phpstan-return Application_Module&Application_Service_REST_Auth_Controller
+	 */
 	public static function AuthController() : Application_Module|Application_Service_REST_Auth_Controller
 	{
+		/** @phpstan-ignore return.type */
 		return static::getList()->get( Application_Service_REST_Auth_Controller::class );
 	}
 }

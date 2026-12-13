@@ -52,7 +52,6 @@ class Application_Web
 		
 		
 		Logger::setLoggerProvider( function() : ?Application_Service_Web_Logger {
-			/** @phpstan-ignore return.type */
 			return Application_Service_Web::Logger();
 		} );
 		
@@ -60,7 +59,6 @@ class Application_Web
 		/** @var Application_Service_Web_Auth_Controller $auth_controller */
 		Auth::setController( $auth_controller );
 		
-		/** @phpstan-ignore argument.type */
 		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
 		
 		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );

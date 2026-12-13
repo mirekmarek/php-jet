@@ -9,11 +9,11 @@
 namespace JetApplication;
 
 use Jet\Application_Module;
+use Jet\Application_Service_List;
 use Jet\Locale;
 use Jet\MVC;
 use Jet\MVC_Base_Interface;
 use Jet\SysConf_Path;
-use Jet\Application_Service_List;
 
 class Application_Service_Web
 {
@@ -37,23 +37,30 @@ class Application_Service_Web
 	}
 	
 	
-	public static function ImageManager( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): null|Application_Module|Application_Service_Web_ImageManager
-	{
-		return static::getList( $base, $locale )->get( Application_Service_Web_ImageManager::class );
-	}
-	
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_Web_Logger)|null
+	 */
 	public static function Logger( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): null|Application_Module|Application_Service_Web_Logger
 	{
+		/** @phpstan-ignore return.type */
 		return static::getList( $base, $locale )->get( Application_Service_Web_Logger::class );
 	}
 	
+	/**
+	 * @phpstan-return Application_Module&Application_Service_Web_Auth_Controller
+	 */
 	public static function AuthController( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Module|Application_Service_Web_Auth_Controller
 	{
+		/** @phpstan-ignore return.type */
 		return static::getList( $base, $locale )->get( Application_Service_Web_Auth_Controller::class );
 	}
 	
+	/**
+	 * @phpstan-return Application_Module&Application_Service_Web_Auth_LoginModule
+	 */
 	public static function AuthLoginModule( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Module|Application_Service_Web_Auth_LoginModule
 	{
+		/** @phpstan-ignore return.type */
 		return static::getList( $base, $locale )->get( Application_Service_Web_Auth_LoginModule::class );
 	}
 	

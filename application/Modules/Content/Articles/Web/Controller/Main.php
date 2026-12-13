@@ -8,44 +8,21 @@
 
 namespace JetApplicationModule\Content\Articles\Web;
 
-use Jet\Debug;
-use JetApplicationModule\Content\Articles\Entity\Article;
-
 use Jet\Http_Headers;
 use Jet\MVC_Controller_Default;
 use Jet\MVC;
 use Jet\Data_Paginator;
 use Jet\MVC_Controller_Router;
 use Jet\Navigation_Breadcrumb;
+use JetApplicationModule\Content\Articles\Entity\Article_Localized;
 
-/**
- *
- */
 class Controller_Main extends MVC_Controller_Default
 {
-	/**
-	 * @var ?MVC_Controller_Router
-	 */
 	protected ?MVC_Controller_Router $router = null;
-
-	/**
-	 * @var int
-	 */
 	protected int $public_list_items_per_page = 20;
-
-	/**
-	 * @var int
-	 */
 	protected int $page_no = 1;
+	protected ?Article_Localized $article = null;
 
-	/**
-	 * @var ?Article
-	 */
-	protected ?Article $article = null;
-
-	/**
-	 * @return MVC_Controller_Router
-	 */
 	public function getControllerRouter(): MVC_Controller_Router
 	{
 		if( !$this->router ) {
@@ -75,7 +52,7 @@ class Controller_Main extends MVC_Controller_Default
 						return false;
 					}
 
-					$current_article = Article::resolveArticleByURL( $path, MVC::getLocale() );
+					$current_article = Article_Localized::resolveArticleByURL( $path, MVC::getLocale() );
 
 					if( !$current_article ) {
 						return false;
@@ -83,7 +60,7 @@ class Controller_Main extends MVC_Controller_Default
 					$this->article = $current_article;
 					MVC::getRouter()->setUsedUrlPath( $path );
 
-					MVC::getPage()->setCacheContext($current_article->getId());
+					MVC::getPage()->setCacheContext($current_article->getArticleId());
 
 					return true;
 
@@ -93,10 +70,6 @@ class Controller_Main extends MVC_Controller_Default
 		return $this->router;
 	}
 
-
-	/**
-	 *
-	 */
 	public function list_Action(): void
 	{
 		$page_no = $this->page_no;
@@ -109,11 +82,11 @@ class Controller_Main extends MVC_Controller_Default
 			}
 		);
 		
-		Debug::varDump( $paginator, 'Paginator 1' );
-		Debug::varDump( $page_no, 'Page NO' );
+		//Debug::varDump( $paginator, 'Paginator 1' );
+		//Debug::varDump( $page_no, 'Page NO' );
 
 		/** @phpstan-ignore argument.type */
-		$paginator->setDataSource( Article::getListForCurrentLocale() );
+		$paginator->setDataSource( Article_Localized::getListForCurrentLocale() );
 
 
 		if( !$paginator->getCurrentPageNoIsInRange() ) {
@@ -145,9 +118,6 @@ class Controller_Main extends MVC_Controller_Default
 		*/
 	}
 
-	/**
-	 *
-	 */
 	public function detail_Action(): void
 	{
 		$article = $this->article;

@@ -37,7 +37,6 @@ class Application_Exports
 		
 		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
 		
-		/** @phpstan-ignore argument.type */
 		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
 		
 		Exports::getManager()?->handleExports();
