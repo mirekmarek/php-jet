@@ -165,11 +165,15 @@ class Main extends Application_Service_General_OAuth_Manager
 		}
 	}
 	
+	protected bool $button_css_included = false;
+	
 	public function renderLoginButton( OAuth_BackendModule $module ) : string
 	{
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
 		
 		$view->setVar('module', $module);
+		
+		$this->requireModuleCSS('buttons.css');
 		
 		return $view->render('button');
 	}

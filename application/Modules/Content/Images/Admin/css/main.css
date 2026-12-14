@@ -1,0 +1,132 @@
+.layout {
+	display: grid;
+	grid-template-columns: 1fr 3fr;
+	gap:10px
+}
+
+#galeries-area {
+}
+
+#images {
+	background-color: #f0f0f0;
+	border-radius: 5px;
+	margin: 10px;
+	padding: 10px;
+	overflow: auto;
+}
+
+#images .image {
+	width: 200px;
+	float: left;
+	margin: 5px;
+	border: 1px solid #c9c9c9;
+	border-radius: 5px;
+	background-color: #ffffff;
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 180px 20px 30px auto;
+}
+
+#images .image .thumbnail {
+	position: relative;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+#images .image .thumbnail input {
+	position: absolute;
+	bottom: 15px;
+	right: 15px;
+}
+
+#images .image .file-name {
+	font-size: 12px;
+	padding-left: 8px;
+	padding-right: 8px;
+	line-height: 14px;
+	height: 2.4lh;
+	overflow: hidden;
+	word-wrap: break-word;
+	text-align: center
+}
+
+#images .image .actions {
+	justify-content: left;
+	padding: 5px;
+	display: grid;
+	grid-template-columns: auto auto 1fr;
+	gap: 15px;
+	align-items: center
+}
+
+#images .image .actions .change-order {
+}
+
+#images .image .actions .download {
+}
+
+#images .image .actions .delete {
+	padding-right: 5px;
+	text-align: right;
+}
+
+#images .image .select-image {
+	text-align: center;
+}
+
+#images .image .select-image>button {
+	margin: 10px;
+}
+
+#image_delete_confirm_area {
+	height: 60vh;
+	width: 80vw;
+	overflow: auto;
+}
+
+.image-delete-thumbnail {
+	width: 200px;
+	height: 200px;
+	float: left;
+	margin: 5px;
+	border: 1px solid #c9c9c9;
+	border-radius: 5px;
+	background-color: #ffffff;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+.gallery-toolbar .selection-buttons {
+	justify-content: left;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: 1fr auto;
+}
+
+.gallery-toolbar .gallery-buttons {
+	justify-content:left;display: grid;grid-template-columns: auto auto auto 1fr;gap:20px;align-items: center
+}
+
+.gallery-toolbar .gallery-buttons .save {
+
+}
+
+.gallery-toolbar .gallery-buttons .upload {
+
+}
+
+.gallery-toolbar .gallery-buttons .delete_images {
+
+}
+
+.gallery-toolbar .gallery-buttons .delete_gallery {
+	text-align: right;
+}
+
+#images .image {
+	cursor: grab;
+}
+
+#images .image:active {
+	cursor: grabbing;
+}

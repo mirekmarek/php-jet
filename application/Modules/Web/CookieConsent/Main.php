@@ -164,6 +164,9 @@ class Main extends Application_Service_Web_CookieConsent
 			return '';
 		}
 		
+		$this->requireModuleCSS('main.css');
+		$this->requireModuleJavascript('main.js');
+		
 		return Tr::setCurrentDictionaryTemporary( $this->module_manifest->getName(), function() {
 			$GET = Http_Request::GET();
 			if(($action=$GET->getString('cookie_consent'))) {

@@ -27,8 +27,6 @@ $router = $this->getController()->getControllerRouter();
 
 $delete_file_action = $router->getAction('file_delete');
 ?>
-<?php require 'directory/js.phtml'; ?>
-
 <?php require 'directory/toolbar.phtml' ?>
 
 <div id="main-col" class="<?=$directory->getIsHidden() ? '' :'layout'?>">

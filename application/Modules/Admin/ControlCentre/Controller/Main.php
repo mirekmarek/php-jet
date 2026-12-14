@@ -24,6 +24,8 @@ class Controller_Main extends MVC_Controller_Default
 	 */
 	public function default_Action() : void
 	{
+		$this->module->requireModuleCSS('main.css');
+		
 		$modules = Admin_ControlCentre::getModuleList();
 
 		$GET = Http_Request::GET();

@@ -52,7 +52,7 @@ $id = '__message__' . md5( $m->getMessage() . microtime( true ) );
 		<?= $m->getMessage() ?>
 	</div>
 <?php if( $m->getIsCloseable() && $m->getClass() == UI_messages::C_SUCCESS ): ?>
-	<script type="text/javascript">
+	<script>
 		setTimeout(function () {
 			effects.fadeOut('<?=$id?>');
 		}, 3000);

@@ -143,6 +143,9 @@ class Controller_Main extends MVC_Controller_Default
 
 		$this->view->setVar( 'search_form', $search_form );
 		$this->view->setVar( 'search', $search );
+		
+		$this->module->requireModuleJavascript('main.js');
+		$this->module->requireModuleCSS('main.css');
 
 		return $search;
 	}

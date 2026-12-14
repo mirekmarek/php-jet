@@ -1,0 +1,57 @@
+#cookie_consent_main_container {
+	position: fixed;
+	bottom: 0px;
+	left: 0px;
+	width: 100%;
+	padding-left: 10%;
+	padding-right: 10%
+}
+
+#cookie_consent_sub_container {
+	width: 100%;
+	padding: 10px;
+	background-color: #ffffff;
+	border: 1px solid #c9c9c9;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.cookie_group_title {
+	font-weight: bolder;
+}
+
+.cookie_group_container {
+	display: grid;
+	grid-template-columns: 20px 1fr 80px;
+	align-items: center;
+	border-bottom: 1px solid #dcdcdc;
+	margin: 10px;
+}
+
+.cookie_switcher_container {
+	position: relative;
+	width: 53px;
+	height: 30px;
+	border: 1px solid #dedede;
+	border-radius: 30px;
+	margin: 10px;
+}
+
+.cookie_switcher_checked {
+	background-color: #00cf4b;
+}
+
+.cookie_switcher_checked .cookie_switcher_button {
+	left: 3px;
+
+}
+
+.cookie_switcher_button {
+	position: absolute;
+	top: 2px;
+	left: 24px;
+	width: 24px;
+	height: 24px;
+	background-color: #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}

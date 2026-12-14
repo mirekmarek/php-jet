@@ -1,0 +1,13 @@
+#columns_selected .display_column_item {
+	cursor: grab;
+	user-select: none;
+	transition: opacity 0.15s ease, transform 0.15s ease;
+}
+#columns_selected .display_column_item:active {
+	cursor: grabbing;
+}
+#columns_selected .display_column_item.dragging {
+	opacity: 0.4;
+	background-color: #f8f9fa;
+	border-style: dashed;
+}

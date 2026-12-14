@@ -39,6 +39,14 @@ class Main extends Application_Service_Admin_DataListingUI
 	
 	public function render(): string
 	{
+		$this->requireModuleCSS('listing.css');
+		$this->requireModuleCSS('grid-schema.css');
+		
+		$this->requireModuleJavascript('list.js');
+		$this->requireModuleJavascript('filter.js');
+		$this->requireModuleJavascript('grid-schema.js');
+		$this->requireModuleJavascript('operations.js');
+		
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
 		$view->setVar( 'ui_module', $this );
 		$view->setVar( 'listing', $this->listing );

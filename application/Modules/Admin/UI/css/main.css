@@ -215,3 +215,30 @@ fieldset legend {
 	grid-template-columns: auto 0.9fr;
 	gap: 20px;
 }
+
+#__progress__ {
+	opacity: 0.8;
+	background-color: #ffffff;
+	border: none;
+	border-radius: 3px;
+	padding: 0px;
+}
+
+#__progress__:focus {
+	outline: 1px solid #626262;
+	outline-offset: 2px;
+}
+
+#__progress__ .loading {
+	width: 30vw;
+	height: 30vh;
+	opacity: 1;
+	padding: 20%;
+	color: #000000;
+	font-size: 18px;
+	text-align: center;
+}
+
+#__progress_prc__ {
+	padding: 10px;
+}

@@ -29,3 +29,5 @@ application/dictionaries/**/*.php
 /application/bases/rest/pages/
 /application/bases/services/pages/
 /application/bases/web/pages/
+/js/modules/
+/css/modules/

@@ -163,6 +163,8 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 	
 	public function renderMainElements() : string
 	{
+		$this->requireModuleJavascript('main.js');
+		$this->requireModuleCSS('main.css');
 		
 		return Tr::setCurrentDictionaryTemporary(
 			dictionary: $this->module_manifest->getName(),
@@ -218,6 +220,8 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 				$selected_locale = new Locale($selected_locale);
 			}
 		}
+		
+		$this->requireModuleJavascript('localized-block.js');
 		
 		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
 		$view->setVar('locales', $locales);
