@@ -13,7 +13,7 @@ use Jet\Factory_MVC;
 use Jet\Form_Field;
 use Jet\Translator;
 use JetApplication\Application_Service_Admin_ImageManager;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 /**
  *
@@ -48,7 +48,7 @@ class Main extends Application_Module implements Application_Service_Admin_Image
 	}
 	
 	public function renderSelectImageWidget(
-		Admin_CRUD_Entity_Interface $context_object,
+		Entity_Interface $context_object,
 		string $context_specification,
 		Form_Field $form_field
 	) : string

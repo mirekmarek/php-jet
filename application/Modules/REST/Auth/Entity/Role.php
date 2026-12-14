@@ -23,7 +23,7 @@ use Jet\Locale;
 use Jet\Tr;
 use Jet\Form;
 use Jet\Auth_AvailablePrivilegeProvider;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 /**
  *
@@ -33,7 +33,7 @@ use JetApplication\Admin_CRUD_Entity_Interface;
 	id_controller_class: DataModel_IDController_Passive::class,
 	database_table_name: 'roles_rest_clients'
 )]
-class Role extends DataModel implements Auth_Role_Interface, Admin_CRUD_Entity_Interface
+class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 {
 	public const PRIVILEGE_MODULE_ACTION = 'module_action';
 

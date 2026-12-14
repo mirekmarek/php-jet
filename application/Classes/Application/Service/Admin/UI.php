@@ -22,10 +22,24 @@ use Closure;
 )]
 interface Application_Service_Admin_UI
 {
+	public function initUI() : void;
+	
+	public function handleLocaleSwitch(): void;
+	
 	public function renderMainElements() : string;
 	
+	public function renderMainNavigation() : string;
+	
+	public function renderMainMenu() : string;
+	
+	public function renderSelectLocale() : string;
+	
+	public function renderBreadcrumbNavigation() : string;
+	
+	public function renderMessages() : string;
+	
 	public function renderDeleteConfirmation(
-		Admin_CRUD_Entity_Interface $item,
+		Entity_Interface $item,
 		?Application_Service_Admin_DataListingUI $listing_ui=null
 	) : string;
 	
@@ -44,5 +58,7 @@ interface Application_Service_Admin_UI
 		Closure $localized_data_renderer,
 		?Locale $selected_locale=null
 	) : string;
+	
+	public function renderLocalizedPreviewIcon( Entity_IsLocalized_Interface $item ) : string;
 	
 }

@@ -9,8 +9,6 @@
 namespace JetApplication;
 
 use Jet\EMail_Template;
-use Jet\Http_Headers;
-use Jet\Http_Request;
 use Jet\Locale;
 use Jet\Logger;
 use Jet\MVC;
@@ -19,8 +17,6 @@ use Jet\MVC_Page_Interface;
 use Jet\MVC_Router;
 use Jet\Auth;
 use Jet\SysConf_Jet_ErrorPages;
-use Jet\SysConf_Jet_Form;
-use Jet\SysConf_Jet_UI;
 use Jet\Tr;
 
 /**
@@ -37,34 +33,9 @@ class Application_Admin
 	{
 		return MVC::getBase( static::getBaseId() );
 	}
-
-	public static function getHomePage(): MVC_Page_Interface
-	{
-		return MVC::getHomePage(
-			locale: Application_Admin::getBase()->getDefaultLocale(),
-			base_id: Application_Admin::getBaseId(),
-		);
-	}
-	
-	public static function init( MVC_Router $router ): void
-	{
-		static::handleLocaleSwitch( $router );
-		
-		Logger::setLogger( Application_Service_Admin::Logger() );
-		Auth::setController( Application_Service_Admin::AuthController() );
-		
-		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
-		
-		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );
-		SysConf_Jet_Form::setDefaultViewsDir( $router->getBase()->getViewsPath() . 'form/' );
-		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
-		
-		Admin_Form_Field_ImageSelect::register();
-		Admin_Form_Field_WYSIWYG::register();
-	}
 	
 	/**
-	 * @return Locale[]
+	 * @return array<string,Locale>
 	 */
 	public static function getAvlLovales() : array
 	{
@@ -82,55 +53,29 @@ class Application_Admin
 		return $avl;
 	}
 	
-	protected static function handleLocaleSwitch( MVC_Router $router ): void
+	public static function setCurrentLocale( Locale $selected_locale ) : void
 	{
-		$base = static::getBase();
-		$avl_locales = static::getAvlLovales();
-		$default_locale = array_values(static::getAvlLovales())[0];
-		
-		$cookie_name = 'adm_locale';
-		
-		$setCookie = function( Locale $locale ) use ($cookie_name, $base) : void {
-			$URL = 'https://'.$base->getLocalizedData( $base->getDefaultLocale() )->getDefaultURL();
-			
-			$URL = parse_url( $URL );
-			
-			setcookie(
-				name: $cookie_name,
-				value: $locale->toString(),
-				expires_or_options: time()+(86400*365*10),
-				path: '/', //$URL['path'],
-				domain: ($URL['host']??'')
-			);
-			$_COOKIE[$cookie_name] = $locale->toString();
-		};
-		
-		
-		
-		if(
-			!isset($_COOKIE[$cookie_name]) ||
-			!isset($avl_locales[$_COOKIE[$cookie_name]])
-		) {
-			
-			$setCookie( $default_locale );
-		}
-		
-		$GET = Http_Request::GET();
-		if( $GET->exists( 'set_locale' ) ) {
-			$selected_locale = $GET->getString('set_locale', default_value:  $default_locale->toString(), valid_values: array_keys($avl_locales));
-			$selected_locale = new Locale( $selected_locale );
-			
-			$setCookie( $selected_locale );
-			
-			Http_Headers::reload( unset_GET_params: ['set_locale'] );
-		}
-		
-		$selected_locale_str = $_COOKIE[$cookie_name];
-		$selected_locale = new Locale($selected_locale_str);
-		
 		Locale::setCurrentLocale( $selected_locale );
 		Tr::setCurrentLocale( $selected_locale );
-		//$router->setLocale( $selected_locale );
+	}
+	
+	public static function getHomePage(): MVC_Page_Interface
+	{
+		return MVC::getHomePage(
+			locale: Application_Admin::getBase()->getDefaultLocale(),
+			base_id: Application_Admin::getBaseId(),
+		);
+	}
+	
+	public static function init( MVC_Router $router ): void
+	{
+		Logger::setLogger( Application_Service_Admin::Logger() );
+		Auth::setController( Application_Service_Admin::AuthController() );
+		
+		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
+		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
+		
+		Application_Service_Admin::UI()->initUI();
 	}
 	
 	

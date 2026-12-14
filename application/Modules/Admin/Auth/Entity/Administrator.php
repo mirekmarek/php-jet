@@ -18,7 +18,7 @@ use Jet\Form_Field;
 use Jet\Form_Field_Password;
 use Jet\Data_DateTime;
 use Jet\Locale;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 use JetApplication\Application_Admin;
 use JetApplication\Auth_Administrator;
 
@@ -31,7 +31,7 @@ use JetApplication\Auth_Administrator;
 	id_controller_class: DataModel_IDController_AutoIncrement::class,
 	id_controller_options: ['id_property_name' => 'id']
 )]
-class Administrator extends DataModel implements Auth_Administrator, Admin_CRUD_Entity_Interface
+class Administrator extends DataModel implements Auth_Administrator, Entity_Interface
 {
 
 	/**

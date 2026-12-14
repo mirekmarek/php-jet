@@ -60,7 +60,7 @@ class Controller_Main extends MVC_Controller_Default
 					$this->article = $current_article;
 					MVC::getRouter()->setUsedUrlPath( $path );
 
-					MVC::getPage()->setCacheContext($current_article->getArticleId());
+					MVC::getPage()->setCacheContext($current_article->getMasterEntityId());
 
 					return true;
 

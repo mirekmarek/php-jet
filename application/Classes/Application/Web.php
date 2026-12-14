@@ -61,8 +61,6 @@ class Application_Web
 		
 		EMail_Template::setService( Application_Service_General::EMailTemplateService() );
 		
-		SysConf_Jet_UI::setViewsDir( $router->getBase()->getViewsPath() . 'ui/' );
-		SysConf_Jet_Form::setDefaultViewsDir( $router->getBase()->getViewsPath() . 'form/' );
 		SysConf_Jet_ErrorPages::setErrorPagesDir( $router->getBase()->getPagesDataPath( $router->getLocale() ) );
 		
 		if($router->tryDirectFiles()) {
@@ -70,6 +68,8 @@ class Application_Web
 		}
 		
 		$auth_controller->handleOAuth();
+		
+		Application_Service_Web::UI( $router->getBase(), $router->getLocale() )->initUI();
 		
 	}
 

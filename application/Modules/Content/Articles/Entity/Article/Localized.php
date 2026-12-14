@@ -11,20 +11,24 @@ namespace JetApplicationModule\Content\Articles\Entity;
 use Jet\Data_DateTime;
 use Jet\DataModel;
 use Jet\DataModel_Definition;
-use Jet\DataModel_Fetch_Instances;
 use Jet\DataModel_Related_1toN;
 use Jet\DataModel_IDController_Passive;
 
 use Jet\Form_Definition;
 
 use Jet\Locale;
-use Jet\MVC;
-use Jet\Data_Text;
 use Jet\Form_Field;
+use Jet\MVC;
 use JetApplication\Admin_Form_Field_ImageSelect;
 use JetApplication\Admin_Form_Field_WYSIWYG;
 use JetApplication\Application_Service_General;
 use JetApplication\Application_Service_General_ImageManager_Image;
+use JetApplication\Application_Web;
+use JetApplication\Entity_Definition;
+use JetApplication\Entity_HasURL_Interface;
+use JetApplication\Entity_HasURL_Trait;
+use JetApplication\Entity_IsLocalized_Item_Interface;
+use JetApplication\Entity_IsLocalized_Item_Trait;
 
 
 #[DataModel_Definition(
@@ -33,24 +37,15 @@ use JetApplication\Application_Service_General_ImageManager_Image;
 	id_controller_class: DataModel_IDController_Passive::class,
 	parent_model_class: Article::class
 )]
-class Article_Localized extends DataModel_Related_1toN
+#[Entity_Definition(
+	URI_fragment_suffix: '.html'
+)]
+class Article_Localized extends DataModel_Related_1toN implements
+	Entity_IsLocalized_Item_Interface,
+	Entity_HasURL_Interface
 {
-	protected Article $_article;
-	
-	#[DataModel_Definition(
-		type: DataModel::TYPE_ID,
-		is_id: true,
-		related_to: 'main.id',
-		do_not_export: true
-	)]
-	protected string|null $article_id = '';
-	
-	#[DataModel_Definition(
-		type: DataModel::TYPE_LOCALE,
-		is_id: true,
-		do_not_export: true
-	)]
-	protected Locale|null $locale;
+	use Entity_IsLocalized_Item_Trait;
+	use Entity_HasURL_Trait;
 	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_BOOL,
@@ -74,13 +69,6 @@ class Article_Localized extends DataModel_Related_1toN
 	)]
 	protected ?Data_DateTime $date_time = null;
 	
-	
-	#[DataModel_Definition(
-		type: DataModel::TYPE_STRING,
-		max_len: 255,
-		is_key: true
-	)]
-	protected string $URI_fragment = '';
 	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
@@ -130,56 +118,6 @@ class Article_Localized extends DataModel_Related_1toN
 	)]
 	protected string $title_image = '';
 
-	/**
-	 *
-	 * @param string|null $article_id
-	 * @param Locale|null $locale
-	 */
-	public function __construct( ?string $article_id = null, ?Locale $locale = null )
-	{
-		parent::__construct();
-		$this->article_id = $article_id;
-		$this->locale = $locale;
-	}
-
-	public function getArticle(): Article
-	{
-		return $this->_article;
-	}
-
-	public function setArticle( Article $article ): void
-	{
-		$this->_article = $article;
-	}
-
-
-	public function getArrayKeyValue(): string
-	{
-		return $this->locale->toString();
-	}
-
-	public function getArticleId(): string
-	{
-		return $this->article_id;
-	}
-
-	public function setArticleId( string $article_id ): void
-	{
-		$this->article_id = $article_id;
-	}
-	
-	public function getLocale(): Locale
-	{
-		return $this->locale;
-	}
-
-	public function setLocale( Locale|string $locale ): void
-	{
-		if( !($locale instanceof Locale) ) {
-			$locale = new Locale( $locale );
-		}
-		$this->locale = $locale;
-	}
 	
 	public function getIsActive(): bool
 	{
@@ -203,15 +141,6 @@ class Article_Localized extends DataModel_Related_1toN
 	}
 	
 	
-	public function getURL(): string
-	{
-		return MVC::getPage()->getURL( [$this->getURIFragment()], [] );
-	}
-
-	public function getURIFragment(): string
-	{
-		return $this->URI_fragment;
-	}
 
 	public function getTitle(): string
 	{
@@ -221,94 +150,29 @@ class Article_Localized extends DataModel_Related_1toN
 	public function setTitle( string $title ): void
 	{
 		$this->title = $title;
-
-		$article_i = $this;
-
-		$check_callback = function( $URI_fragment ) use ( $article_i ) {
-			return $article_i->getUriFragmentExists( $URI_fragment );
-		};
-
-		$this->URI_fragment = $this->generateUrlFragment( $this->title, $check_callback, '.html' );
+		
+		$this->URI_fragment = $this->generateUrlFragment( $this->title );
 	}
-
-	public function getUriFragmentExists( string $URI_fragment ): bool
+	
+	
+	public function generateUrlFragmentExistsChecker( string $URI_fragment ) : bool
 	{
 		$q = [
 			'URI_fragment' => $URI_fragment,
 			'AND',
 			'locale'       => $this->locale,
 		];
-
+		
 		if( !$this->getIsNew() ) {
 			$q[] = 'AND';
-			$q['article_id!='] = $this->article_id;
+			$q['master_entity_id!='] = $this->master_entity_id;
 		}
-
+		
 		return (bool)static::getBackendInstance()->getCount( static::createQuery( $q ) );
 	}
 	
-	public function generateUrlFragment( string $URI_fragment,
-	                                     callable $exists_checker,
-	                                     string $suffix = '',
-	                                     bool $remove_accents = true ): string
-	{
-
-		if( $remove_accents ) {
-			$URI_fragment = Data_Text::removeAccents( $URI_fragment );
-		}
-
-		$URI_fragment = str_replace( ' ', '-', $URI_fragment );
-		$URI_fragment = preg_replace( '~([-]{2,})~', '-', $URI_fragment );
-
-		$replace = [
-			'!',
-			'@',
-			'#',
-			'$',
-			'%',
-			'^',
-			'&',
-			'*',
-			'(',
-			')',
-			'+',
-			'=',
-			'.',
-			'\'',
-			'"',
-			'/',
-			'<',
-			'>',
-			';',
-			'?',
-			'{',
-			'}',
-			'[',
-			']',
-			'|',
-		];
-		$URI_fragment = str_replace( $replace, '', $URI_fragment );
-
-		$URI_fragment = rawurlencode( $URI_fragment );
-
-		$max_suffix_no = 9999;
-
-		if( $exists_checker( $URI_fragment . $suffix ) ) {
-			$_id = substr( $URI_fragment, 0, 255 - strlen( (string)$max_suffix_no ) );
-
-			for( $c = 1; $c <= $max_suffix_no; $c++ ) {
-				$URI_fragment = $_id . $c;
-
-				if( !$exists_checker( $URI_fragment . $suffix ) ) {
-					break;
-				}
-			}
-		}
-
-
-		return $URI_fragment . $suffix;
-	}
-
+	
+	
 	public function getAnnotation(): string
 	{
 		return $this->annotation;
@@ -348,47 +212,25 @@ class Article_Localized extends DataModel_Related_1toN
 		return Application_Service_General::ImageManager()?->getImage( $this->title_image )??null;
 	}
 	
-	/**
-	 * @return array<static>|DataModel_Fetch_Instances
-	 */
-	public static function getListForCurrentLocale(): array|DataModel_Fetch_Instances
+	public function getURL(): string
 	{
-		$list = static::fetchInstances(
-			[
-				'locale' => MVC::getLocale(),
-				'AND',
-				'is_active' => true
-			]
-		);
-		$list->getQuery()->setOrderBy( '-date_time' );
-		
-		return $list;
-	}
-	
-	/**
-	 * @param Locale $locale
-	 * @return array<static>|DataModel_Fetch_Instances
-	 */
-	public static function getListForLocale( Locale $locale ): array|DataModel_Fetch_Instances
-	{
-		$list = static::fetchInstances(
-			[
-				'locale' => $locale,
-			]
+		$base_page = MVC::getPage(
+			page_id: 'articles',
+			locale: $this->getLocale(),
+			base_id: Application_Web::getBaseId()
 		);
 		
-		$list->getQuery()->setOrderBy( '-date_time' );
-		
-		return $list;
+		return $base_page->getURL( [$this->getURIFragment()], [] );
 	}
-	
-	
+
 	
 	public static function resolveArticleByURL( string $path, Locale $locale ): static|null
 	{
+		$suffix = static::getURIFragmentSuffix();
+		
 		$current_article = null;
-		if( str_ends_with( $path, '.html' ) ) {
-			$current_article = Article_Localized::load(
+		if( str_ends_with( $path, $suffix ) ) {
+			$current_article = static::load(
 				[
 					'URI_fragment' => $path,
 					'AND',

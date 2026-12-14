@@ -13,7 +13,7 @@ use Jet\Factory_MVC;
 use Jet\Form_Field;
 use Jet\Translator;
 use JetApplication\Application_Service_Admin_FileManager;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 /**
  *
@@ -45,7 +45,7 @@ class Main extends Application_Module implements Application_Service_Admin_FileM
 	}
 	
 	public function renderSelectFileWidget(
-		Admin_CRUD_Entity_Interface $context_object,
+		Entity_Interface $context_object,
 		string $context_specification,
 		Form_Field $form_field
 	) : string

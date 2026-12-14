@@ -28,6 +28,10 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 <div class="toolbar" id="main-toolbar">
 	<?= Application_Service_Admin::UI()->renderEditToolber( $this ); ?>
+
+	<?php if(!$item->getIsNew()):
+		echo Application_Service_Admin::UI()->renderLocalizedPreviewIcon( $item );
+	endif; ?>
 </div>
 
 <div id="main-col">

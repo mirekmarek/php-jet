@@ -1,0 +1,63 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Admin\UI;
+
+use Jet\MVC_View;
+use Jet\UI;
+use JetApplication\Entity_HasURL_Interface;
+use JetApplication\Entity_IsLocalized_Interface;
+
+/**
+ * @var MVC_View $this
+ * @var Entity_IsLocalized_Interface $item
+ */
+
+$item = $this->getRaw('item');
+
+$URLs = [];
+$locales = [];
+
+foreach( $item::getLocales() as $locale ) {
+	$locales[$locale->toString()] = $locale;
+	$sd = $item->getLocalized( $locale );
+	if($sd instanceof Entity_HasURL_Interface) {
+		$URLs[$locale->toString()] = $sd->getURL();
+	}
+}
+
+if(!$URLs) {
+	return;
+}
+
+
+if(count($URLs)>1):
+	?>
+	
+	<div class="dropdown">
+		<button class="btn btn-info dropdown-toggle" type="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			<?=UI::icon('eye');?>
+		</button>
+		<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+			<?php foreach( $locales as $locale_str=>$locale ): ?>
+				<a class="dropdown-item" href="<?=$URLs[$locale_str]?>" target="_blank" style="display: flex;align-items: center;gap: 10px">
+					<?=UI::icon('arrow-up-right-from-square')->addCustomCssStyle('opacity:0.5');?>
+					<span><?=UI::flag( $locale ).' '.$locale->getName()?></span>
+				</a>
+			<?php endforeach; ?>
+		</div>
+	</div>
+<?php
+else:
+	foreach( $URLs as $eshop_key=>$URL ):
+		?>
+		<a href="<?=$URL?>" target="_blank" class="btn btn-info"><?=UI::icon('eye');?></a>
+	<?php
+	endforeach;
+endif;
+?>

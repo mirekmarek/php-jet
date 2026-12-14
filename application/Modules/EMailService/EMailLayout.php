@@ -15,7 +15,7 @@ use Jet\EMail_Template_Layout_Interface;
 use Jet\Form;
 use Jet\Form_Field;
 use Jet\Form_Definition;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 use JetApplication\Admin_Form_Field_WYSIWYG;
 
 #[DataModel_Definition(
@@ -26,7 +26,7 @@ use JetApplication\Admin_Form_Field_WYSIWYG;
 		'id_property_name' => 'id'
 	]
 )]
-class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, Admin_CRUD_Entity_Interface
+class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, Entity_Interface
 {
 	protected ?Form $_form_edit = null;
 	protected ?Form $_form_add = null;

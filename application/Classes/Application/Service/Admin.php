@@ -86,6 +86,9 @@ class Application_Service_Admin
 	}
 	
 	
+	/**
+	 * @phpstan-return Application_Module&Application_Service_Admin_DataListingUI
+	 */
 	public static function DataListingUI() : Application_Service_Admin_DataListingUI
 	{
 		/** @noinspection PhpIncompatibleReturnTypeInspection */

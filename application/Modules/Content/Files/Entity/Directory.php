@@ -8,7 +8,7 @@
 
 namespace JetApplicationModule\Content\Files\Entity;
 
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 use Jet\DataModel;
 use Jet\DataModel_Definition;
@@ -55,7 +55,7 @@ use Jet\Exception;
 		'join_type' => DataModel_Query::JOIN_TYPE_LEFT_OUTER_JOIN
 	]
 )]
-class Directory extends DataModel implements Admin_CRUD_Entity_Interface
+class Directory extends DataModel implements Entity_Interface
 {
 	protected ?Form $_form_add = null;
 	protected ?Form $_form_edit = null;

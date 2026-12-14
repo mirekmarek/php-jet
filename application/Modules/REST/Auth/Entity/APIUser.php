@@ -18,7 +18,7 @@ use Jet\Form_Field;
 use Jet\Data_DateTime;
 use Jet\Form_Field_Password;
 use Jet\Locale;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 use JetApplication\Application_REST;
 use JetApplication\Auth_APIUser;
 
@@ -31,7 +31,7 @@ use JetApplication\Auth_APIUser;
 	id_controller_class: DataModel_IDController_AutoIncrement::class,
 	id_controller_options: ['id_property_name' => 'id']
 )]
-class APIUser extends DataModel implements Auth_APIUser, Admin_CRUD_Entity_Interface
+class APIUser extends DataModel implements Auth_APIUser, Entity_Interface
 {
 
 	/**

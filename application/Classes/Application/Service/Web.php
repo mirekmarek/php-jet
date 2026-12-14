@@ -82,4 +82,16 @@ class Application_Service_Web
 		return $s;
 	}
 	
+	/**
+	 * @phpstan-return Application_Module&Application_Service_Web_UI
+	 */
+	public static function UI( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Service_Web_UI
+	{
+		/**
+		 * @var Application_Module&Application_Service_Web_UI $s
+		 */
+		$s = static::getList( $base, $locale )->get( Application_Service_Web_UI::class );
+		return $s;
+	}
+	
 }

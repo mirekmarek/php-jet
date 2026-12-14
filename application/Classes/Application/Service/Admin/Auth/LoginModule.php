@@ -20,4 +20,6 @@ use Jet\Application_Service_MetaInfo;
 abstract class Application_Service_Admin_Auth_LoginModule extends Application_Module
 {
 	abstract public function handleLogin( Application_Service_Admin_Auth_Controller $auth_controller ): void;
+	
+	abstract public function renderCurrentUserBar() : string;
 }

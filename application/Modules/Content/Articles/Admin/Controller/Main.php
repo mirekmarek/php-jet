@@ -10,7 +10,7 @@ namespace JetApplicationModule\Content\Articles\Admin;
 
 use Jet\DataListing;
 use JetApplication\Admin_CRUD_Controller;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 use JetApplicationModule\Content\Articles\Entity\Article;
 use Jet\Data_DateTime;
@@ -40,7 +40,7 @@ class Controller_Main extends Admin_CRUD_Controller
 		return new Listing();
 	}
 	
-	protected function newItemFactory(): Admin_CRUD_Entity_Interface
+	protected function newItemFactory(): Entity_Interface
 	{
 		$new_item = new Article();
 		$new_item->initLocalized();
@@ -52,7 +52,7 @@ class Controller_Main extends Admin_CRUD_Controller
 		return $new_item;
 	}
 	
-	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
+	protected function itemGetter( int|string $id ): ?Entity_Interface
 	{
 		return Article::get( (string)$id );
 	}

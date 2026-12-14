@@ -8,9 +8,11 @@
 
 namespace JetApplication;
 
+use Jet\DataModel_Fetch_Instances;
 use Jet\Form;
 
-interface Admin_CRUD_Entity_Interface {
+interface Entity_Interface
+{
 
 	public function getId() : string|int;
 	public function getTitle() : string;
@@ -23,4 +25,14 @@ interface Admin_CRUD_Entity_Interface {
 	
 	public function delete() : void;
 	public function save() : void;
+	
+	public static function get( string $id ): static|null;
+	
+	/**
+	 * @return DataModel_Fetch_Instances|static[]
+	 * @noinspection PhpDocSignatureInspection
+	 */
+	public static function getList(): iterable;
+	
+	
 }

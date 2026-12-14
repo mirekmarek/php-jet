@@ -1,8 +1,17 @@
 <?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
 
 use Jet\Locale;
 use Jet\SysConf_URI;
 use JetApplication\Application_Service_Admin;
+
+$UI = Application_Service_Admin::UI();
 
 require_once 'parts/init_libs.php';
 ?>
@@ -23,7 +32,7 @@ require_once 'parts/init_libs.php';
 	<?= Application_Service_Admin::UI()->renderMainElements()?>
 
 	<div id="system-messages-area">
-		<jet_module module="Admin.UI" action="messages"/>
+		<?=$UI->renderMessages()?>
 	</div>
 	<main id="main-content">
 		<jet_layout_main_position/>

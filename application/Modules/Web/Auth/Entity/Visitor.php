@@ -18,7 +18,7 @@ use Jet\Form_Field;
 use Jet\Data_DateTime;
 use Jet\Form_Field_Password;
 use Jet\Locale;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 use JetApplication\Auth_Visitor;
 use JetApplication\Application_Web;
 
@@ -32,7 +32,7 @@ use JetApplication\Application_Web;
 	id_controller_class: DataModel_IDController_AutoIncrement::class,
 	id_controller_options: ['id_property_name' => 'id']
 )]
-class Visitor extends DataModel implements Auth_Visitor, Admin_CRUD_Entity_Interface
+class Visitor extends DataModel implements Auth_Visitor, Entity_Interface
 {
 
 	/**

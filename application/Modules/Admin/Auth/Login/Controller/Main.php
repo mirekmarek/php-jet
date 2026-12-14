@@ -8,10 +8,7 @@
 
 namespace JetApplicationModule\Admin\Auth\Login;
 
-use Jet\Http_Request;
 use Jet\Logger;
-use Jet\MVC;
-use Jet\MVC_Page_Content_Interface;
 use Jet\Session;
 use Jet\Tr;
 use Jet\MVC_Controller_Default;
@@ -21,40 +18,11 @@ use Jet\UI_messages;
 
 use JetApplicationModule\Admin\Auth\Entity\Administrator;
 
-/**
- *
- */
+
 class Controller_Main extends MVC_Controller_Default
 {
-	/**
-	 *
-	 * @param MVC_Page_Content_Interface $content
-	 */
-	public function __construct( MVC_Page_Content_Interface $content )
-	{
-		parent::__construct( $content );
-		
-		$GET = Http_Request::GET();
-		
-		if( $GET->exists( 'logout' ) ) {
-			$this->logout_Action();
-		}
-	}
-	
-	
-	/**
-	 *
-	 */
-	public function logout_Action(): void
-	{
-		Auth::logout();
-		
-		Http_Headers::movedTemporary( MVC::getHomePage()->getURL() );
-	}
 
-	/**
-	 *
-	 */
+
 	public function login_Action(): void
 	{
 		/**
@@ -65,9 +33,10 @@ class Controller_Main extends MVC_Controller_Default
 
 		if( $form->catchInput() ) {
 			if( $form->validate() ) {
-				$data = $form->getValues();
-				/** @phpstan-ignore offsetAccess.nonOffsetAccessible,offsetAccess.nonOffsetAccessible */
-				if( Auth::login( $data['username'], $data['password'] ) ) {
+				if( Auth::login(
+					$form->field('username')->getValue(),
+					$form->field('password')->getValue()
+				) ) {
 					Session::regenerateId();
 					Http_Headers::reload();
 				} else {
@@ -82,27 +51,17 @@ class Controller_Main extends MVC_Controller_Default
 
 		$this->output( 'login' );
 	}
-
-
-	/**
-	 *
-	 */
+	
 	public function is_not_activated_Action(): void
 	{
 		$this->output( 'is-not-activated' );
 	}
 
-	/**
-	 *
-	 */
 	public function is_blocked_Action(): void
 	{
 		$this->output( 'is-blocked' );
 	}
 
-	/**
-	 *
-	 */
 	public function must_change_password_Action(): void
 	{
 		/**
@@ -112,13 +71,11 @@ class Controller_Main extends MVC_Controller_Default
 		$form = $module->getMustChangePasswordForm();
 
 		if( $form->catchInput() && $form->validate() ) {
-			$data = $form->getValues();
 			/**
 			 * @var Administrator $user
 			 */
 			$user = Auth::getCurrentUser();
-			/** @phpstan-ignore offsetAccess.nonOffsetAccessible */
-			$user->setPassword( $data['password'] );
+			$user->setPassword( $form->field('password')->getValue() );
 			$user->setPasswordIsValid( true );
 			$user->setPasswordIsValidTill( null );
 			$user->save();
@@ -137,10 +94,7 @@ class Controller_Main extends MVC_Controller_Default
 
 		$this->output( 'must-change-password' );
 	}
-
-	/**
-	 *
-	 */
+	
 	public function change_password_Action(): void
 	{
 		/**
@@ -181,8 +135,4 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'change-password' );
 	}
 
-	public function current_user_bar_Action() : void
-	{
-		$this->output( 'current-user-bar' );
-	}
 }

@@ -1,0 +1,34 @@
+<?php
+use Jet\MVC;
+use Jet\UI;
+use JetApplication\Application_Service_Admin;
+
+$UI = Application_Service_Admin::UI();
+?>
+
+<a class="sr-only sr-only-focusable" href="#main-content"><?= UI::_( 'Skip to main content' ) ?></a>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="<?= UI::_( 'Main navigation' ) ?>">
+	<a href="<?= MVC::getHomePage()->getURLPath() ?>">
+		<img src="https://php-jet.net/images/logo-st.svg" style="width: 140px;height: auto" alt="">
+	</a>
+	<a class="navbar-brand" href="<?= MVC::getHomePage()->getURLPath() ?>">Admin</a>
+	
+	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavBar" aria-controls="mainNavBar" aria-expanded="false" aria-label="<?= UI::_( 'Toggle navigation' ) ?>">
+		<span class="navbar-toggler-icon"></span>
+	</button>
+	
+	<div class="collapse navbar-collapse" id="mainNavBar">
+		<ul class="nav navbar-nav">
+			<?= $UI->renderMainMenu()?>
+		</ul>
+		
+		<ul class="navbar-nav ml-auto">
+			<?= $UI->renderSelectLocale()?>
+			<?= Application_Service_Admin::AuthLoginModule()->renderCurrentUserBar()?>
+		</ul>
+	</div>
+</nav>
+
+<?=$UI->renderBreadcrumbNavigation();?>
+

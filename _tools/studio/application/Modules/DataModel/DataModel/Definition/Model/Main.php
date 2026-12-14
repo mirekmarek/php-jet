@@ -80,8 +80,8 @@ class DataModel_Definition_Model_Main extends Jet_DataModel_Definition_Model_Mai
 	{
 		$class = $this->class;
 		
-		$class->addUse(  new ClassCreator_UseClass( 'JetApplication', 'Admin_CRUD_Entity_Interface' )  );
-		$class->addImplements( 'Admin_CRUD_Entity_Interface' );
+		$class->addUse(  new ClassCreator_UseClass( 'JetApplication', 'Entity_Interface' )  );
+		$class->addImplements( 'Entity_Interface' );
 		
 		$class->addUse( new ClassCreator_UseClass( 'Jet', 'Form' ) );
 		

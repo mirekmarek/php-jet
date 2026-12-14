@@ -27,7 +27,7 @@ abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 	protected ?DataListing $listing = null;
 	protected ?Application_Service_Admin_DataListingUI $listing_ui = null;
 	
-	protected ?Admin_CRUD_Entity_Interface $item = null;
+	protected ?Entity_Interface $item = null;
 	
 	protected string $create_button_label = 'Create new item';
 	protected string $create_title = 'Create new item';
@@ -51,8 +51,8 @@ abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 	protected string $view_scripts_relative_dir = '';
 	
 	abstract protected function listingFactory() : DataListing;
-	abstract protected function newItemFactory() : Admin_CRUD_Entity_Interface;
-	abstract protected function itemGetter( string|int $id ) : ?Admin_CRUD_Entity_Interface;
+	abstract protected function newItemFactory() : Entity_Interface;
+	abstract protected function itemGetter( string|int $id ) : ?Entity_Interface;
 	
 	/**
 	 * @return array<string,string>

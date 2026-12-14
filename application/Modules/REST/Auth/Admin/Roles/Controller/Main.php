@@ -13,7 +13,7 @@ use JetApplicationModule\REST\Auth\Entity\Role;
 
 use Jet\DataListing;
 use JetApplication\Admin_CRUD_Controller;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 class Controller_Main extends Admin_CRUD_Controller
 {
@@ -40,12 +40,12 @@ class Controller_Main extends Admin_CRUD_Controller
 		return new Listing();
 	}
 	
-	protected function newItemFactory(): Admin_CRUD_Entity_Interface
+	protected function newItemFactory(): Entity_Interface
 	{
 		return new Role();
 	}
 	
-	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
+	protected function itemGetter( int|string $id ): ?Entity_Interface
 	{
 		return Role::get( (string)$id );
 	}

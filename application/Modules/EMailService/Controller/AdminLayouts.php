@@ -9,7 +9,7 @@ namespace JetApplicationModule\EMailService;
 
 use Jet\DataListing;
 use JetApplication\Admin_CRUD_Controller;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 class Controller_AdminLayouts extends Admin_CRUD_Controller
 {
@@ -35,14 +35,14 @@ class Controller_AdminLayouts extends Admin_CRUD_Controller
 		return new EMailLayout_Listing();
 	}
 	
-	protected function newItemFactory(): Admin_CRUD_Entity_Interface
+	protected function newItemFactory(): Entity_Interface
 	{
 		$new_item = new EMailLayout();
 		
 		return $new_item;
 	}
 	
-	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
+	protected function itemGetter( int|string $id ): ?Entity_Interface
 	{
 		return EMailLayout::get( (string)$id );
 	}

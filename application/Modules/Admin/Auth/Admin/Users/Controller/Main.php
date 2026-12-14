@@ -18,7 +18,7 @@ use Jet\Http_Headers;
 use Jet\Tr;
 
 use JetApplication\Admin_CRUD_Controller;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 
 class Controller_Main extends Admin_CRUD_Controller
@@ -70,12 +70,12 @@ class Controller_Main extends Admin_CRUD_Controller
 		return new Listing();
 	}
 	
-	protected function newItemFactory(): Admin_CRUD_Entity_Interface
+	protected function newItemFactory(): Entity_Interface
 	{
 		return new Administrator();
 	}
 	
-	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
+	protected function itemGetter( int|string $id ): ?Entity_Interface
 	{
 		return Administrator::get( (string)$id );
 	}

@@ -15,11 +15,11 @@ class Admin_Form_Field_ImageSelect extends Form_Field_Hidden
 {
 	public const TYPE = 'image_select';
 	
-	protected Admin_CRUD_Entity_Interface $context_object;
+	protected Entity_Interface $context_object;
 	protected string $context_specification = '';
 	
 	public function setContext(
-		Admin_CRUD_Entity_Interface $context_object,
+		Entity_Interface $context_object,
 		string $context_specification=''
 	) : void
 	{

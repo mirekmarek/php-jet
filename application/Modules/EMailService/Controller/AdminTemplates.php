@@ -19,7 +19,7 @@ use Jet\MVC_Layout;
 use Jet\Tr;
 use Jet\UI_messages;
 use JetApplication\Admin_CRUD_Controller;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 
 class Controller_AdminTemplates extends Admin_CRUD_Controller
 {
@@ -61,13 +61,13 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 	}
 
 	
-	protected function newItemFactory(): Admin_CRUD_Entity_Interface
+	protected function newItemFactory(): Entity_Interface
 	{
 		throw new RuntimeException('Manual creation is not allowed');
 	}
 	
 	/** @noinspection PhpIncompatibleReturnTypeInspection */
-	protected function itemGetter( int|string $id ): ?Admin_CRUD_Entity_Interface
+	protected function itemGetter( int|string $id ): ?Entity_Interface
 	{
 		return EMailTemplateText::get( (string)$id );
 	}

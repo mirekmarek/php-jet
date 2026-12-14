@@ -19,6 +19,7 @@ use Jet\Form_Field_Password;
 
 
 use Jet\MVC;
+use Jet\Tr;
 use JetApplication\Application_Service_Admin_Auth_Controller;
 use JetApplication\Application_Service_Admin_Auth_LoginModule;
 use JetApplicationModule\Admin\Auth\Entity\Administrator;
@@ -220,5 +221,15 @@ class Main extends Application_Service_Admin_Auth_LoginModule
 			]
 		);
 	}
-
+	
+	public function renderCurrentUserBar(): string
+	{
+		return Tr::setCurrentDictionaryTemporary(
+			dictionary: $this->module_manifest->getName(),
+			action: function() {
+				$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
+				return $view->render('current-user-bar');
+			}
+		);
+	}
 }

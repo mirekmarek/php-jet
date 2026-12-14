@@ -10,7 +10,10 @@ namespace JetApplicationModule\Admin\Auth\Controller;
 use Jet\Application_Module;
 use Jet\Auth_User_Interface;
 use Jet\Data_DateTime;
+use Jet\Http_Headers;
+use Jet\Http_Request;
 use Jet\Logger;
+use Jet\MVC;
 use Jet\MVC_Page_Interface;
 use Jet\Session;
 use JetApplication\Application_Service_Admin;
@@ -34,6 +37,18 @@ class Main extends Application_Module implements Application_Service_Admin_Auth_
 	 * @var Administrator|false|null
 	 */
 	protected Administrator|false|null $current_user = null;
+	
+	public function __construct()
+	{
+		$GET = Http_Request::GET();
+		
+		if( $GET->exists( 'logout' ) ) {
+			$this->logout();
+			
+			Http_Headers::movedTemporary( MVC::getHomePage()->getURL() );
+		}
+		
+	}
 	
 	/**
 	 *

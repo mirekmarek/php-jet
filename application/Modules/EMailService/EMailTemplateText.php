@@ -19,7 +19,7 @@ use Jet\Locale;
 use Jet\Form_Field;
 use Jet\Form_Definition;
 use Jet\Mailing_Email;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 use JetApplication\Admin_Form_Field_WYSIWYG;
 
 #[DataModel_Definition(
@@ -30,7 +30,7 @@ use JetApplication\Admin_Form_Field_WYSIWYG;
 		'id_property_name' => 'id'
 	]
 )]
-class EMailTemplateText extends DataModel implements EMail_Template_Text_Interface, Admin_CRUD_Entity_Interface
+class EMailTemplateText extends DataModel implements EMail_Template_Text_Interface, Entity_Interface
 {
 	protected ?Form $_form_edit = null;
 	

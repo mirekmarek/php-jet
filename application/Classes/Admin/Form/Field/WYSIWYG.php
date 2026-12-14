@@ -16,11 +16,11 @@ class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 {
 	public const TYPE = Form_Field::TYPE_WYSIWYG;
 	
-	protected Admin_CRUD_Entity_Interface $context_object;
+	protected Entity_Interface $context_object;
 	protected string $context_specification = '';
 	
 	public function setContext(
-		Admin_CRUD_Entity_Interface $context_object,
+		Entity_Interface $context_object,
 		string $context_specification=''
 	) : void
 	{
@@ -29,7 +29,7 @@ class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 		
 	}
 	
-	public function getContextObject(): Admin_CRUD_Entity_Interface
+	public function getContextObject(): Entity_Interface
 	{
 		return $this->context_object;
 	}

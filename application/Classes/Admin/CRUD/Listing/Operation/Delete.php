@@ -24,7 +24,7 @@ abstract class Admin_CRUD_Listing_Operation_Delete extends DataListing_Operation
 	protected string $deleted_log_message;
 	protected string $deleted_ui_message;
 	
-	abstract protected function itemGetter( string|int $id ) : ?Admin_CRUD_Entity_Interface;
+	abstract protected function itemGetter( string|int $id ) : ?Entity_Interface;
 	
 	public function canBeHandled() : bool
 	{

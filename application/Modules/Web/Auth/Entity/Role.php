@@ -21,7 +21,7 @@ use Jet\Form_Field_MultiSelect;
 use Jet\Locale;
 use Jet\MVC_Page_Interface;
 use Jet\Auth_AvailablePrivilegeProvider;
-use JetApplication\Admin_CRUD_Entity_Interface;
+use JetApplication\Entity_Interface;
 use JetApplication\Application_Web;
 
 /**
@@ -32,7 +32,7 @@ use JetApplication\Application_Web;
 	id_controller_class: DataModel_IDController_Passive::class,
 	database_table_name: 'roles_visitors'
 )]
-class Role extends DataModel implements Auth_Role_Interface, Admin_CRUD_Entity_Interface
+class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 {
 	public const PRIVILEGE_VISIT_PAGE = 'visit_page';
 
