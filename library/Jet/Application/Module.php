@@ -84,7 +84,7 @@ abstract class Application_Module extends BaseObject
 			
 			Translator::uninstallApplicationModuleDictionaries( $this->module_manifest );
 
-		} catch( \Exception $e ) {
+		} catch( Throwable $e ) {
 			throw new Application_Modules_Exception(
 				'Error while processing uninstall script: ' . get_class( $e ) . '::' . $e->getMessage(),
 				Application_Modules_Exception::CODE_FAILED_TO_UNINSTALL_MODULE
@@ -173,5 +173,22 @@ abstract class Application_Module extends BaseObject
 		
 		MVC_Layout::getCurrentLayout()->requireCssFile( $URI );
 	}
+	
+	public static function getModuleName() : string
+	{
+		$start = strlen(SysConf_Jet_Modules::getModuleRootNamespace())+1;
+		$end = (strlen('Main')+1)*-1;
+		
+		$module_name = substr( get_called_class(), $start, $end );
+		$module_name = str_replace('\\', '.', $module_name);
+		
+		return $module_name;
+	}
+	
+	public function actionAllowed( string $action ): bool
+	{
+		return Application_Modules::moduleInstance(static::getModuleName())->actionIsAllowed( $action );
+	}
+	
 	
 }
