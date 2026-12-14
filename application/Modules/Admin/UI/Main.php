@@ -15,6 +15,7 @@ use Jet\Form;
 use Jet\Http_Headers;
 use Jet\Http_Request;
 use Jet\Locale;
+use Jet\MVC;
 use Jet\MVC_View;
 use Jet\SysConf_Jet_Form;
 use Jet\SysConf_Jet_UI;
@@ -34,11 +35,14 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 	{
 		$this->handleLocaleSwitch();
 		
+		MVC::getBase()->setLayoutsPath( $this->getModuleManifest()->getModuleDir().'layouts/' );
+		
 		SysConf_Jet_UI::setViewsDir( $this->getViewsDir() . 'ui/' );
 		SysConf_Jet_Form::setDefaultViewsDir( $this->getViewsDir() . 'form/' );
 		
 		Admin_Form_Field_ImageSelect::register();
 		Admin_Form_Field_WYSIWYG::register();
+		
 	}
 	
 	

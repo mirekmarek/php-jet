@@ -24,5 +24,6 @@ class Main extends Application_Module implements Application_Service_Web_UI
 	{
 		SysConf_Jet_UI::setViewsDir( $this->getViewsDir() . 'ui/' );
 		SysConf_Jet_Form::setDefaultViewsDir( $this->getViewsDir() . 'form/' );
+		MVC::getBase()->setLayoutsPath( $this->getModuleManifest()->getModuleDir() . 'layouts/' );
 	}
 }
