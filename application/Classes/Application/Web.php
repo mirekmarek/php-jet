@@ -17,9 +17,7 @@ use Jet\MVC_Router;
 
 use Jet\Auth;
 use Jet\SysConf_Jet_ErrorPages;
-use Jet\SysConf_Jet_Form;
 use Jet\SysConf_Jet_MVC;
-use Jet\SysConf_Jet_UI;
 
 /**
  *
@@ -56,7 +54,6 @@ class Application_Web
 		} );
 		
 		$auth_controller = Application_Service_Web::AuthController();
-		/** @var Application_Service_Web_Auth_Controller $auth_controller */
 		Auth::setController( $auth_controller );
 		
 		EMail_Template::setService( Application_Service_General::EMailTemplateService() );

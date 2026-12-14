@@ -10,6 +10,7 @@ namespace JetApplicationModule\Admin\UI;
 
 use Closure;
 use Jet\Application_Module;
+use Jet\Auth;
 use Jet\Factory_MVC;
 use Jet\Form;
 use Jet\Http_Headers;
@@ -42,6 +43,14 @@ class Main extends Application_Module implements Application_Service_Admin_UI
 		
 		Admin_Form_Field_ImageSelect::register();
 		Admin_Form_Field_WYSIWYG::register();
+		
+		$GET = Http_Request::GET();
+		
+		if( $GET->exists( 'logout' ) ) {
+			Auth::getController()->logout();
+			
+			Http_Headers::reload( unset_GET_params: ['logout'] );
+		}
 		
 	}
 	

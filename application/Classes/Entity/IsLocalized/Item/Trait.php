@@ -32,7 +32,7 @@ trait Entity_IsLocalized_Item_Trait
 		is_id: true,
 		do_not_export: true
 	)]
-	protected Locale|null $locale;
+	protected Locale|null $locale = null;
 	
 	public function getMasterEntity(): Entity_IsLocalized_Interface
 	{
