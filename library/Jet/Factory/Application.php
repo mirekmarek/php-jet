@@ -8,41 +8,24 @@
 
 namespace Jet;
 
-/**
- *
- */
 class Factory_Application
 {
 
-	/**
-	 * @var string
-	 */
 	protected static string $module_manifest_class_name = Application_Module_Manifest::class;
-
-	/**
-	 * @var string
-	 */
 	protected static string $default_handler_class_name = Application_Modules_Handler_Default::class;
+	protected static string $static_file_handler_class_name = Application_Module_StaticFilesHandler_Default::class;
 
-	/**
-	 * @return string
-	 */
 	public static function getModuleManifestClassName(): string
 	{
 		return static::$module_manifest_class_name;
 	}
 
-	/**
-	 * @param string $class_name
-	 */
+
 	public static function setModuleManifestClassName( string $class_name ): void
 	{
 		static::$module_manifest_class_name = $class_name;
 	}
-
-	/**
-	 * @return Application_Module_Manifest
-	 */
+	
 	public static function getModuleManifestInstance(): Application_Module_Manifest
 	{
 		$class_name = static::getModuleManifestClassName();
@@ -51,25 +34,16 @@ class Factory_Application
 		return new $class_name();
 	}
 
-	/**
-	 * @return string
-	 */
 	public static function getDefaultModuleHandlerClassName(): string
 	{
 		return self::$default_handler_class_name;
 	}
-
-	/**
-	 * @param string $class_name
-	 */
+	
 	public static function setDefaultModuleHandlerClassName( string $class_name ): void
 	{
 		self::$default_handler_class_name = $class_name;
 	}
 
-	/**
-	 * @return Application_Modules_Handler
-	 */
 	public static function getDefaultModuleHandlerInstance(): Application_Modules_Handler
 	{
 		$class_name = static::getDefaultModuleHandlerClassName();
@@ -77,5 +51,27 @@ class Factory_Application
 		/** @phpstan-ignore return.type */
 		return new $class_name();
 	}
+	
+	public static function getStaticFileHandlerClassName(): string
+	{
+		return self::$static_file_handler_class_name;
+	}
+	
+	public static function setStaticFileHandlerClassName( string $class_name ): void
+	{
+		self::$static_file_handler_class_name = $class_name;
+	}
+	
+	
+	public static function getStaticFileHandlerInstance( Application_Module_Manifest $module_manifest ): Application_Module_StaticFilesHandler_Interface
+	{
+		$class_name = static::getStaticFileHandlerClassName();
+		
+		/** @var Application_Module_StaticFilesHandler_Interface $handler */
+		$handler = new $class_name( $module_manifest );
+		
+		return $handler;
+	}
+	
 
 }

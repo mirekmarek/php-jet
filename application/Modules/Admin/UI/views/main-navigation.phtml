@@ -10,7 +10,7 @@ $UI = Application_Service_Admin::UI();
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="<?= UI::_( 'Main navigation' ) ?>">
 	<a href="<?= MVC::getHomePage()->getURLPath() ?>">
-		<img src="https://php-jet.net/images/logo-st.svg" style="width: 140px;height: auto" alt="">
+		<img src="<?=$UI->requireImage('logo.svg')?>" style="width: 140px;height: auto" alt="">
 	</a>
 	<a class="navbar-brand" href="<?= MVC::getHomePage()->getURLPath() ?>">Admin</a>
 	
