@@ -81,14 +81,14 @@ class EMailTemplateText_Attachment extends DataModel_Related_1toN implements EMa
 	
 	
 	
-	public function getFile() : Application_Service_General_FileManager_File|false
+	public function getFile() : ?Application_Service_General_FileManager_File
 	{
 		if($this->_file===null) {
 			$this->_file = Application_Service_General::FileManager()->getFile( $this->file_id );
 			$this->_file = $this->_file ? : false;
 		}
 		
-		return $this->_file;
+		return $this->_file?:null;
 	}
 	
 	public function getFilePath(): string
@@ -108,7 +108,7 @@ class EMailTemplateText_Attachment extends DataModel_Related_1toN implements EMa
 	
 	public function getFileSize(): int
 	{
-		return $this->getFile()?->getFileSize()??'';
+		return $this->getFile()?->getFileSize()??0;
 	}
 	
 	public function getFileMimeType(): string

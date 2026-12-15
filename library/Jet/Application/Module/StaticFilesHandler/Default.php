@@ -31,7 +31,7 @@ class Application_Module_StaticFilesHandler_Default implements Application_Modul
 			throw new RuntimeException('Image '.$image_file_name.' does not exists');
 		}
 		
-		$public_file_name = 'images/m/'.md5($this->module_manifest->getName().'/'.$image_file_name.''.filemtime($module_image_path)).'.'.$ext;
+		$public_file_name = 'm/'.md5($this->module_manifest->getName().'/'.$image_file_name.''.filemtime($module_image_path)).'.'.$ext;
 		
 		$public_file_path = SysConf_Path::getImages().$public_file_name;
 		

@@ -118,7 +118,7 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 	
 	public function delete_attachement_Action() : void
 	{
-		/** @var EMailTemplateText $template_text */
+		/** @var EMailTemplateText $item */
 		$item = $this->item;
 		$item->deleteAttachement( Http_Request::GET()->getString('file') );
 		
