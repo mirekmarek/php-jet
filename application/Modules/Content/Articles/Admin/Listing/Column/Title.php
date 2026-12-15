@@ -7,60 +7,25 @@
  */
 namespace JetApplicationModule\Content\Articles\Admin;
 
-use Jet\UI;
-use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
+use JetApplication\Admin_CRUD_Listing_Column_Localized_SimpleText;
+use JetApplication\Entity_IsLocalized_Interface;
+use JetApplication\Entity_IsLocalized_Item_Interface;
 use JetApplicationModule\Content\Articles\Entity\Article;
+use JetApplicationModule\Content\Articles\Entity\Article_Localized;
 
-class Listing_Column_Title extends Admin_CRUD_Listing_Column_SimpleText
+class Listing_Column_Title extends Admin_CRUD_Listing_Column_Localized_SimpleText
 {
 	public const KEY = 'title';
 	protected string $title = 'Title';
-	
-	
-	protected function getText( mixed $item ): string
-	{
-		/** @var Article $item  */
-		$res = '';
-		
-		foreach( $item::getLocales() as $locale ) {
-			$res .= UI::flag( $locale ).' <a href="'.$this->getURL( $item ).'">'.$item->getLocalized( $locale )->getTitle().'</a>';
-			$res .= '<br>';
-		}
-		
-		return $res;
-	}
-	
-	public function getDisallowSort() : bool
-	{
-		return true;
-	}
+	protected string|Entity_IsLocalized_Interface $entity_class_name = Article::class;
 	
 	/**
-	 * @return string|array<string>|null
+	 * @param Article_Localized $item
+	 * @return string
 	 */
-	public function getExportHeader() : null|string|array
+	protected function getText( Entity_IsLocalized_Item_Interface $item ): string
 	{
-		$header = [];
-		foreach(Article::getLocales() as $locale) {
-			$header[] = 'title '.$locale;
-		}
-		return $header;
-	}
-	
-	/**
-	 * @param mixed $item
-	 * @return float|int|bool|string|list<mixed>|object
-	 */
-	public function getExportData( mixed $item ) : float|int|bool|string|array|object
-	{
-		/** @var Article $item  */
-		
-		$dat = [];
-		foreach(Article::getLocales() as $locale) {
-			$dat[] = $item->getLocalized( $locale )->getTitle();
-		}
-		return $dat;
-		
+		return $item->getTitle();
 	}
 	
 }

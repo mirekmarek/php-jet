@@ -22,6 +22,7 @@ class Listing extends DataListing
 	{
 		$this->addColumn( new Listing_Column_IternalName() );
 		$this->addColumn( new Listing_Column_IternalDescription() );
+		$this->addColumn( new Listing_Column_IsActive() );
 		$this->addColumn( new Listing_Column_Title() );
 		$this->addColumn( new Listing_Column_DateTime() );
 		
@@ -36,13 +37,15 @@ class Listing extends DataListing
 	protected function getItemList(): DataModel_Fetch_Instances
 	{
 		return Article::fetchInstances(
+			/*
 			load_filter: [
-				'article.id',
+				'-article.',
 				'article.internal_name',
 				'article.internal_description',
-				'article_localized.date_time',
+				'article_localized.text',
 				'article_localized.title',
 			]
+			*/
 		);
 	}
 	

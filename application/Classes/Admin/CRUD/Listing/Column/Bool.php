@@ -16,8 +16,11 @@ use Jet\UI_badge;
 abstract class Admin_CRUD_Listing_Column_Bool extends DataListing_Column
 {
 	protected string $yes_ui = 'Yes';
-	protected string $no_ui = 'No';
+	protected string $yes_ui_class = UI_badge::SUCCESS;
 	protected string $yes_export = 'Yes';
+	
+	protected string $no_ui = 'No';
+	protected string $no_ui_class = UI_badge::DANGER;
 	protected string $no_export = 'No';
 	
 	abstract protected function getState(  mixed $item ) : ?bool;
@@ -29,10 +32,10 @@ abstract class Admin_CRUD_Listing_Column_Bool extends DataListing_Column
 			return '';
 		}
 		
-		if($item->getIsActive()) {
-			return UI::badge( UI_badge::SUCCESS, Tr::_($this->yes_ui) );
+		if( $this->getState( $item ) ) {
+			return UI::badge( $this->yes_ui_class, Tr::_($this->yes_ui) );
 		} else {
-			return UI::badge( UI_badge::DANGER, Tr::_($this->no_ui) );
+			return UI::badge( $this->no_ui_class, Tr::_($this->no_ui) );
 		}
 		
 	}
