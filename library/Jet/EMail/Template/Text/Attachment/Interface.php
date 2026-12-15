@@ -9,6 +9,8 @@
 namespace Jet;
 
 interface EMail_Template_Text_Attachment_Interface {
-	public function getPath() : string;
-	public function getName() : string;
+	public function getFilePath() : string;
+	public function getFileName() : string;
+	public function getFileSize() : int;
+	public function getFileMimeType() : string;
 }

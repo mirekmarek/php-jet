@@ -20,7 +20,6 @@ $user = $this->getRaw( 'item' );
 $router = $this->getController()->getControllerRouter();
 ?>
 
-<?= $form->start() ?>
 
 <div class="toolbar" id="main-toolbar">
 	<?=Application_Service_Admin::UI()->renderEditToolber( $this ) ?>
@@ -36,20 +35,27 @@ $router = $this->getController()->getControllerRouter();
 </div>
 
 <div id="main-col">
-    <?= $form->field( 'username' ) ?>
+	<?= $form->start() ?>
 
-    <?= $form->fieldExists( 'password' ) ? $form->field( 'password' ) : '' ?>
-    <?= $form->field( 'email' ) ?>
-    <?= $form->field( 'locale' ) ?>
-    <?= $form->field( 'description' ) ?>
-    <?= $form->field( 'roles' ) ?>
+	<div class="form-fields">
+	<?= $form->field( 'username' ) ?>
 
-    <fieldset>
-    <legend><?= Tr::_( 'Blocking' ) ?></legend>
-    <?= $form->field( 'user_is_blocked' ) ?>
-    <?= $form->field( 'user_is_blocked_till' ) ?>
-    </fieldset>
+	<?= $form->fieldExists( 'password' ) ? $form->field( 'password' ) : '' ?>
+	<?= $form->field( 'email' ) ?>
+	<?= $form->field( 'locale' ) ?>
+	<?= $form->field( 'description' ) ?>
+	<?= $form->field( 'roles' ) ?>
+	</div>
+
+	<fieldset>
+	<legend><?= Tr::_( 'Blocking' ) ?></legend>
+		<div class="form-fields">
+    	<?= $form->field( 'user_is_blocked' ) ?>
+		<?= $form->field( 'user_is_blocked_till' ) ?>
+		</div>
+	</fieldset>
+
+	<?= $form->end() ?>
 
 </div>
 
-<?= $form->end() ?>

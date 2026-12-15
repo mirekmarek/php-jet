@@ -41,18 +41,15 @@ abstract class EMail_Template extends Template
 			return null;
 		}
 		
-		if(
-			!$template_text->getSenderEmail() ||
-			!$template_text->getBodyHTML()
-		) {
-			return null;
-		}
-		
-		if(
-			!$template_text->getIsActive() &&
-			$template_must_be_active
-		) {
-			return null;
+		if($template_must_be_active) {
+			if(
+				!$template_text->getSenderEmail() ||
+				!$template_text->getBodyHTML() ||
+				!$template_text->getIsActive()
+			) {
+				return null;
+			}
+			
 		}
 		
 		$this->initialize( $locale, $sepcification );
@@ -88,7 +85,7 @@ abstract class EMail_Template extends Template
 		$email->setBodyHtml( $this->process( $body_html ) );
 		
 		foreach($template_text->getAttachments() as $attachment) {
-			$email->addAttachments( $attachment->getPath(), $attachment->getName() );
+			$email->addAttachments( $attachment->getFilePath(), $attachment->getFileName() );
 		}
 		
 		$this->setupCreatedEMail( $sepcification, $email );

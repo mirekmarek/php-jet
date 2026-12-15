@@ -34,4 +34,5 @@ return [
 	'What to affect:' => 'Co ovlivnit?',
 	'Manually selected items' => 'Ručně vybrané položky',
 	'Create' => 'Vytvořit',
+	'All filtered items' => '',
 ];

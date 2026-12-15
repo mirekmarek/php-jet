@@ -21,10 +21,10 @@ $form = $this->getRaw( 'form' );
 
 $image_manager = Application_Service_Admin::ImageManager();
 
+echo $image_manager?->includeSelectImageDialog();
 ?>
-<?= $image_manager?->includeSelectImageDialog(); ?>
 
-<?= $form->start(); ?>
+
 
 <div class="toolbar" id="main-toolbar">
 	<?= Application_Service_Admin::UI()->renderEditToolber( $this ); ?>
@@ -35,9 +35,12 @@ $image_manager = Application_Service_Admin::ImageManager();
 </div>
 
 <div id="main-col">
+	<?= $form->start(); ?>
 
+	<div class="form-fields">
 	<?= $form->field( 'internal_name' ) ?>
 	<?= $form->field( 'internal_description' ) ?>
+	</div>
 
 	<fieldset>
 		<legend><?=Tr::_('Content')?></legend>
@@ -59,16 +62,18 @@ $image_manager = Application_Service_Admin::ImageManager();
 				$text_field->setContext( $item );
 				$image_field->setContext( $item );
 
+				echo '<div class="form-fields">';
 				echo $form->field( $prefix . 'is_active' );
 				echo $image_field;
 				echo $form->field( $prefix . 'date_time' );
 				echo $form->field( $prefix . 'title' );
 				echo $form->field( $prefix . 'annotation' );
 				echo $text_field;
+				echo '</div>';
 			}
 		);?>
 	</fieldset>
+	<?= $form->end(); ?>
 </div>
-<?= $form->end(); ?>
 
 <br><br><br><br><br><br>

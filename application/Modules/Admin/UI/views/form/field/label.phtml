@@ -16,7 +16,8 @@ if( !$r->getBaseCssClasses() ) {
 $r->addCustomCssStyle('text-wrap:nowrap');
 
 $r->setWidthCssClassesCreator(function( $size, $width ) {
-	return 'col-' . $size . '-' . $width;
+	//return 'col-' . $size . '-' . $width;
+	return '';
 });
 ?>
 <label <?=$r->renderTagAttributes()?>><?php

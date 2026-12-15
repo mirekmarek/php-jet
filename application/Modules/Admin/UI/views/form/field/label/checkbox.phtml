@@ -14,8 +14,8 @@ if( !$r->getBaseCssClasses() ) {
 }
 
 $r->setWidthCssClassesCreator(function( $size, $width ) {
-	return 'col-' . $size . '-' . $width;
+	//return 'col-' . $size . '-' . $width;
+	return '';
 } );
 
-?>
-<div <?=$r->renderTagAttributes()?>></div>
+echo '<div '.$r->renderTagAttributes().'></div>'?>

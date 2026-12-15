@@ -31,6 +31,7 @@ class Controller_ControlCentre extends Admin_ControlCentre_Module_Controller {
 		
 		$form = $config->createForm('config_form');
 		
+		
 		$save = function() use ($config) {
 			$ok = true;
 			try {

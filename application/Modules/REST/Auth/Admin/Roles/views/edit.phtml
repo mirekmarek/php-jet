@@ -23,18 +23,22 @@ $available_privileges_list = $this->getRaw( 'available_privileges_list' );
 
 ?>
 
-<?= $form->start() ?>
 <div class="toolbar" id="main-toolbar">
 	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
 </div>
 
 <div id="main-col">
+	<?= $form->start() ?>
+
+	<div class="form-fields">
 	<?= $form->field( 'id' ) ?>
 	<?= $form->field( 'name' ) ?>
 	<?= $form->field( 'description' ) ?>
+	</div>
 
 	<fieldset>
 		<legend><?= Tr::_( 'Privileges' ); ?></legend>
+		<div class="form-fields">
 		<?php foreach( $available_privileges_list as $privilege ):
 			$fl = $form->field( '/privileges/' . $privilege . '/values' );
 
@@ -42,6 +46,7 @@ $available_privileges_list = $this->getRaw( 'available_privileges_list' );
 			?>
 			<?= $fl ?>
 		<?php endforeach; ?>
+		</div>
 	</fieldset>
 
 
@@ -71,5 +76,5 @@ $available_privileges_list = $this->getRaw( 'available_privileges_list' );
 		</fieldset>
 	<?php endif; ?>
 
+	<?= $form->end() ?>
 </div>
-<?= $form->end() ?>

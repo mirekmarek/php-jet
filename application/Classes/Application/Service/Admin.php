@@ -41,6 +41,15 @@ class Application_Service_Admin
 	}
 	
 	/**
+	 * @phpstan-return (Application_Module&Application_Service_Admin_FileManager)|null
+	 */
+	public static function FileManager() : null|Application_Module|Application_Service_Admin_FileManager
+	{
+		/** @phpstan-ignore return.type */
+		return static::getList()->get( Application_Service_Admin_FileManager::class );
+	}
+	
+	/**
 	 * @phpstan-return Application_Module&Application_Service_Admin_Auth_Controller
 	 */
 	public static function AuthController() : Application_Module|Application_Service_Admin_Auth_Controller
@@ -95,5 +104,5 @@ class Application_Service_Admin
 		/** @phpstan-ignore return.type */
 		return static::getList()->get( Application_Service_Admin_DataListingUI::class );
 	}
-	
+
 }

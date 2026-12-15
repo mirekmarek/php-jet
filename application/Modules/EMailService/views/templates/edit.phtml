@@ -9,6 +9,7 @@ namespace JetApplicationModule\EMailService;
 
 use Jet\EMail_Template;
 use Jet\Http_Request;
+use Jet\Locale;
 use Jet\MVC_View;
 use Jet\Form;
 use Jet\Tr;
@@ -37,9 +38,12 @@ $editor->setContext( $item );
 $form->field('body_txt')->input()->addCustomCssStyle("height:400px");
 
 $image_manager = Application_Service_Admin::ImageManager();
+$file_manager = Application_Service_Admin::FileManager();
+
+echo $image_manager?->includeSelectImageDialog();
+echo $file_manager?->includeSelectFileDialog();
 
 ?>
-<?= $image_manager?->includeSelectImageDialog(); ?>
 
 <style>
 	.param {
@@ -47,7 +51,6 @@ $image_manager = Application_Service_Admin::ImageManager();
 	}
 </style>
 
-<?= $form->start(); ?>
 
 <script>
 	function sendTestEmail() {
@@ -56,13 +59,26 @@ $image_manager = Application_Service_Admin::ImageManager();
 			location.href = '<?=Http_Request::currentURI(['action'=>'send_test_email'])?>&email='+encodeURIComponent( email );
 		}
 	}
+
+	function addAttachement( file ) {
+		location.href = '<?=Http_Request::currentURI(['action'=>'add_attachement'])?>&file='+encodeURIComponent( file.id );
+	}
 </script>
 
 
 <div class="toolbar" id="main-toolbar">
 	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
-	<div style="width: 20px"></div>
 
+	<?php
+	if(!$form->getIsReadonly()):
+		echo UI::button( Tr::_('Append attachement') )->setIcon('file')
+				->setClass(UI_button::CLASS_SECONDARY)
+				->setOnClick( "dialogSelectFile.open( (file)=>{addAttachement(file);}, '".get_class($item)."', '{$item->getId()}', '' );" );
+	endif;
+
+	?>
+
+	<div style="width: 20px"></div>
 	<input
 			type="email"
 			id="test-email-address"
@@ -83,12 +99,16 @@ $image_manager = Application_Service_Admin::ImageManager();
 
 	echo UI::button( Tr::_('Download e-mail message file') )->setIcon('at')
 			->setClass(UI_button::CLASS_SECONDARY)
-			->setUrl( Http_Request::currentURI(['action'=>'download_message_file']) )
+			->setUrl( Http_Request::currentURI(['action'=>'download_message_file']) );
 	?>
 
 </div>
 
+
 <div id="main-col" class="main-col-next-to-properties-bar">
+	<?= $form->start(); ?>
+
+	<div class="form-fields">
 	<?= $form->field( 'is_active' ) ?>
 	<?= $form->field( 'internal_name' ) ?>
 	<?= $form->field( 'internal_description' ) ?>
@@ -98,10 +118,38 @@ $image_manager = Application_Service_Admin::ImageManager();
 	<?= $form->field( 'layout_id' ) ?>
 	<?= $form->field( 'body_txt' ) ?>
 	<?= $form->field( 'body_html' ) ?>
-		
+
+	<div></div>
+	<div>
+		<fieldset>
+			<legend><?=Tr::_('Attachements')?></legend>
+
+			<table class="table table-striped">
+				<?php foreach($item->getAttachments() as $attachment):?>
+				<tr>
+					<td style="width: 20px;">
+						<?php if(!$form->getIsReadonly()):
+							echo UI::button_delete(' ')->setUrl(Http_Request::currentURI(set_GET_params: [
+								'action' => 'delete_attachement',
+								'file' => $attachment->getFileId()
+							]))->setSize(UI_button::SIZE_EXTRA_SMALL)
+							->setTitle(Tr::_('Delete attachement'));
+						endif; ?>
+					</td>
+					<td><a href="<?=$attachment->getURI()?>"><?=$attachment->getFileName()?></a></td>
+					<td><?=Locale::size($attachment->getFileSize())?></td>
+					<td><?=$attachment->getFileMimeType()?></td>
+				</tr>
+				<?php endforeach; ?>
+			</table>
+		</fieldset>
+	</div>
+	</div>
+
+	<?= $form->end(); ?>
+
 	<br><br><br><br><br><br><br>
 </div>
-<?= $form->end(); ?>
 
 
 <div id="properties-bar">

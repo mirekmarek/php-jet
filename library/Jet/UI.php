@@ -76,12 +76,19 @@ class UI
 
 	/**
 	 * @param string $label
+	 * @param ?Form $form
 	 *
 	 * @return UI_button_save
 	 */
-	public static function button_save( string $label = '' ): UI_button_save
+	public static function button_save( string $label = '', ?Form $form=null ): UI_button_save
 	{
-		return new UI_button_save( $label );
+		$button = new UI_button_save( $label );
+		
+		if($form) {
+			$button->setCustomTagAttribute('form', $form->getId());
+		}
+		
+		return $button;
 	}
 
 	/**

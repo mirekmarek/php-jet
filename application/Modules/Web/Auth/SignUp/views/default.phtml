@@ -16,8 +16,6 @@ use JetApplication\Application_Service_General;
  */
 
 $form = $this->getRaw( 'form' );
-$form->renderer()->setDefaultLabelWidth( [Form_Renderer::LJ_SIZE_MEDIUM => 12] );
-$form->renderer()->setDefaultFieldWidth( [Form_Renderer::LJ_SIZE_MEDIUM => 12] );
 
 $oauth_manager = Application_Service_General::OAuthManager();
 

@@ -9,7 +9,6 @@
 namespace JetApplicationModule\Admin\DataListingUI;
 
 use Jet\DataListing_Operation;
-use Jet\Form_Renderer;
 use Jet\MVC_View;
 
 /**
@@ -19,18 +18,20 @@ use Jet\MVC_View;
 $operation = $this->getRaw('operation');
 
 $form = $operation->getForm();
-$form->renderer()->setDefaultLabelWidth([Form_Renderer::LJ_SIZE_MEDIUM=>2]);
-$form->renderer()->setDefaultFieldWidth([Form_Renderer::LJ_SIZE_MEDIUM=>10]);
 
 
 echo $form->start();
+echo '<div class="form-fields">';
 
 foreach($form->getFields() as $field ) {
 	echo $field;
 }
 ?>
-	<div style="text-align: right">
+	<div>
+	</div>
+	<div>
 			<?=$this->getRaw('confimation_button')?>
 	</div>
 	<?php
+echo '</div>';
 echo $form->end();

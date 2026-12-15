@@ -8,6 +8,8 @@
 
 namespace JetApplication;
 
+use Jet\Form;
+
 interface Admin_ControlCentre_Module_Interface {
 	
 	public function getControlCentreGroup() : string;
@@ -28,5 +30,7 @@ interface Admin_ControlCentre_Module_Interface {
 	public function getControlCentreSpecificationList() : array;
 	
 	public function handleControlCentre( ?string $specification_id=null ) : string;
+	
+	public static function renderStandardForm( Form $form ) : void;
 	
 }

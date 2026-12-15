@@ -19,6 +19,7 @@ use Jet\Locale;
 use Jet\Form_Field;
 use Jet\Form_Definition;
 use Jet\Mailing_Email;
+use JetApplication\Application_Service_General;
 use JetApplication\Entity_Interface;
 use JetApplication\Admin_Form_Field_WYSIWYG;
 
@@ -184,6 +185,16 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 		]
 	)]
 	protected string $layout_id = '';
+	
+	/**
+	 * @var array<string,EMailTemplateText_Attachment>
+	 */
+	#[DataModel_Definition(
+		type: DataModel::TYPE_DATA_MODEL,
+		data_model_class: EMailTemplateText_Attachment::class
+	)]
+	protected array $attachments = [];
+	
 
 	public function getEditForm() : Form
 	{
@@ -356,13 +367,37 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 		return $this->locale;
 	}
 	
+	public function deleteAttachement( string $file_id ) : void
+	{
+		if(isset($this->attachments[$file_id])) {
+			$this->attachments[$file_id]->delete();
+			unset( $this->attachments[$file_id] );
+		}
+	}
+	
+	public function addAttachement( string $file_id ) : void
+	{
+		
+		if(
+			( $file_id ) &&
+			( $file = Application_Service_General::FileManager()->getFile( $file_id ) )
+		) {
+			$attachement = new EMailTemplateText_Attachment();
+			$attachement->setTemplateId( $this->getId() );
+			$attachement->setFileId( $file->getId() );
+			
+			$this->attachments[$file->getId()] = $attachement;
+			$attachement->save();
+		}
+		
+	}
+	
 	/**
 	 * @return array<EMail_Template_Text_Attachment_Interface>
 	 */
 	public function getAttachments(): array
 	{
-		// TODO: Implement getAttachments() method.
-		return [];
+		return $this->attachments;
 	}
 	
 	/**

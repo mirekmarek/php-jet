@@ -30,15 +30,18 @@ $image_manager = Application_Service_Admin::ImageManager();
 ?>
 <?= $image_manager?->includeSelectImageDialog(); ?>
 
-<?= $form->start() ?>
 <div class="toolbar" id="main-toolbar">
 	<?=Application_Service_Admin::UI()->renderEditToolber( $this )?>
 </div>
 
 <div id="main-col">
+	<?= $form->start() ?>
+	<div class="form-fields">
 	<?= $form->field( 'internal_name' ) ?>
 	<?= $form->field( 'internal_description' ) ?>
 	<?= $form->field( 'layout_txt' ) ?>
 	<?= $form->field( 'layout_html' ) ?>
+	</div>
+	<?= $form->end() ?>
+	<br><br><br><br>
 </div>
-<?= $form->end() ?>

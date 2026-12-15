@@ -8,9 +8,15 @@
 
 namespace JetApplication;
 
+use Jet\Config;
 use Jet\Factory_MVC;
+use Jet\Form;
+use Jet\Http_Headers;
 use Jet\Tr;
 use Jet\Translator;
+use Jet\UI;
+use Jet\UI_messages;
+use Throwable;
 
 /**
  * @property string $control_centre_group;
@@ -76,6 +82,51 @@ trait Admin_ControlCentre_Module_Trait {
 			/** @var string $ouput */
 			return $ouput;
 		});
+	}
+	
+	public static function handleStandardForm( Form $form, Config $config ) : void
+	{
+		if( $form->catch() ) {
+			
+			$ok = true;
+			try {
+				$config->saveConfigFile();
+			} catch( Throwable $e ) {
+				$ok = false;
+				UI_messages::danger( Tr::_('Error during configuration saving: ').$e->getMessage(), context: 'CC' );
+			}
+			
+			if($ok) {
+				UI_messages::success( Tr::_('Configuration has been saved'), context: 'CC' );
+			}
+			
+			Http_Headers::reload();
+		}
+		
+	}
+	
+	public static function renderStandardForm( Form $form ) : void
+	{
+		foreach( UI_messages::get(context: 'CC') as $message ):
+			echo $message;
+		endforeach;
+		
+		echo $form->getCommonMessage();
+		
+		echo $form->start();
+		
+		echo '<div class="form-fields">';
+		
+		foreach($form->getFields() as $field) {
+			echo $field;
+		}
+		
+		echo '<div></div>';
+		echo '<div>';
+		echo UI::button_save();
+		echo '</div>';
+		echo '</div>';
+		echo $form->end();
 	}
 	
 	

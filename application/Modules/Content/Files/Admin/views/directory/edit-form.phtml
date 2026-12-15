@@ -20,22 +20,12 @@ if($directory->getIsHidden()) {
 
 $edit_form = $this->getRaw( 'edit_form' );
 
-$edit_form->renderer()->setDefaultLabelWidth(
-	[
-		Form_Renderer::LJ_SIZE_SMALL => 3,
-		Form_Renderer::LJ_SIZE_MEDIUM => 3,
-	]
-);
-$edit_form->renderer()->setDefaultFieldWidth(
-	[
-		Form_Renderer::LJ_SIZE_SMALL => 8,
-		Form_Renderer::LJ_SIZE_MEDIUM => 8
-	]
-);
 
 echo $edit_form->start();
 
+echo '<div class="form-fields">';
 echo $edit_form->field('internal_name');
 echo $edit_form->field('internal_description');
+echo '</div>';
 
 echo $edit_form->end();

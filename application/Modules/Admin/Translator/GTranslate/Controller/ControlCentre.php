@@ -8,10 +8,7 @@
 
 namespace JetApplicationModule\Admin\Translator\GTranslate;
 
-use Exception;
-use Jet\Http_Headers;
-use Jet\Tr;
-use Jet\UI_messages;
+
 use JetApplication\Admin_ControlCentre_Module_Controller;
 
 class Controller_ControlCentre extends Admin_ControlCentre_Module_Controller {
@@ -22,26 +19,9 @@ class Controller_ControlCentre extends Admin_ControlCentre_Module_Controller {
 		$module = $this->getModule();
 		
 		$main_config = $module->getGeneralConfig();
-		
-		
 		$form = $main_config->createForm('config_form');
 		
-		if( $form->catch() ) {
-			
-			$ok = true;
-			try {
-				$main_config->saveConfigFile();
-			} catch( Exception $e ) {
-				$ok = false;
-				UI_messages::danger( Tr::_('Error during configuration saving: ').$e->getMessage(), context: 'CC' );
-			}
-			
-			if($ok) {
-				UI_messages::success( Tr::_('Configuration has been saved'), context: 'CC' );
-			}
-			
-			Http_Headers::reload();
-		}
+		Main::handleStandardForm( $form, $main_config );
 		
 		$this->view->setVar('config', $main_config);
 		$this->view->setVar('form', $form);

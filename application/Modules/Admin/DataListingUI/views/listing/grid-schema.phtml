@@ -100,20 +100,24 @@ $update_form = $selected_schema->getUpdateSchemaForm();
 
 <?=$save_as_new_dialog->start()?>
 	<?=$add_form->start()?>
+		<div class="form-fields">
 		<?=$add_form->field('cols')?>
 		<?=$add_form->field('name')?>
+		</div>
 <?=$save_as_new_dialog->footer()?>
-		<?=UI::button_save('')?>
+		<?=UI::button_save('', $add_form)?>
 	<?=$add_form->end()?>
 <?=$save_as_new_dialog->end()?>
 
 
 <?=$update_dialog->start()?>
 	<?=$update_form->start()?>
+		<div class="form-fields">
 		<?=$update_form->field('cols')?>
 		<?=$update_form->field('name')?>
+		</div>
 <?=$update_dialog->footer()?>
-		<?=UI::button_save('')?>
+		<?=UI::button_save('', $update_form)?>
 	<?=$update_form->end()?>
 <?=$update_dialog->end()?>
 

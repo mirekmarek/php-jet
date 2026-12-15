@@ -12,13 +12,6 @@ use Jet\MVC_View;
 
 $form = $this->getRaw( 'form' );
 
-$form->renderer()->setDefaultLabelWidth([
-	Form_Renderer::LJ_SIZE_MEDIUM => 3
-] );
-$form->renderer()->setDefaultFieldWidth([
-	Form_Renderer::LJ_SIZE_MEDIUM => 9
-]);
-//$form->setIsReadonly();
 ?>
 <?= $form->start() ?>
 

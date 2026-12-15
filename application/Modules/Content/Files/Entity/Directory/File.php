@@ -15,13 +15,14 @@ use Jet\IO_Dir;
 use Jet\DataModel;
 use Jet\DataModel_Definition;
 use Jet\DataModel_IDController_UniqueString;
+use JetApplication\Application_Service_General_FileManager_File;
 
 #[DataModel_Definition(
 	name: 'file',
 	database_table_name: 'files_directories_files',
 	id_controller_class: DataModel_IDController_UniqueString::class
 )]
-class Directory_File extends DataModel
+class Directory_File extends DataModel implements Application_Service_General_FileManager_File
 {
 
 	#[DataModel_Definition(

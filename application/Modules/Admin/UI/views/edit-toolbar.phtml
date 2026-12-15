@@ -26,23 +26,9 @@ $listing_ui = $this->getRaw('listing_ui');
 $form = $this->getRaw( 'form' );
 $item = $this->getRaw('item');
 
-$form->renderer()->setDefaultLabelWidth( [
-	Form_Renderer::LJ_SIZE_EXTRA_SMALL => 12,
-	Form_Renderer::LJ_SIZE_SMALL => 12,
-	Form_Renderer::LJ_SIZE_MEDIUM => 2,
-	Form_Renderer::LJ_SIZE_LARGE => 2
-] );
-$form->renderer()->setDefaultFieldWidth( [
-	Form_Renderer::LJ_SIZE_EXTRA_SMALL => 12,
-	Form_Renderer::LJ_SIZE_SMALL => 12,
-	Form_Renderer::LJ_SIZE_MEDIUM => 10,
-	Form_Renderer::LJ_SIZE_LARGE => 10
-] );
-
-
 
 echo $listing_ui->renderItemDetailButtons( $item->getId() );
 
 if( !$form->getIsReadonly() ):
-		echo UI::button_save();
+	echo UI::button_save('', $form);
 endif;

@@ -68,11 +68,13 @@ $schedule_dialog = UI::dialogNative('schedule_dialog', Tr::_('Schedule service o
 
 <?=$schedule_dialog->start()?>
 <?=$schedule_form->start();?>
+    <div class="form-fields">
 	<?=$schedule_form->field('service_action')?>
 	<?=$schedule_form->field('service')?>
 
 	<?=$schedule_form->field('from_date_time')?>
 	<?=$schedule_form->field('till_date_time')?>
+    </div>
 <?=$schedule_dialog->footer()?>
 	<?=UI::button( Tr::_('Schedule') )->setOnClick("Status.doSchedule();")->setClass(UI_button::CLASS_INFO)->setIcon('clock');?>
 	<?=$schedule_form->end()?>

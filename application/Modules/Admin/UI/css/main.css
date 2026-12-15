@@ -4,6 +4,28 @@ html, body {
 
 }
 
+.form-fields {
+	margin-left: 2%;
+	margin-right: 3%;
+	justify-content: left;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 20px;
+}
+
+@media (max-width: 1199px) {
+	.form-fields {
+		margin-left: 0;
+		margin-right: 0;
+	}
+}
+
+@media (max-width: 899px) {
+	.form-fields {
+		grid-template-columns: 1fr;
+	}
+}
+
 .sr-only {
 	position: absolute;
 	width: 1px;

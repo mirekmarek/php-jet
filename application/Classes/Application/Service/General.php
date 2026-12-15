@@ -79,4 +79,13 @@ class Application_Service_General {
 		return static::list()->get( Application_Service_General_ImageManager::class );
 	}
 	
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_General_FileManager)|null
+	 */
+	public static function FileManager(): null|Application_Module|Application_Service_General_FileManager
+	{
+		/** @phpstan-ignore return.type */
+		return static::list()->get( Application_Service_General_FileManager::class );
+	}
+	
 }
