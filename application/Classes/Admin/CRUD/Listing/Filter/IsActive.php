@@ -35,7 +35,7 @@ class Admin_CRUD_Listing_Filter_IsActive extends DataListing_Filter_OptionSelect
 	
 	public function getFormFieldLabel(): string
 	{
-		return Tr::_('Is active', dictionary: Application_Service_Admin::DataListingUI()->getModuleManifest()->getName());
+		return 'Is active';
 	}
 	
 	protected function setFieldSelectOptions( Form_Field_Select $field ): void

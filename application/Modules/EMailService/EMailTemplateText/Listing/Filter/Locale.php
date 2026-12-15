@@ -34,7 +34,7 @@ class EMailTemplateText_Listing_Filter_Locale extends Admin_CRUD_Listing_Filter_
 	
 	public function getFormFieldLabel(): string
 	{
-		return Tr::_('Locale');
+		return 'Locale';
 	}
 	
 	protected function setFieldSelectOptions( Form_Field_Select $field ): void

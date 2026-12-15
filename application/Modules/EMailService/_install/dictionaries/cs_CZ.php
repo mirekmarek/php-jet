@@ -54,10 +54,8 @@ return [
 	'Attachments:' => 'Přílohy:',
 	'Test e-mail has been sent to %email%' => 'Testovací e-mail byl odeslán na %email%',
 	'e-mail template detail <b>%TITLE%</b>' => 'Detail šablony e-mailu <b>%TITLE%</b>',
-	'Lokalizace' => '',
 	'Append attachement' => 'Připojit přílohu',
 	'Attachements' => 'Přílohy',
 	'Delete attachement' => 'Smazat přílohu',
-	'Create new item' => '',
-	'Je aktivní' => '',
+	'Class' => 'Třída',
 ];

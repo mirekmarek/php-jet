@@ -29,6 +29,7 @@ class EMailTemplateText_Listing extends DataListing
 		
 		$this->addFilter( new EMailTemplateText_Listing_Filter_Search() );
 		$this->addFilter( new EMailTemplateText_Listing_Filter_Locale() );
+		$this->addFilter( new EMailTemplateText_Listing_Filter_Class() );
 		$this->addFilter( new EMailTemplateText_Listing_Filter_IsActive() );
 		
 		$this->addOperation( new EMailTemplateText_Listing_Operation_SetSender() );

@@ -40,5 +40,5 @@ return [
 	'Is active' => 'Je aktivní',
 	'Yes' => 'Ano',
 	'Do you really want to delete this item?' => 'Opravdu si přejete smazat tento článek?',
-	'No' => '',
+	'No' => 'Ne',
 ];
