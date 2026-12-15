@@ -27,6 +27,7 @@ class Listing extends Admin_CRUD_Listing
 		$this->addColumn( new Listing_Column_DateTime() );
 		
 		$this->addFilter( new Listing_Filter_Search() );
+		$this->addFilter( new Listing_Filter_IsActive() );
 		
 		$this->addOperation( new Listing_Operation_Delete() );
 		

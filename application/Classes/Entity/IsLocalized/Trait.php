@@ -41,6 +41,14 @@ trait Entity_IsLocalized_Trait
 		return $definition->getValueDataModelClass();
 	}
 	
+	public static function getLocalizedEntityModelNale() : string
+	{
+		/** @var DataModel_Definition_Property_DataModel $definition */
+		$definition = static::getDataModelDefinition()->getProperty('localized');
+		/** @phpstan-ignore return.type */
+		return $definition->getName();
+	}
+	
 	
 	public function initLocalized() : void
 	{

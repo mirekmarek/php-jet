@@ -16,4 +16,5 @@ return [
 	'Sorry, unknown e-mail address' => '',
 	'Validation code has expired' => '',
 	'Sorry, but the deadline for entering the validation code has passed. If you want, we can send you a new code.' => '',
+	'Invalid e-mail domain' => '',
 ];

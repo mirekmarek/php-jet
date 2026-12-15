@@ -50,13 +50,14 @@ class Controller_Main extends MVC_Controller_Default
 					return (bool)($this->gallery = Gallery::get( $id ));
 				},
 				actions_map: [
-					'listing' => Main::ACTION_GET_GALLERY,
-					'view'    => Main::ACTION_GET_GALLERY,
-					'add'     => Main::ACTION_ADD_GALLERY,
-					'edit'    => Main::ACTION_UPDATE_GALLERY,
-					'delete'  => Main::ACTION_DELETE_GALLERY,
-					'image_upload' => Main::ACTION_ADD_IMAGE,
-					'image_delete' => Main::ACTION_DELETE_IMAGE
+					'listing'             => Main::ACTION_GET_GALLERY,
+					'get_image_meta_data' => Main::ACTION_GET_GALLERY,
+					'view'                => Main::ACTION_GET_GALLERY,
+					'add'                 => Main::ACTION_ADD_GALLERY,
+					'edit'                => Main::ACTION_UPDATE_GALLERY,
+					'delete'              => Main::ACTION_DELETE_GALLERY,
+					'image_upload'        => Main::ACTION_ADD_IMAGE,
+					'image_delete'        => Main::ACTION_DELETE_IMAGE
 				]
 			);
 

@@ -33,4 +33,8 @@ return [
 	'Admin / Content / Images' => '',
 	'Please enter a value' => '',
 	'Invalid value' => '',
+	'Uplad image' => '',
+	'Select image from the gallery' => '',
+	'Download image' => '',
+	'Do you really want to delete those images?' => '',
 ];

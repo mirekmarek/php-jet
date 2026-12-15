@@ -35,4 +35,5 @@ return [
 	'Edit role <b>%TITLE%</b>' => 'Editace role <b>%TITLE%</b>',
 	'Role <b>%TITLE%</b> has been updated' => 'Role <b>%TITLE%</b> byla upravena',
 	'Role <b>%TITLE%</b> has been created' => 'Role <b>%TITLE%</b> byla vytvořena',
+	'Create new role' => 'Vytvořit novou roli',
 ];

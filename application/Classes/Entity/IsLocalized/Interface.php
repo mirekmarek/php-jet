@@ -26,5 +26,7 @@ interface Entity_IsLocalized_Interface
 	
 	public static function getLocalizedEntityClassName() : string|Entity_IsLocalized_Item_Interface|DataModel_Related_1toN;
 	
+	public static function getLocalizedEntityModelNale() : string;
+	
 
 }

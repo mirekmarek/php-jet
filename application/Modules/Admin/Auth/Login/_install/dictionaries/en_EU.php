@@ -21,4 +21,6 @@ return [
 	'Invalid value' => '',
 	'Week password' => '',
 	'Password verification does not match' => '',
+	'Account is blocked' => '',
+	'<b>Your account is blocked!</b><br/>Please contact your system administrator.' => '',
 ];

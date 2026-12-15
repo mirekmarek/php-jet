@@ -23,4 +23,7 @@ return [
 	'Invalid value' => 'Neplatná hodnota',
 	'Name:' => 'Název:',
 	'Default' => 'Výchozí',
+	'- all -' => '- vše -',
+	'Is active' => 'Je aktivní',
+	'Is not active' => 'Není aktivní',
 ];

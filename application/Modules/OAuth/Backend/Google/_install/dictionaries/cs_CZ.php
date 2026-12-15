@@ -9,4 +9,5 @@ return [
 	'Token Endpoint URL: ' => 'Token Endpoint URL: ',
 	'Please register the following URL in OAuth service: <b>%URL%</b>' => 'Prosím registrujte následující URL v OAuth službě: <b>%URL%</b>',
 	'Configuration has been saved' => 'Konfigurace byla uložena',
+	'User detail Endpoint URL: ' => 'User detail Endpoint URL: ',
 ];
