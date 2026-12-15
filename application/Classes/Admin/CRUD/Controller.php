@@ -50,14 +50,20 @@ abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 	
 	protected string $view_scripts_relative_dir = '';
 	
+	/** @var array<string,string|false>  */
+	protected array $action_to_ACL_map;
+	
 	abstract protected function listingFactory() : DataListing;
 	abstract protected function newItemFactory() : Entity_Interface;
 	abstract protected function itemGetter( string|int $id ) : ?Entity_Interface;
 	
 	/**
-	 * @return array<string,string>
+	 * @return array<string,string|false>
 	 */
-	abstract protected function getActionToACLMap() : array;
+	protected function getActionToACLMap() : array
+	{
+		return $this->action_to_ACL_map;
+	}
 	
 	public function getControllerRouter(): MVC_Controller_Router_CRUD
 	{
@@ -162,10 +168,24 @@ abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 	}
 	
 	
-	
-	/**
-	 *
-	 */
+	protected function logAndConfirmItemUpdated() : void
+	{
+		$item = $this->item;
+		
+		Logger::success(
+			event: $this->updated_log_event,
+			event_message: $this->updated_log_message,
+			context_object_id: $item->getId(),
+			context_object_name: $item->getTitle(),
+			context_object_data: $item
+		);
+		
+		UI_messages::success(
+			Tr::_( $this->updated_ui_message, ['TITLE' => $item->getTitle()] )
+		);
+		
+	}
+
 	public function edit_Action(): void
 	{
 		$item = $this->item;
@@ -178,17 +198,7 @@ abstract class Admin_CRUD_Controller  extends MVC_Controller_Default
 		if( $item->catchEditForm() ) {
 			$item->save();
 			
-			Logger::success(
-				event: $this->updated_log_event,
-				event_message: $this->updated_log_message,
-				context_object_id: $item->getId(),
-				context_object_name: $item->getTitle(),
-				context_object_data: $item
-			);
-			
-			UI_messages::success(
-				Tr::_( $this->updated_ui_message, ['TITLE' => $item->getTitle()] )
-			);
+			$this->logAndConfirmItemUpdated();
 			
 			Http_Headers::reload();
 		}

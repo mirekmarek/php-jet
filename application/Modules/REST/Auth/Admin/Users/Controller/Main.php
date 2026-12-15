@@ -41,6 +41,15 @@ class Controller_Main extends Admin_CRUD_Controller
 	protected string $edit_navigation_title = 'Edit User <b>%TITLE%</b>';
 	protected string $view_navigation_title = 'User detail <b>%TITLE%</b>';
 	
+	protected array $action_to_ACL_map = [
+		'listing'        => Main::ACTION_GET,
+		'view'           => Main::ACTION_GET,
+		'add'            => Main::ACTION_ADD,
+		'edit'           => Main::ACTION_UPDATE,
+		'delete'         => Main::ACTION_DELETE,
+		'reset_password' => Main::ACTION_UPDATE,
+	];
+	
 	public function getControllerRouter(): MVC_Controller_Router_CRUD
 	{
 		if(!$this->router) {
@@ -79,18 +88,7 @@ class Controller_Main extends Admin_CRUD_Controller
 	{
 		return APIUser::get( (string)$id );
 	}
-	
-	protected function getActionToACLMap(): array
-	{
-		return [
-			'listing' => Main::ACTION_GET,
-			'view'    => Main::ACTION_GET,
-			'add'     => Main::ACTION_ADD,
-			'edit'    => Main::ACTION_UPDATE,
-			'delete'  => Main::ACTION_DELETE,
-		];
-	}
-	
+
 	public function reset_password_Action(): void
 	{
 		/**

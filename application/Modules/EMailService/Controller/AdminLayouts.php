@@ -30,6 +30,14 @@ class Controller_AdminLayouts extends Admin_CRUD_Controller
 	protected string $edit_navigation_title = 'Edit e-mail layout <b>%TITLE%</b>';
 	protected string $view_navigation_title = 'e-mail layout detail <b>%TITLE%</b>';
 	
+	protected array $action_to_ACL_map = [
+		'listing' => Main::ACTION_GET_LAYOUT,
+		'view'    => Main::ACTION_GET_LAYOUT,
+		'add'     => Main::ACTION_ADD_LAYOUT,
+		'edit'    => Main::ACTION_UPDATE_LAYOUT,
+		'delete'  => Main::ACTION_DELETE_LAYOUT,
+	];
+	
 	protected function listingFactory(): DataListing
 	{
 		return new EMailLayout_Listing();
@@ -46,15 +54,5 @@ class Controller_AdminLayouts extends Admin_CRUD_Controller
 	{
 		return EMailLayout::get( (string)$id );
 	}
-	
-	protected function getActionToACLMap(): array
-	{
-		return [
-			'listing' => Main::ACTION_GET_LAYOUT,
-			'view'    => Main::ACTION_GET_LAYOUT,
-			'add'     => Main::ACTION_ADD_LAYOUT,
-			'edit'    => Main::ACTION_UPDATE_LAYOUT,
-			'delete'  => Main::ACTION_DELETE_LAYOUT,
-		];
-	}
+
 }

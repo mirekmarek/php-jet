@@ -13,7 +13,6 @@ use Jet\DataListing;
 use Jet\EMail_Template;
 use Jet\Http_Headers;
 use Jet\Http_Request;
-use Jet\Logger;
 use Jet\Mailing;
 use Jet\MVC_Controller_Router_CRUD;
 use Jet\MVC_Layout;
@@ -34,6 +33,21 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 	protected string $edit_navigation_title = 'e-mail template edit <b>%TITLE%</b>';
 	protected string $view_navigation_title = 'e-mail template detail <b>%TITLE%</b>';
 	
+	protected array $action_to_ACL_map = [
+		'add'                   => false,
+		'delete'                => false,
+		'listing'               => Main::ACTION_GET_TEMPLATE,
+		'view'                  => Main::ACTION_GET_TEMPLATE,
+		'send_test_email'       => Main::ACTION_GET_TEMPLATE,
+		'email_preview'         => Main::ACTION_GET_TEMPLATE,
+		'download_message_file' => Main::ACTION_GET_TEMPLATE,
+		'edit'                  => Main::ACTION_UPDATE_TEMPLATE,
+		'add_attachement'       => Main::ACTION_UPDATE_TEMPLATE,
+		'delete_attachement'    => Main::ACTION_UPDATE_TEMPLATE,
+	];
+
+	
+	
 	protected function listingFactory(): DataListing
 	{
 		return new EMailTemplateText_Listing();
@@ -46,28 +60,11 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 		if(!$this->router) {
 			$this->router = parent::getControllerRouter();
 			
-			$this->router->addAction('send_test_email', Main::ACTION_GET_TEMPLATE)->setResolver(function() {
-				return $this->router->resolveItemAction('send_test_email');
-			});
-			
-			$this->router->addAction('email_preview', Main::ACTION_GET_TEMPLATE)->setResolver(function() {
-				return $this->router->resolveItemAction('email_preview');
-			});
-			
-			$this->router->addAction('download_message_file', Main::ACTION_GET_TEMPLATE)->setResolver(function() {
-				return $this->router->resolveItemAction('download_message_file');
-			});
-			
-			$this->router->addAction('add_attachement', Main::ACTION_GET_TEMPLATE)->setResolver(function() {
-				return $this->router->resolveItemAction('add_attachement');
-			});
-			
-			$this->router->addAction('delete_attachement', Main::ACTION_GET_TEMPLATE)->setResolver(function() {
-				return $this->router->resolveItemAction('delete_attachement');
-			});
-			
-			
-			
+			$this->router->addItemAction('send_test_email');
+			$this->router->addItemAction('email_preview');
+			$this->router->addItemAction('download_message_file');
+			$this->router->addItemAction('add_attachement');
+			$this->router->addItemAction('delete_attachement');
 		}
 		return $this->router;
 	}
@@ -78,19 +75,9 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 		throw new RuntimeException('Manual creation is not allowed');
 	}
 	
-	/** @noinspection PhpIncompatibleReturnTypeInspection */
 	protected function itemGetter( int|string $id ): ?Entity_Interface
 	{
 		return EMailTemplateText::get( (string)$id );
-	}
-	
-	protected function getActionToACLMap(): array
-	{
-		return [
-			'listing' => Main::ACTION_GET_TEMPLATE,
-			'view'    => Main::ACTION_GET_TEMPLATE,
-			'edit'    => Main::ACTION_UPDATE_TEMPLATE,
-		];
 	}
 	
 	public function add_attachement_Action() : void
@@ -99,18 +86,7 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 		$item = $this->item;
 		$item->addAttachement( Http_Request::GET()->getString('file') );
 		
-		Logger::success(
-			event: $this->updated_log_event,
-			event_message: $this->updated_log_message,
-			context_object_id: $item->getId(),
-			context_object_name: $item->getTitle(),
-			context_object_data: $item
-		);
-		
-		UI_messages::success(
-			Tr::_( $this->updated_ui_message, ['TITLE' => $item->getTitle()] )
-		);
-		
+		$this->logAndConfirmItemUpdated();
 		
 		Http_Headers::reload(unset_GET_params: ['action', 'file']);
 	}
@@ -122,18 +98,7 @@ class Controller_AdminTemplates extends Admin_CRUD_Controller
 		$item = $this->item;
 		$item->deleteAttachement( Http_Request::GET()->getString('file') );
 		
-		Logger::success(
-			event: $this->updated_log_event,
-			event_message: $this->updated_log_message,
-			context_object_id: $item->getId(),
-			context_object_name: $item->getTitle(),
-			context_object_data: $item
-		);
-		
-		UI_messages::success(
-			Tr::_( $this->updated_ui_message, ['TITLE' => $item->getTitle()] )
-		);
-		
+		$this->logAndConfirmItemUpdated();
 		
 		Http_Headers::reload(unset_GET_params: ['action', 'file']);
 	}

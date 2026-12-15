@@ -35,9 +35,23 @@ class Controller_Main extends Admin_CRUD_Controller
 	protected string $edit_navigation_title = 'Edit article <b>%TITLE%</b>';
 	protected string $view_navigation_title = 'Article detail <b>%TITLE%</b>';
 	
+	protected array $action_to_ACL_map = [
+		'listing' => Main::ACTION_GET,
+		'view'    => Main::ACTION_GET,
+		'add'     => Main::ACTION_ADD,
+		'edit'    => Main::ACTION_UPDATE,
+		'delete'  => Main::ACTION_DELETE,
+	];
+
+	
 	protected function listingFactory(): DataListing
 	{
 		return new Listing();
+	}
+	
+	protected function itemGetter( int|string $id ): ?Entity_Interface
+	{
+		return Article::get( (string)$id );
 	}
 	
 	protected function newItemFactory(): Entity_Interface
@@ -52,19 +66,4 @@ class Controller_Main extends Admin_CRUD_Controller
 		return $new_item;
 	}
 	
-	protected function itemGetter( int|string $id ): ?Entity_Interface
-	{
-		return Article::get( (string)$id );
-	}
-	
-	protected function getActionToACLMap(): array
-	{
-		return [
-			'listing' => Main::ACTION_GET,
-			'view'    => Main::ACTION_GET,
-			'add'     => Main::ACTION_ADD,
-			'edit'    => Main::ACTION_UPDATE,
-			'delete'  => Main::ACTION_DELETE,
-		];
-	}
 }

@@ -8,16 +8,14 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Users;
 
-use Jet\DataModel_Fetch_Instances;
+use Jet\DataModel;
+use JetApplication\Admin_CRUD_Listing;
+use JetApplication\Entity_Interface;
 use JetApplicationModule\Web\Auth\Entity\Visitor;
 
-use Jet\DataListing;
-
-/**
- *
- */
-class Listing extends DataListing
+class Listing extends Admin_CRUD_Listing
 {
+	protected static string|DataModel|Entity_Interface $entity_class = Visitor::class;
 	
 	public function __construct()
 	{
@@ -34,25 +32,5 @@ class Listing extends DataListing
 		
 		$this->addOperation( new Listing_Operation_Block() );
 		$this->addOperation( new Listing_Operation_Unblock() );
-	}
-	
-	
-	protected function getItemList(): DataModel_Fetch_Instances
-	{
-		return Visitor::fetchInstances();
-	}
-	
-	protected function getIdList(): array
-	{
-		$ids = Visitor::fetchIDs( $this->getFilterWhere() );
-		$ids->getQuery()->setOrderBy( $this->getQueryOrderBy() );
-		
-		return $ids->toArray();
-	}
-
-	
-	public function itemGetter( int|string $id ): mixed
-	{
-		return Visitor::get( $id );
 	}
 }

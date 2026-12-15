@@ -35,4 +35,5 @@ interface Entity_Interface
 	public static function getList(): iterable;
 	
 	
+	
 }

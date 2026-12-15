@@ -1,5 +1,4 @@
 <?php
-
 /**
  *
  * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
@@ -9,51 +8,25 @@
 
 namespace JetApplicationModule\Web\Auth\Admin\Roles;
 
-use Jet\DataModel_Fetch_Instances;
+use Jet\DataModel;
+use JetApplication\Admin_CRUD_Listing;
+use JetApplication\Entity_Interface;
 use JetApplicationModule\Web\Auth\Entity\Role;
 
-use Jet\DataListing;
 
-
-/**
- *
- */
-class Listing extends DataListing
+class Listing extends Admin_CRUD_Listing
 {
+	protected static string|DataModel|Entity_Interface $entity_class = Role::class;
+	
 	public function __construct()
 	{
 		$this->addColumn( new Listing_Column_ID() );
 		$this->addColumn( new Listing_Column_Name() );
 		$this->addColumn( new Listing_Column_Description() );
 		
-		$this->setDefaultSort('+name');
-		
 		$this->addFilter( new Listing_Filter_Search() );
 		
-	}
-	
-	
-	/**
-	 * @return Role[]|DataModel_Fetch_Instances
-	 * @noinspection PhpDocSignatureInspection
-	 */
-	protected function getItemList(): DataModel_Fetch_Instances
-	{
-		/** @phpstan-ignore return.type */
-		return Role::getList();
-	}
-	
-	protected function getIdList(): array
-	{
-		$ids = Role::fetchIDs( $this->getFilterWhere() );
-		$ids->getQuery()->setOrderBy( $this->getQueryOrderBy() );
+		$this->setDefaultSort('+name');
 		
-		return $ids->toArray();
 	}
-	
-	public function itemGetter( int|string $id ): mixed
-	{
-		return Role::get( (string)$id );
-	}
-	
 }

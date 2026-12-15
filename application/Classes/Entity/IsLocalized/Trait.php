@@ -11,6 +11,7 @@ namespace JetApplication;
 use Jet\DataModel;
 use Jet\DataModel_Definition;
 use Jet\DataModel_Definition_Property_DataModel;
+use Jet\DataModel_Related_1toN;
 use Jet\Form_Definition;
 use Jet\Locale;
 use Jet\MVC;
@@ -32,12 +33,18 @@ trait Entity_IsLocalized_Trait
 		$this->initLocalized();
 	}
 	
-	
-	public function initLocalized() : void
+	public static function getLocalizedEntityClassName() : string|Entity_IsLocalized_Item_Interface|DataModel_Related_1toN
 	{
 		/** @var DataModel_Definition_Property_DataModel $definition */
 		$definition = static::getDataModelDefinition()->getProperty('localized');
-		$class_name = $definition->getValueDataModelClass();
+		/** @phpstan-ignore return.type */
+		return $definition->getValueDataModelClass();
+	}
+	
+	
+	public function initLocalized() : void
+	{
+		$class_name = static::getLocalizedEntityClassName();
 		
 		$localized = [];
 		foreach( static::getLocales() as $lc_str => $locale ) {

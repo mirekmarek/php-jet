@@ -8,15 +8,15 @@
 
 namespace JetApplicationModule\Content\Articles\Admin;
 
+use Jet\DataModel;
+use JetApplication\Admin_CRUD_Listing;
+use JetApplication\Entity_Interface;
 use JetApplicationModule\Content\Articles\Entity\Article;
-use Jet\DataListing;
-use Jet\DataModel_Fetch_Instances;
 
-/**
- *
- */
-class Listing extends DataListing
+
+class Listing extends Admin_CRUD_Listing
 {
+	protected static string|DataModel|Entity_Interface $entity_class = Article::class;
 	
 	public function __construct()
 	{
@@ -33,32 +33,4 @@ class Listing extends DataListing
 		$this->addExport( new Listing_Export_CSV() );
 	}
 	
-	
-	protected function getItemList(): DataModel_Fetch_Instances
-	{
-		return Article::fetchInstances(
-			/*
-			load_filter: [
-				'-article.',
-				'article.internal_name',
-				'article.internal_description',
-				'article_localized.text',
-				'article_localized.title',
-			]
-			*/
-		);
-	}
-	
-	protected function getIdList(): array
-	{
-		$ids = Article::fetchIDs( $this->getFilterWhere() );
-		$ids->getQuery()->setOrderBy( $this->getQueryOrderBy() );
-		
-		return $ids->toArray();
-	}
-	
-	public function itemGetter( int|string $id ): mixed
-	{
-		return Article::get( (string)$id );
-	}
 }

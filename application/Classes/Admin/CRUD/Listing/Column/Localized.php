@@ -13,8 +13,6 @@ use Jet\UI;
 
 abstract class Admin_CRUD_Listing_Column_Localized extends DataListing_Column
 {
-	protected string|Entity_IsLocalized_Interface $entity_class_name;
-	
 	abstract protected function getText( Entity_IsLocalized_Item_Interface $item ) : string;
 	protected function getExportText( Entity_IsLocalized_Item_Interface $item ) : string
 	{
@@ -77,7 +75,11 @@ abstract class Admin_CRUD_Listing_Column_Localized extends DataListing_Column
 	 */
 	public function getExportHeader() : null|string|array
 	{
-		$class = $this->entity_class_name;
+		/** @var Admin_CRUD_Listing $listing */
+		$listing = $this->listing;
+		
+		/** @var Entity_IsLocalized_Interface $class */
+		$class = $listing::getEntityClass();
 		
 		$header = [];
 		foreach($class::getLocales() as $locale) {

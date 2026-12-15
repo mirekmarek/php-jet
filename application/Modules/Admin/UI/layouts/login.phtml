@@ -1,6 +1,7 @@
 <?php
 use Jet\Locale;
 use Jet\SysConf_URI;
+use JetApplication\Application_Service_Admin;
 
 require_once 'parts/init_libs.php';
 ?>
@@ -32,6 +33,8 @@ require_once 'parts/init_libs.php';
 
 </head>
 <body>
+	<?= Application_Service_Admin::UI()->renderMainElements()?>
+
 	<main class="login-wrapper">
 		<jet_layout_main_position/>
 	</main>

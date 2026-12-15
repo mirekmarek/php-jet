@@ -55,6 +55,8 @@ class Controller_Main extends MVC_Controller_Default
 					'add'     => Main::ACTION_ADD_GALLERY,
 					'edit'    => Main::ACTION_UPDATE_GALLERY,
 					'delete'  => Main::ACTION_DELETE_GALLERY,
+					'image_upload' => Main::ACTION_ADD_IMAGE,
+					'image_delete' => Main::ACTION_DELETE_IMAGE
 				]
 			);
 
