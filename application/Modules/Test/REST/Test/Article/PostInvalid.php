@@ -32,14 +32,12 @@ class Test_Article_PostInvalid extends Test_Abstract
 	public function test(): void
 	{
 		$data = [
-			'date_time' => 'xxxxx',
-			'localized' =>
-				[
-				]
+			'inernal_name' => ''
 		];
 
 		foreach( Article::getLocales() as $locale_str => $locale ) {
 			$data['localized'][$locale_str] = [
+				'date_time' => 'xxxxx',
 				'title'      => '',
 				'annotation' => '',
 				'text'       => '',

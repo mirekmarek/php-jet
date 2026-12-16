@@ -10,7 +10,6 @@ namespace JetApplication;
 
 use Jet\Application_Service_MetaInfo;
 use Jet\Locale;
-use Jet\MVC;
 use Jet\MVC_Page_Interface;
 
 #[Application_Service_MetaInfo(

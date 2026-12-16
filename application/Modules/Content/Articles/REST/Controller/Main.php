@@ -91,10 +91,19 @@ class Controller_Main extends MVC_Controller_REST
 	 */
 	public function list_Action(): void
 	{
+		$list = Article::getList();
+		$list->setLoadFilter([
+			'article.*',
+			'article_localized.locale',
+			'article_localized.is_active',
+			'article_localized.title',
+			'article_localized.date_time',
+		]);
+		
 		$this->responseData(
 			$this->handleDataPagination(
 				$this->handleOrderBy(
-					Article::getList(),
+					$list,
 					[
 						'title'     => 'article_localized.title',
 						'date_time' => 'article_localized.date_time'

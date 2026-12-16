@@ -35,14 +35,12 @@ class Test_Article_Post extends Test_Abstract
 	{
 
 		$data = [
-			'date_time' => Data_DateTime::now()->toString(),
-			'localized' =>
-				[
-				]
+			'internal_name' => 'REST API test '.time()
 		];
 
 		foreach( Article::getLocales() as $locale_str => $locale ) {
 			$data['localized'][$locale_str] = [
+				'date_time' => Data_DateTime::now()->toString(),
 				'title'      => 'test title (' . $locale->getLanguageName( $locale ) . ') ' . time(),
 				'annotation' => 'annotation annotation',
 				'text'       => 'text text text',

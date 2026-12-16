@@ -40,14 +40,12 @@ class Test_Article_PutInvalid extends Test_Abstract
 		$id = $this->data['articles'][0]['id'];
 
 		$data = [
-			'date_time' => 'xxxx',
-			'localized' =>
-				[
-				]
+			'internal_name' => ''
 		];
 
 		foreach( Article::getLocales() as $locale_str => $locale ) {
 			$data['localized'][$locale_str] = [
+				'date_time' => 'xxxx',
 				'title'      => '',
 				'annotation' => '',
 				'text'       => '',

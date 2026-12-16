@@ -42,14 +42,12 @@ class Test_Article_Put extends Test_Abstract
 		$id = $this->data['articles'][0]['id'];
 
 		$data = [
-			'date_time' => Data_DateTime::now()->toString(),
-			'localized' =>
-				[
-				]
+			'internal_name' => 'REST API test '.time()
 		];
 
 		foreach( Article::getLocales() as $locale_str => $locale ) {
 			$data['localized'][$locale_str] = [
+				'date_time' => Data_DateTime::now()->toString(),
 				'title'      => 'test title ' . time(),
 				'annotation' => 'annotation annotation ' . time(),
 				'text'       => 'text text text ' . time(),
