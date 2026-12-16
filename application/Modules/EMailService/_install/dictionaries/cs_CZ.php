@@ -58,4 +58,8 @@ return [
 	'Attachements' => 'Přílohy',
 	'Delete attachement' => 'Smazat přílohu',
 	'Class' => 'Třída',
+	'Create new item' => 'Vytvořit nový',
+	'e-mail layout <b>%TITLE%</b> has been deleted' => 'e-mail layout <b>%TITLE%</b> byl smazán',
+	'Locale:' => 'Lokalizace:',
+	'e-mail layout <b>%TITLE%</b> has been updated' => 'e-mail layout <b>%TITLE%</b> byl upraven',
 ];

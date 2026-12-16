@@ -5,4 +5,7 @@ return [
 	'Caught raw value' => '',
 	'Caught value' => '',
 	'Raw input' => '',
+	'Entity input catcher' => '',
+	'Input' => '',
+	'Entity' => '',
 ];

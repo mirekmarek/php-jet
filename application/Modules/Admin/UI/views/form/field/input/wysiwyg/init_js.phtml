@@ -1,0 +1,147 @@
+<?php
+use Jet\MVC_View;
+use Jet\Form_Renderer_Field_Input_WYSIWYG;
+use Jet\Locale;
+use JetApplication\Admin_Form_Field_WYSIWYG;
+
+/**
+ * @var MVC_View $this
+ * @var Form_Renderer_Field_Input_WYSIWYG $r
+ * @var Admin_Form_Field_WYSIWYG $field
+ */
+$r = $this->getRaw('renderer');
+$field = $r->getField();
+
+
+$language = Locale::getCurrentLocale()->getLanguage();
+
+
+$id = $field->getId();
+
+$editor_config = [
+	'height' => 600,
+	'directionality' => 'ltr',
+	'skin' => 'tinymce-5',
+	'menubar' => false,
+	'branding' => false,
+	'promotion' => false,
+	'relative_urls' => false,
+	'remove_script_host' => true,
+	'convert_urls' => false,
+	'plugins' => [
+		'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+		'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+		'insertdatetime', 'media', 'table', 'help', 'wordcount'
+	],
+	'toolbar' => 'undo redo | blocks fontfamily fontsize | ' .
+		'bold italic underline strikethrough forecolor backcolor | ' .
+		'alignleft aligncenter alignright alignjustify | ' .
+		'bullist numlist outdent indent | table custom_link unlink image media | ' .
+		'removeformat code fullscreen preview',
+];
+
+$editor_config['selector'] = '#'.$id;
+if($language!='en') {
+	$editor_config['language'] = $language;
+	$editor_config['language_url'] = "https://cdn.jsdelivr.net/npm/tinymce-i18n@23.10.9/langs6/{$language}.js";
+}
+
+$config_json = json_encode($editor_config);
+
+
+?>
+<script>
+
+	{
+		const selectLink = {
+			select: ( onSelect ) => {
+				alert('test');
+				onSelect('test');
+			}
+		};
+		
+		const config = <?= $config_json ?>;
+
+		config.file_picker_types = 'image';
+		config.file_picker_callback = function (callback, value, meta) {
+			if (meta.filetype === 'image') {
+				selectImage.selectURL(
+					(URL) => {
+						callback(URL, { alt: '' });
+					},
+					'<?=$field->getContextObjectClass();?>',
+					'<?=$field->getContextObjectId()?>',
+					'<?=$field->getContextSpecification()?>'
+				);
+			}
+		};
+
+		config.setup = function (editor) {
+			let is_syncing_from_editor = false;
+
+			editor.ui.registry.addToggleButton('custom_link', {
+				icon: 'link',
+				tooltip: 'Odkaz',
+				onSetup: function (api) {
+					const nodeChangeHandler = () => {
+						const anchor = editor.dom.getParent(editor.selection.getNode(), 'a');
+						api.setActive(Boolean(anchor));
+					};
+					editor.on('NodeChange', nodeChangeHandler);
+					return () => editor.off('NodeChange', nodeChangeHandler);
+				},
+				onAction: function () {
+					const selected_node = editor.selection.getNode();
+					const existing_anchor = editor.dom.getParent(selected_node, 'a');
+
+					selectLink.select(
+						(URL) => {
+							if (!URL) {
+								return;
+							}
+
+							if (existing_anchor) {
+								editor.dom.setAttrib(existing_anchor, 'href', URL);
+							} else {
+								const selected_html = editor.selection.getContent();
+								const link_content = selected_html || editor.dom.encode(URL);
+								const html = editor.dom.createHTML('a', { href: URL }, link_content);
+								editor.insertContent(html);
+							}
+
+							editor.save();
+						}
+					);
+				}
+			});
+
+			editor.on('change blur SetContent', function () {
+				is_syncing_from_editor = true;
+				editor.save();
+				is_syncing_from_editor = false;
+			});
+
+			editor.on('init', function () {
+				const textarea = editor.getElement();
+				const descriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+
+				if (textarea && descriptor && descriptor.set) {
+					Object.defineProperty(textarea, 'value', {
+						configurable: true,
+						get: function () {
+							return descriptor.get.call(this);
+						},
+						set: function (val) {
+							descriptor.set.call(this, val);
+							if (!is_syncing_from_editor && !editor.hasFocus()) {
+								editor.setContent(val || '');
+							}
+						}
+					});
+				}
+			});
+		};
+
+		tinymce.init(config);
+	}
+</script>

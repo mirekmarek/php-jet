@@ -8,18 +8,11 @@
 
 namespace JetApplication;
 
-use Jet\DataModel_Definition;
 use Jet\DataModel_Fetch_Instances;
 use Jet\Form;
 
 trait Entity_Trait
 {
-	#[DataModel_Definition(
-		is_id: true
-	)]
-	protected string $id = '';
-	
-	
 	protected ?Form $_form_add = null;
 	
 	protected ?Form $_form_edit = null;
@@ -67,7 +60,7 @@ trait Entity_Trait
 	}
 	
 	
-	public function getId(): string
+	public function getId(): int|string
 	{
 		return $this->id;
 	}

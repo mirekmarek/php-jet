@@ -14,4 +14,11 @@ return [
 	'E-mail %EMAIL% is already in use.' => 'E-mail %EMAIL%is je již používán.',
 	'Thank you for your sign up' => 'Děkujeme za vaši registraci',
 	'Continue' => 'Pokračovat',
+	'Sign In / Sign Up with your Facebook account' => '',
+	'Sign In / Sign Up with your GitHub account' => '',
+	'Sign In / Sign Up with your Google account' => '',
+	'Invalid value' => '',
+	'Invalid e-mail domain' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

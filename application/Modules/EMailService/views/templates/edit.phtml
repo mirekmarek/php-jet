@@ -34,7 +34,7 @@ $template = $item->getTemplateInstance();
 
 /** @var Admin_Form_Field_WYSIWYG $editor */
 $editor = $form->field( 'body_html' );
-$editor->setContext( $item );
+$editor->setContext( $item->getLocale(), $item );
 $form->field('body_txt')->input()->addCustomCssStyle("height:400px");
 
 $image_manager = Application_Service_Admin::ImageManager();

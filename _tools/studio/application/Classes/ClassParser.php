@@ -207,7 +207,10 @@ class ClassParser
 
 				case T_CLASS:
 
-					if( $this->tokens[$this->index - 1]->text != '::' ) {
+					if(
+						$this->tokens[$this->index - 1]->text != '::' &&
+						$this->tokens[$this->index - 2]->text != 'new'
+					) {
 						ClassParser_Class::parse( $this );
 					}
 

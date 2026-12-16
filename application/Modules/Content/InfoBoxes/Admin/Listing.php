@@ -1,0 +1,36 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\InfoBoxes\Admin;
+
+use Jet\DataModel;
+use JetApplication\Admin_CRUD_Listing;
+use JetApplication\Entity_Interface;
+use JetApplicationModule\Content\InfoBoxes\Entity\InfoBox;
+
+
+class Listing extends Admin_CRUD_Listing
+{
+	protected static string|DataModel|Entity_Interface $entity_class = InfoBox::class;
+	
+	public function __construct()
+	{
+		$this->addColumn( new Listing_Column_IternalCode() );
+		$this->addColumn( new Listing_Column_IternalName() );
+		$this->addColumn( new Listing_Column_IternalDescription() );
+		$this->addColumn( new Listing_Column_IsActive() );
+		
+		$this->addFilter( new Listing_Filter_Search() );
+		$this->addFilter( new Listing_Filter_IsActive() );
+		
+		$this->addOperation( new Listing_Operation_Delete() );
+		
+		$this->addExport( new Listing_Export_CSV() );
+	}
+	
+}

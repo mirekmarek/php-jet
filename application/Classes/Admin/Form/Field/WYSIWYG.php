@@ -11,6 +11,7 @@ namespace JetApplication;
 use Jet\Factory_Form;
 use Jet\Form_Field;
 use Jet\Form_Field_WYSIWYG;
+use Jet\Locale;
 
 class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 {
@@ -18,12 +19,15 @@ class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 	
 	protected Entity_Interface $context_object;
 	protected string $context_specification = '';
+	protected ?Locale $context_locale;
 	
 	public function setContext(
+		?Locale $contect_locale,
 		Entity_Interface $context_object,
 		string $context_specification=''
 	) : void
 	{
+		$this->context_locale = $contect_locale;
 		$this->context_object = $context_object;
 		$this->context_specification = $context_specification;
 		
@@ -49,6 +53,10 @@ class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 		return $this->context_specification;
 	}
 	
+	public function contectLocale() : ?Locale
+	{
+		return $this->context_locale;
+	}
 	
 	
 	public static function register() : void

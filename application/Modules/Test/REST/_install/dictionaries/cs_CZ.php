@@ -36,4 +36,7 @@ return [
 	'REST API Tests - client login' => 'REST API Testy - přihlášení klienta',
 	'Please enter username' => 'Prosím zadejte uživatelské jméno',
 	'Please enter password' => 'Prosím zadejte uživatelské heslo',
+	'Invalid value' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

@@ -1,0 +1,23 @@
+<?php
+return [
+	'InfoBoxes' => '',
+	'Title' => '',
+	'Date and time' => '',
+	'Create a new Info Box' => '',
+	'Edit info box <b>%TITLE%</b>' => '',
+	'Select image' => '',
+	'Invalid date format' => '',
+	'Please enter title' => '',
+	'Annotation' => '',
+	'Text' => '',
+	'Info Box <b>%TITLE%</b> has been updated' => '',
+	'Get info box data' => '',
+	'Add new info box' => '',
+	'Update info box' => '',
+	'Delete info box' => '',
+	'InfoBoxes - Admin' => '',
+	'Info Box <b>%TITLE%</b> has been created' => '',
+	'Info Box <b>%TITLE%</b> has been deleted' => '',
+	'Title image' => '',
+	'Admin / Content / InfoBoxes' => '',
+];

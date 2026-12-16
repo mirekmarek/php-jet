@@ -1,0 +1,69 @@
+<?php
+namespace JetApplicationModule\Content\InfoBoxes\Admin;
+
+use Jet\Locale;
+use Jet\MVC_View;
+use Jet\Form;
+
+use Jet\Tr;
+use JetApplication\Admin_Form_Field_WYSIWYG;
+use JetApplication\Application_Service_Admin;
+use JetApplicationModule\Content\InfoBoxes\Entity\InfoBox;
+
+/**
+ * @var MVC_View $this
+ * @var Form $form
+ * @var InfoBox $item
+ */
+$item = $this->getRaw( 'item' );
+$form = $this->getRaw( 'form' );
+
+$image_manager = Application_Service_Admin::ImageManager();
+
+echo $image_manager?->includeSelectImageDialog();
+?>
+
+
+
+<div class="toolbar" id="main-toolbar">
+	<?= Application_Service_Admin::UI()->renderEditToolber( $this ); ?>
+</div>
+
+<div id="main-col">
+	<?= $form->start(); ?>
+
+	<div class="form-fields">
+	<?= $form->field( 'internal_name' ) ?>
+	<?= $form->field( 'internal_code' ) ?>
+	<?= $form->field( 'internal_description' ) ?>
+	</div>
+
+	<fieldset>
+		<legend><?=Tr::_('Content')?></legend>
+
+		<?=Application_Service_Admin::UI()->renderLocalized(
+			$item::getLocales(),
+			$form,
+			function( Locale $locale ) use ($form, $image_manager, $item) : void {
+
+				$prefix = '/localized/'.$locale.'/';
+
+				/**
+				 * @var Admin_Form_Field_WYSIWYG $text_field
+				 */
+				$content_field = $form->field( $prefix . 'content' );
+
+				$content_field->setContext( $item );
+
+
+				echo '<div class="form-fields">';
+				echo $form->field( $prefix . 'is_active' );
+				echo $form->field( $prefix . 'content' );
+				echo '</div>';
+			}
+		);?>
+	</fieldset>
+	<?= $form->end(); ?>
+</div>
+
+<br><br><br><br><br><br>

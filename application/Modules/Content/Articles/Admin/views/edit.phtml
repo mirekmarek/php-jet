@@ -59,7 +59,7 @@ echo $image_manager?->includeSelectImageDialog();
 				$text_field = $form->field( $prefix . 'text' );
 				$image_field = $form->field( $prefix . 'title_image' );
 
-				$text_field->setContext( $item );
+				$text_field->setContext( $locale, $item );
 				$image_field->setContext( $item );
 
 				echo '<div class="form-fields">';

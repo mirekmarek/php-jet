@@ -21,4 +21,7 @@ return [
 	'Perform operation' => '',
 	'Filter' => '',
 	'Next item' => '',
+	'- all -' => '',
+	'Is active' => '',
+	'Is not active' => '',
 ];

@@ -9,14 +9,18 @@ namespace JetApplicationModule\EMailService;
 
 use Jet\DataModel;
 use Jet\DataModel_Definition;
-use Jet\DataModel_Fetch_Instances;
 use Jet\DataModel_IDController_AutoIncrement;
 use Jet\EMail_Template_Layout_Interface;
-use Jet\Form;
 use Jet\Form_Field;
 use Jet\Form_Definition;
+use Jet\Locale;
+use Jet\MVC;
+use Jet\UI;
+use JetApplication\Entity_HasInternalParams_Interface;
+use JetApplication\Entity_HasInternalParams_Trait;
 use JetApplication\Entity_Interface;
 use JetApplication\Admin_Form_Field_WYSIWYG;
+use JetApplication\Entity_Trait;
 
 #[DataModel_Definition(
 	name: 'layout',
@@ -26,44 +30,33 @@ use JetApplication\Admin_Form_Field_WYSIWYG;
 		'id_property_name' => 'id'
 	]
 )]
-class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, Entity_Interface
+class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, Entity_Interface, Entity_HasInternalParams_Interface
 {
-	protected ?Form $_form_edit = null;
-	protected ?Form $_form_add = null;
+	use Entity_Trait;
+	use Entity_HasInternalParams_Trait;
 
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID_AUTOINCREMENT,
 		is_id: true
 	)]
 	protected int $id = 0;
-
 	
 	#[DataModel_Definition(
-		type: DataModel::TYPE_STRING,
-		max_len: 255
+		type: DataModel::TYPE_LOCALE
 	)]
 	#[Form_Definition(
-		type: Form_Field::TYPE_INPUT,
-		label: 'Internal name:',
-		is_required: false,
-		error_messages: [
-		]
-	)]
-	protected string $internal_name = '';
-	
-	#[DataModel_Definition(
-		type: DataModel::TYPE_STRING,
-		max_len: 65535
-	)]
-	#[Form_Definition(
-		type: Form_Field::TYPE_TEXTAREA,
-		label: 'Internal description:',
-		is_required: false,
-		error_messages: [
-		]
-	)]
-	protected string $internal_description = '';
+		type: Form_Field::TYPE_SELECT,
+		label: 'Locale:',
+		is_required: true,
+		select_options_creator: [
+			self::class,
+			'getLocalesScope'
+		],
 
+	)]
+	protected ?Locale $locale = null;
+	
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 9999999
@@ -89,74 +82,38 @@ class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, 
 		]
 	)]
 	protected string $layout_html = '%body%';
-
-	public function getEditForm() : Form
-	{
-		if(!$this->_form_edit) {
-			$this->_form_edit = $this->createForm('edit_form');
-		}
-		
-		return $this->_form_edit;
-	}
-
-	public function catchEditForm() : bool
-	{
-		return $this->getEditForm()->catch();
-	}
-
-	public function getAddForm() : Form
-	{
-		if(!$this->_form_add) {
-			$this->_form_add = $this->createForm('add_form');
-		}
-		
-		return $this->_form_add;
-	}
-
-	public function catchAddForm() : bool
-	{
-		return $this->getAddForm()->catch();
-	}
-
-	public static function get( int|string $id ) : static|null
-	{
-		return static::load( $id );
-	}
-
+	
 	/**
-	 * @noinspection PhpDocSignatureInspection
-	 * @return static[]|DataModel_Fetch_Instances
+	 * @return array<string,string>
 	 */
-	public static function getList() : iterable
+	public static function getLocalesScope() : array
 	{
-		$where = [];
+		$scope = [];
+		foreach(MVC::getBases() as $base) {
+			foreach($base->getLocales(false) as $locale) {
+				/** @var Locale $locale */
+				$scope[$locale->toString()] = strip_tags(UI::flag($locale)).' '.$locale->getName();
+			}
+		}
 		
-		return static::fetchInstances( $where );
-	}
-
-	public function getId() : int
-	{
-		return $this->id;
+		return $scope;
 	}
 	
-	public function getInternalName(): string
+	public function getLocale(): ?Locale
 	{
-		return $this->internal_name;
+		return $this->locale;
 	}
 	
-	public function setInternalName( string $internal_name ): void
+	public function setLocale( null|Locale|string $locale ): void
 	{
-		$this->internal_name = $internal_name;
-	}
-	
-	public function getInternalDescription(): string
-	{
-		return $this->internal_description;
-	}
-	
-	public function setInternalDescription( string $internal_description ): void
-	{
-		$this->internal_description = $internal_description;
+		if(is_string($locale)) {
+			if(!$locale) {
+				$locale = null;
+			} else {
+				$locale = new Locale($locale);
+			}
+		}
+		$this->locale = $locale;
 	}
 	
 	public function setLayoutTxt( string $text ) : void
@@ -182,19 +139,26 @@ class EMailLayout extends DataModel implements EMail_Template_Layout_Interface, 
 	/**
 	 * @return array<string,string>
 	 */
-	public static function getScope() : array
+	public static function getScope( ?Locale $locale=null ) : array
 	{
 		$templates = [
 			'' => ''
 		];
 		
-		$_templates = static::dataFetchPairs(
-			select: ['id', 'internal_name'],
+		$where = [];
+		
+		if($locale) {
+			$where = ['locale'=>$locale];
+		}
+		
+		$_templates = static::dataFetchAll(
+			select: ['id', 'internal_name', 'locale'],
+			where: $where,
 			order_by: ['internal_name']
 		);
 		
-		foreach($_templates as $id=>$name) {
-			$templates[$id] = $name;
+		foreach($_templates as $lj) {
+			$templates[$lj['id']] = strip_tags(UI::flag($lj['locale'])).' '.$lj['internal_name'];
 		}
 		
 		return $templates;

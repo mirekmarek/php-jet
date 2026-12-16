@@ -1,0 +1,12 @@
+<?php
+use JetApplicationModule\Content\InfoBoxes\Entity\InfoBox_Localized;
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ * @var InfoBox_Localized $info_box
+ */
+$info_box = $this->getRaw( 'info_box' );
+
+echo $info_box->getContent();
+

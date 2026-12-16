@@ -111,7 +111,7 @@ abstract class ClassFinder {
 			} catch( ClassParser_Exception $ex ) {
 				$this->problems[$path] = $ex->getMessage() . '<br>' . str_replace(
 						"\t", '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;',
-						nl2br( $ex->getInvalidSourceCode() )
+						nl2br( $ex->getInvalidSourceCode().'<br><br>'.$ex->getTraceAsString() )
 					);
 			} catch( Exception|Error $ex ) {
 				$this->problems[$path] = get_class( $ex ) . ':' . $ex->getMessage();

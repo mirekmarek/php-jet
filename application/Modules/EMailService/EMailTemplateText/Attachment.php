@@ -64,9 +64,9 @@ class EMailTemplateText_Attachment extends DataModel_Related_1toN implements EMa
 		return $this->template_id;
 	}
 	
-	public function setTemplateId( int $template_id ): void
+	public function setTemplateId( string|int $template_id ): void
 	{
-		$this->template_id = $template_id;
+		$this->template_id = (int)$template_id;
 	}
 	
 	public function getFileId(): string

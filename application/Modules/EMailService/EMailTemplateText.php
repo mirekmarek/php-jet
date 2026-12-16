@@ -9,12 +9,11 @@ namespace JetApplicationModule\EMailService;
 
 use Jet\DataModel;
 use Jet\DataModel_Definition;
-use Jet\DataModel_Fetch_Instances;
 use Jet\DataModel_IDController_AutoIncrement;
 use Jet\EMail_Template;
 use Jet\EMail_Template_Text_Attachment_Interface;
 use Jet\EMail_Template_Text_Interface;
-use Jet\Form;
+use Jet\Form_Field_Select;
 use Jet\Locale;
 use Jet\Form_Field;
 use Jet\Form_Definition;
@@ -22,6 +21,7 @@ use Jet\Mailing_Email;
 use JetApplication\Application_Service_General;
 use JetApplication\Entity_Interface;
 use JetApplication\Admin_Form_Field_WYSIWYG;
+use JetApplication\Entity_Trait;
 
 #[DataModel_Definition(
 	name: 'email_template_text',
@@ -33,9 +33,7 @@ use JetApplication\Admin_Form_Field_WYSIWYG;
 )]
 class EMailTemplateText extends DataModel implements EMail_Template_Text_Interface, Entity_Interface
 {
-	protected ?Form $_form_edit = null;
-	
-	protected ?Form $_form_add = null;
+	use Entity_Trait;
 
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID_AUTOINCREMENT,
@@ -177,8 +175,8 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 		type: Form_Field::TYPE_SELECT,
 		label: 'Layout:',
 		is_required: false,
-		select_options_creator: [
-			self::class,
+		creator: [
+			'this',
 			'getTemplatesScope'
 		],
 		error_messages: [
@@ -195,56 +193,6 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 	)]
 	protected array $attachments = [];
 	
-
-	public function getEditForm() : Form
-	{
-		if(!$this->_form_edit) {
-			$this->_form_edit = $this->createForm('edit_form');
-		}
-		
-		return $this->_form_edit;
-	}
-
-	public function catchEditForm() : bool
-	{
-		return $this->getEditForm()->catch();
-	}
-
-	public function getAddForm() : Form
-	{
-		if(!$this->_form_add) {
-			$this->_form_add = $this->createForm('add_form');
-		}
-		
-		return $this->_form_add;
-	}
-
-	public function catchAddForm() : bool
-	{
-		return $this->getAddForm()->catch();
-	}
-
-	public static function get( int|string $id ) : static|null
-	{
-		return static::load( $id );
-	}
-
-	/**
-	 * @noinspection PhpDocSignatureInspection
-	 * @return static[]|DataModel_Fetch_Instances
-	 */
-	public static function getList() : iterable
-	{
-		$where = [];
-		
-		return static::fetchInstances( $where );
-	}
-
-	public function getId() : int
-	{
-		return $this->id;
-	}
-
 	public function setTemplateClassName( string $value ) : void
 	{
 		$this->template_class_name = $value;
@@ -400,12 +348,13 @@ class EMailTemplateText extends DataModel implements EMail_Template_Text_Interfa
 		return $this->attachments;
 	}
 	
-	/**
-	 * @return array<string,string>
-	 */
-	public static function getTemplatesScope() : array
+	public function getTemplatesScope( Form_Field_Select $field ) : Form_Field_Select
 	{
-		return EMailLayout::getScope();
+		$field->setSelectOptions(
+			EMailLayout::getScope( $this->getLocale() )
+		);
+		
+		return $field;
 	}
 	
 	public function getTitle(): string

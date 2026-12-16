@@ -20,8 +20,10 @@ class EMailLayout_Listing extends DataListing
 	public function __construct()
 	{
 		$this->addColumn( new EMailLayout_Listing_Column_InternalName() );
+		$this->addColumn( new EMailLayout_Listing_Column_Locale() );
 		
 		$this->addFilter( new EMailLayout_Listing_Filter_Search() );
+		$this->addFilter( new EMailLayout_Listing_Filter_Locale() );
 		
 		$this->setColumnViewRelativeDir('layouts/list/column/');
 		$this->setFilterViewRelativeDir('layouts/list/filter/');

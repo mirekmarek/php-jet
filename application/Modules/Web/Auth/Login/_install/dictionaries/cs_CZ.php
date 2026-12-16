@@ -26,4 +26,10 @@ return [
 	'<b>Your account is blocked!</b><br/>Please contact your system administrator.' => '<b>Váš uživatelský účet je zablokován!</b><br/>Prosím kontaktujte vašeho správce systému.',
 	'Invalid username or password!' => 'Neplatné uživatelské jméno, nebo heslo',
 	'I forget my password' => 'Nepamatuji si heslo',
+	'Sign In / Sign Up with your Facebook account' => '',
+	'Sign In / Sign Up with your GitHub account' => '',
+	'Sign In / Sign Up with your Google account' => '',
+	'Invalid value' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

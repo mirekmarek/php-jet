@@ -22,7 +22,8 @@ $item = $this->getRaw( 'item' );
 
 /** @var Admin_Form_Field_WYSIWYG $editor */
 $editor = $form->field( 'layout_html' );
-$editor->setContext( $item );
+
+$editor->setContext( $item->getLocale(),  $item );
 $form->field('layout_txt')->input()->addCustomCssStyle("height:400px");
 
 $image_manager = Application_Service_Admin::ImageManager();
@@ -37,6 +38,7 @@ $image_manager = Application_Service_Admin::ImageManager();
 <div id="main-col">
 	<?= $form->start() ?>
 	<div class="form-fields">
+	<?= $form->field( 'locale' ) ?>
 	<?= $form->field( 'internal_name' ) ?>
 	<?= $form->field( 'internal_description' ) ?>
 	<?= $form->field( 'layout_txt' ) ?>
