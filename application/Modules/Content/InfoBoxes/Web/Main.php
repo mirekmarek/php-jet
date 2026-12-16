@@ -19,6 +19,6 @@ class Main extends Application_Module implements Application_Service_Web_InfoBox
 	{
 		$infobox = InfoBox_Localized::getActiveByCode( $internal_code );
 		
-		return $infobox?->getContent( process_content: true );
+		return $infobox?->getContent( process_content: true )??'';
 	}
 }

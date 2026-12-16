@@ -11,8 +11,5 @@ namespace JetApplicationModule\Content\InfoBoxes\Entity;
 use Jet\Application_Module;
 
 class Main extends Application_Module {
-	public static function installPredefinedInfoBoxes() : void
-	{
-		//TODO:
-	}
+
 }
