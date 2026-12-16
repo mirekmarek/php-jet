@@ -66,7 +66,7 @@ foreach( $gallery->getImages() as $image):
 		</div>
 		<div class="select-image">
 			<?php if($select_image_mode):
-				echo UI::button( Tr::_('Select image') )->setOnClick("parent.dialogSelectImage_select({id:'".$image->getId()."',URI:'".$thb_url."',thb_URI:'".$thb->getURI()."'})")->setClass(UI_button::CLASS_SUCCESS)->setSize(UI_button::SIZE_SMALL);
+				echo UI::button( Tr::_('Select image') )->setOnClick("parent.dialogSelectImage_select({id:'".$image->getId()."',URI:'".$url."',thb_URI:'".$thb_url."'})")->setClass(UI_button::CLASS_SUCCESS)->setSize(UI_button::SIZE_SMALL);
 			endif; ?>
 		</div>
 	</div>
