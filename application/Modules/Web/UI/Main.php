@@ -14,6 +14,7 @@ use Jet\Factory_MVC;
 use Jet\MVC;
 use Jet\SysConf_Jet_Form;
 use Jet\SysConf_Jet_UI;
+use Jet\Tr;
 use JetApplication\Application_Service_Web_UI;
 
 
@@ -29,9 +30,14 @@ class Main extends Application_Module implements Application_Service_Web_UI
 	
 	public function renderPaginator( Data_Paginator $paginator ): string
 	{
-		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
-		$view->setVar('paginator', $paginator);
-		
-		return $view->render('paginator');
+		return Tr::setCurrentDictionaryTemporary(
+			dictionary: $this->module_manifest->getName(),
+			action: function() use ($paginator) {
+				$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
+				$view->setVar('paginator', $paginator);
+				
+				return $view->render('paginator');
+			}
+		);
 	}
 }

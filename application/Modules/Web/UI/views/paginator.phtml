@@ -2,40 +2,60 @@
 
 use Jet\Data_Paginator;
 use Jet\MVC_View;
+use Jet\UI;
+use Jet\UI_button;
+use Jet\Tr;
 
 /**
  * @var MVC_View $this
  * @var Data_Paginator $paginator
  */
 $paginator = $this->getRaw( 'paginator' );
+
+if( $paginator->getPagesCount() < 2 ) {
+	return;
+}
+
+$current_page = $paginator->getCurrentPageNo();
 ?>
-
-
-<?php if($paginator->getPagesCount()>1): ?>
-	<div style="background-color: #eeeeee;padding: 10px;">
-		<div style="display: inline-block;width: 30px;">
-			<?php if( ($p_URL = $paginator->getPrevPageURL()) ): ?>
-				<a href="<?= $p_URL; ?>" class="btn btn-light">&lt;</a>
-			<?php endif ?>
-		</div>
-		<div style="display: inline-block;width: 400px;text-align: center">
-			<?php foreach( $paginator->getPagesURL() as $p_no => $p_URL ): ?>
-				<?php if( $p_no == $paginator->getCurrentPageNo() ): ?>
-					<strong class="btn btn-info"><?php echo $p_no; ?></strong>
-				<?php else: ?>
-					<a href="<?= $p_URL; ?>" class="btn btn-light btn-sm"><?= $p_no; ?></a>
-				<?php endif; ?>
-			<?php endforeach; ?>
-		
-		</div>
-		<div style="display: inline-block;width: 30px;">
-			<?php if( ($p_URL = $paginator->getNextPageURL()) ): ?>
-				<a href="<?= $p_URL; ?>" class="btn btn-light">&gt;</a>
-			<?php endif ?>
-		</div>
-		
-		<div style="display: inline-block;float:right;" class="btn">
-			<?= $paginator->getShowFrom(); ?> - <?= $paginator->getShowTo(); ?> / <?= $paginator->getDataItemsCount(); ?>
-		</div>
+<style>
+	.paginator {
+		background-color: #eeeeee;padding: 10px;display: grid;grid-template-columns: 50px 1fr 50px 0.2fr;align-items: center;gap: 10px;
+	}
+</style>
+<nav aria-label="<?= Tr::_( 'Pagination' ); ?>" class="paginator">
+	<div>
+		<?php if( ($p_URL = $paginator->getPrevPageURL()) ):
+			echo UI::button( '' )
+				->setUrl( $p_URL )
+				->setClass( UI_button::CLASS_LIGHT )
+				->setIcon( 'arrow-left' )
+				->setTitle( Tr::_( 'Previous page' ) );
+		endif ?>
 	</div>
-<?php endif; ?>
+	<div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+		<?php foreach( $paginator->getPagesURL() as $p_no => $p_URL ):
+			if( $p_no == $current_page ): ?>
+				<strong class="btn btn-info" aria-current="page" title="<?= Tr::_( 'Current page' ); ?>"><?= $p_no; ?></strong>
+			<?php else: ?>
+				<a href="<?= $p_URL; ?>"
+				   class="btn btn-light btn-sm"
+				   title="<?= Tr::_( 'Go to page %PAGE%', [ 'PAGE' => $p_no ] ); ?>"
+				   aria-label="<?= Tr::_( 'Go to page %PAGE%', [ 'PAGE' => $p_no ] ); ?>"><?= $p_no; ?></a>
+			<?php endif;
+		endforeach; ?>
+	</div>
+	<div>
+		<?php if( ($n_URL = $paginator->getNextPageURL()) ):
+			echo UI::button( '' )
+				->setUrl( $n_URL )
+				->setClass( UI_button::CLASS_LIGHT )
+				->setIcon( 'arrow-right' )
+				->setTitle( Tr::_( 'Next page' ) );
+		endif ?>
+	</div>
+
+	<div style="text-align:right;" aria-live="polite">
+		<?= $paginator->getShowFrom(); ?> - <?= $paginator->getShowTo(); ?> / <?= $paginator->getDataItemsCount(); ?>
+	</div>
+</nav>
