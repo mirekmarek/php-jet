@@ -23,10 +23,9 @@ use Jet\MVC_Page_Interface;
 use Jet\Auth_AvailablePrivilegeProvider;
 use JetApplication\Entity_Interface;
 use JetApplication\Application_Web;
+use JetApplication\Entity_Trait;
 
-/**
- *
- */
+
 #[DataModel_Definition(
 	name: 'role',
 	id_controller_class: DataModel_IDController_Passive::class,
@@ -34,12 +33,11 @@ use JetApplication\Application_Web;
 )]
 class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 {
+	use Entity_Trait;
+	
 	public const PRIVILEGE_VISIT_PAGE = 'visit_page';
 
-
-	/**
-	 * @var string
-	 */
+	
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID,
 		is_id: true,
@@ -55,9 +53,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 	)]
 	protected string $id = '';
 
-	/**
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 100,
@@ -72,9 +67,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 	)]
 	protected string $name = '';
 
-	/**
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 65536,
@@ -94,124 +86,41 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		data_model_class: Role_Privilege::class,
 	)]
 	protected array $privileges = [];
+	
 
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_add = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_edit = null;
-
-
-	/**
-	 * @param string $id
-	 *
-	 * @return static|null
-	 */
-	public static function get( string $id ): static|null
-	{
-		return static::load( $id );
-	}
-
-	/**
-	 *
-	 * @param string $search
-	 *
-	 * @return Role[]
-	 */
-	public static function getList( string $search = '' ): iterable
-	{
-
-		$where = [];
-		if( $search ) {
-			$search = '%' . $search . '%';
-
-			$where[] = [
-				'name *'        => $search,
-				'OR',
-				'description *' => $search,
-			];
-		}
-
-
-		$list = static::fetchInstances(
-			$where,
-			[
-				'id',
-				'name',
-				'description',
-
-			] );
-
-		$list->getQuery()->setOrderBy( 'name' );
-
-		return $list;
-	}
-
-
-	/**
-	 *
-	 * @param string $id
-	 *
-	 * @return bool
-	 */
 	public static function idExists( string $id ): bool
 	{
 		return (bool)static::getBackendInstance()->getCount( static::createQuery( [
 			'id' => $id,
 		] ) );
 	}
-	
-	/**
-	 * @param string $id
-	 */
+
 	public function setId( string $id ): void
 	{
 		$this->id = $id;
 	}
 	
 	
-
-	/**
-	 * @return string
-	 */
 	public function getId(): string
 	{
 		return $this->id;
 	}
 
-
-	/**
-	 * @return string
-	 */
 	public function getName(): string
 	{
 		return $this->name;
 	}
 
-	/**
-	 * @param string $name
-	 */
 	public function setName( string $name ): void
 	{
 		$this->name = $name;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getDescription(): string
 	{
 		return $this->description;
 	}
 
-	/**
-	 * @param string $description
-	 */
 	public function setDescription( string $description ): void
 	{
 		$this->description = $description;
@@ -224,10 +133,7 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 	{
 		return Visitor_Roles::getRoleUsers( $this->id );
 	}
-
-	/**
-	 *
-	 */
+	
 	public function afterDelete(): void
 	{
 		Visitor_Roles::roleDeleted($this->id);
@@ -335,76 +241,18 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		return $this->privileges[$privilege]->hasValue( $value );
 	}
 	
-
-	/**
-	 * @return string
-	 */
+	
 	public function __toString() : string
 	{
 		return $this->toString();
 	}
 
-	/**
-	 * @return string
-	 */
 	public function toString() : string
 	{
 		return $this->name;
 	}
 
 
-	/**
-	 *
-	 *
-	 * @return Form
-	 */
-	public function _getForm() : Form
-	{
-		$form = $this->createForm('role_edit');
-
-		if( $this->getIsNew() ) {
-			$form->field('id')->setValidator(
-				function( Form_Field $field ) {
-					$id = $field->getValue();
-
-					if( static::idExists( $id ) ) {
-						$field->setError('exists', ['ID' => $id]);
-						return false;
-					}
-
-					return true;
-				}
-			);
-		} else {
-			$form->field('id')->setIsReadonly(true);
-		}
-
-
-		$available_privileges_list = static::getAvailablePrivilegesList();
-
-		foreach($available_privileges_list as $priv=>$priv_data) {
-
-			$values = isset($this->privileges[$priv]) ? $this->privileges[$priv]->getValues() : [];
-
-			$field = new Form_Field_MultiSelect('/privileges/'.$priv.'/values', $priv_data->getLabel());
-			$field->setDefaultValue( $values );
-
-			$field->setSelectOptions($priv_data->getOptions());
-
-			$field->setErrorMessages([
-				Form_Field::ERROR_CODE_INVALID_VALUE => 'Invalid value'
-			]);
-
-			$field->setFieldValueCatcher(function( $values) use ($priv) {
-				$this->setPrivilege($priv, $values);
-			});
-
-			$form->addField($field);
-		}
-
-
-		return $form;
-	}
 	
 	/**
 	 * @param bool $translate
@@ -426,10 +274,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		];
 	}
 	
-	/**
-	 *
-	 * @return Data_Forest
-	 */
 	public static function getAclActionValuesList_Pages() : Data_Forest
 	{
 
@@ -497,11 +341,65 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 			static::_getPagesTree( $page, $data );
 		}
 	}
-
-
-	/**
-	 * @return Form
-	 */
+	
+	public function _getForm() : Form
+	{
+		$form = $this->createForm('role_edit');
+		
+		if( $this->getIsNew() ) {
+			$form->field('id')->setValidator(
+				function( Form_Field $field ) {
+					$id = $field->getValue();
+					
+					if( static::idExists( $id ) ) {
+						$field->setError('exists', ['ID' => $id]);
+						return false;
+					}
+					
+					return true;
+				}
+			);
+		} else {
+			$form->field('id')->setIsReadonly(true);
+		}
+		
+		
+		$available_privileges_list = static::getAvailablePrivilegesList();
+		
+		foreach($available_privileges_list as $priv=>$priv_data) {
+			
+			$values = isset($this->privileges[$priv]) ? $this->privileges[$priv]->getValues() : [];
+			
+			$field = new Form_Field_MultiSelect('/privileges/'.$priv.'/values', $priv_data->getLabel());
+			$field->setDefaultValue( $values );
+			
+			$field->setSelectOptions($priv_data->getOptions());
+			
+			$field->setErrorMessages([
+				Form_Field::ERROR_CODE_INVALID_VALUE => 'Invalid value'
+			]);
+			
+			$field->setFieldValueCatcher(function( $values) use ($priv) {
+				$this->setPrivilege($priv, $values);
+			});
+			
+			$form->addField($field);
+		}
+		
+		
+		return $form;
+	}
+	
+	
+	public function getAddForm() : Form
+	{
+		if( !$this->_form_add ) {
+			$this->_form_add = $this->_getForm();
+		}
+		
+		return $this->_form_add;
+	}
+	
 	public function getEditForm() : Form
 	{
 		if( !$this->_form_edit ) {
@@ -509,35 +407,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		}
 
 		return $this->_form_edit;
-	}
-
-	/**
-	 * @return bool
-	 */
-	public function catchEditForm() : bool
-	{
-		return $this->getEditForm()->catch();
-	}
-
-
-	/**
-	 * @return Form
-	 */
-	public function getAddForm() : Form
-	{
-		if( !$this->_form_add ) {
-			$this->_form_add = $this->_getForm();
-		}
-
-		return $this->_form_add;
-	}
-
-	/**
-	 * @return bool
-	 */
-	public function catchAddForm() : bool
-	{
-		return $this->getAddForm()->catch();
 	}
 	
 	

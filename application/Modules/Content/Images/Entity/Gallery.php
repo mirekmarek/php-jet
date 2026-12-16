@@ -29,6 +29,7 @@ use Jet\IO_Dir;
 
 use Jet\SysConf_URI;
 use Jet\Exception;
+use JetApplication\Entity_Trait;
 
 
 #[DataModel_Definition(
@@ -57,8 +58,8 @@ use Jet\Exception;
 )]
 class Gallery extends DataModel implements Entity_Interface
 {
-	protected ?Form $_form_add = null;
-	protected ?Form $_form_edit = null;
+	use Entity_Trait;
+	
 	protected ?Form $_form_image_upload = null;
 	protected ?Form $_form_image_delete = null;
 	
@@ -176,16 +177,6 @@ class Gallery extends DataModel implements Entity_Interface
 		}
 
 		return static::$__galleries[$id];
-	}
-
-	/**
-	 *
-	 * @return DataModel_Fetch_Instances|static[]
-	 * @noinspection PhpDocSignatureInspection
-	 */
-	public static function getList(): iterable
-	{
-		return static::fetchInstances();
 	}
 
 	/**

@@ -18,6 +18,7 @@ use Jet\Form_Definition;
 use Jet\Form_Field;
 use Jet\Locale;
 use JetApplication\Admin_Form_Field_WYSIWYG;
+use JetApplication\Application_Service_General;
 use JetApplication\Entity_Definition;
 use JetApplication\Entity_IsLocalized_Item_Interface;
 use JetApplication\Entity_IsLocalized_Item_Trait;
@@ -87,8 +88,14 @@ class InfoBox_Localized extends DataModel_Related_1toN implements
 	}
 	
 	
-	public function getContent(): string
+	public function getContent( bool $process_content=false ): string
 	{
+		if($process_content) {
+			$content = $this->content;
+			Application_Service_General::LinksManager()?->processLinks( $content );
+			return $content;
+		}
+		
 		return $this->content;
 	}
 	

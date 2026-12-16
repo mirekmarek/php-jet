@@ -53,7 +53,7 @@ class Admin_Form_Field_WYSIWYG extends Form_Field_WYSIWYG
 		return $this->context_specification;
 	}
 	
-	public function contectLocale() : ?Locale
+	public function getContextLocale() : ?Locale
 	{
 		return $this->context_locale;
 	}

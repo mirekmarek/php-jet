@@ -10,7 +10,7 @@ namespace JetApplicationModule\Content\InfoBoxes\Admin;
 use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
 use JetApplicationModule\Content\InfoBoxes\Entity\InfoBox;
 
-class Listing_Column_IternalCode extends Admin_CRUD_Listing_Column_StandardLink
+class Listing_Column_InternalCode extends Admin_CRUD_Listing_Column_StandardLink
 {
 	public const KEY = 'internal_code';
 	protected string $title = 'Internal code';

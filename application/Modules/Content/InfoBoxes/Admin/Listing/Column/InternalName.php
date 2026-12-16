@@ -7,23 +7,18 @@
  */
 namespace JetApplicationModule\Content\InfoBoxes\Admin;
 
-use JetApplication\Admin_CRUD_Listing_Column_SimpleText;
+use JetApplication\Admin_CRUD_Listing_Column_StandardLink;
 use JetApplicationModule\Content\InfoBoxes\Entity\InfoBox;
 
-class Listing_Column_IternalDescription extends Admin_CRUD_Listing_Column_SimpleText
+class Listing_Column_InternalName extends Admin_CRUD_Listing_Column_StandardLink
 {
-	public const KEY = 'internal_description';
-	protected string $title = 'Internal description';
+	public const KEY = 'internal_name';
+	protected string $title = 'Internal name';
 	
 	
 	protected function getText( mixed $item ): string
 	{
 		/** @var InfoBox $item  */
-		return $item->getInternalDescription();
-	}
-	
-	public function getDisallowSort() : bool
-	{
-		return true;
+		return $item->getInternalName();
 	}
 }

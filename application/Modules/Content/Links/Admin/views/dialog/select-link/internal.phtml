@@ -1,0 +1,78 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Links\Admin;
+
+use Jet\Data_Tree_Node;
+use Jet\Http_Request;
+use Jet\MVC_Page_Interface;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_button;
+use Jet\UI_tree;
+use JetApplication\Application_Service_General;
+
+/**
+ * @var MVC_View $this;
+ * @var UI_tree $tree
+ * @var ?MVC_Page_Interface $selected_page
+ */
+
+
+$tree = $this->getRaw('page_tree');
+//$tree->setShowAll( true );
+
+$tree->setRendererNormal(function( Data_Tree_Node $node ) {
+	echo '<a href="'.Http_Request::currentURI(set_GET_params: ['page'=>$node->getId()]).'">'.$node->getLabel().'</a>';
+});
+$tree->setRendererSelected(function( Data_Tree_Node $node ) {
+	echo '<b>'.$node->getLabel().'</b>';
+});
+$tree->setRendererOpened(function( Data_Tree_Node $node ) {
+	echo '<a href="'.Http_Request::currentURI(set_GET_params: ['page'=>$node->getId()]).'"><i>'.$node->getLabel().'</i></a>';
+});
+
+$selected_page = $this->getRaw('selected_page');
+
+
+echo $this->getRaw('tabs');
+
+?>
+
+<div style="display: grid;grid-template-columns: 1fr 2fr;gap:20px">
+	<div>
+		<?php
+		//$this->getRaw('locale_tabs')
+		?>
+		<div style="padding: 10px">
+			<?=$tree?>
+		</div>
+	</div>
+	<div>
+		<?php if($selected_page): ?>
+			<form onsubmit="parent.dialogSelectLink_select(this.internal_link.value);return false;">
+				<input type="hidden" id="internal_link" value="<?=Application_Service_General::LinksManager()->getLink( $selected_page )?>">
+				<div class="form-fields" style="align-items: center;margin: 5%">
+					<div>
+						<label for="url" style="margin: 0px;padding: 0px"><?=Tr::_('Internal URL:')?></label>
+					</div>
+					<div>
+						<input type="url" required id="url" class="form-control" value="<?=$selected_page->getURL()?>" readonly>
+					</div>
+					<div></div>
+					<div>
+						<?=UI::button(Tr::_('Use'))->setType(UI_button::TYPE_SUBMIT)->setClass( UI_button::CLASS_PRIMARY );?>
+					</div>
+				</div>
+			
+			</form>
+		
+		<?php endif; ?>
+	</div>
+</div>

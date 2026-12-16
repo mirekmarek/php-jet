@@ -88,4 +88,13 @@ class Application_Service_General {
 		return static::list()->get( Application_Service_General_FileManager::class );
 	}
 	
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_General_LinksManager)|null
+	 */
+	public static function LinksManager(): null|Application_Module|Application_Service_General_LinksManager
+	{
+		/** @phpstan-ignore return.type */
+		return static::list()->get( Application_Service_General_LinksManager::class );
+	}
+	
 }

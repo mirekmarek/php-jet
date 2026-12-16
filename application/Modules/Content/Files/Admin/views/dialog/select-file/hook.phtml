@@ -1,4 +1,10 @@
 <?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
 
 namespace JetApplicationModule\Content\Files\Admin;
 
@@ -14,7 +20,7 @@ use Jet\UI;
 $dialog = UI::dialogNative('dialog_select_file', Tr::_( 'Select file' ));
 
 ?>
-<script type="text/javascript">
+<script>
 	function dialogSelectFile_select( file ) {
 		dialogSelectFile.select( file );
 	}

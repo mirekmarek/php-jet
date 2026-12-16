@@ -1,0 +1,34 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Links\Admin;
+
+use Jet\MVC_View;use Jet\Tr;use Jet\UI;
+use Jet\UI_button;
+
+/**
+ * @var MVC_View $this;
+ */
+
+echo $this->getRaw('tabs');
+?>
+<form onsubmit="parent.dialogSelectLink_select(this.external_url.value);return false;">
+<div class="form-fields" style="align-items: center;margin: 5%">
+	<div>
+		<label for="external_url" style="margin: 0px;padding: 0px"><?=Tr::_('External URL:')?></label>
+	</div>
+	<div>
+		<input type="url" required id="external_url" class="form-control" value="<?=$this->getString('URL')?>">
+	</div>
+	<div></div>
+	<div>
+		<?=UI::button(Tr::_('Use'))->setType(UI_button::TYPE_SUBMIT)->setClass( UI_button::CLASS_PRIMARY );?>
+	</div>
+</div>
+
+</form>

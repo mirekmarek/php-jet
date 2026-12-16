@@ -29,6 +29,7 @@ use Jet\IO_Dir;
 
 use Jet\SysConf_URI;
 use Jet\Exception;
+use JetApplication\Entity_Trait;
 
 
 #[DataModel_Definition(
@@ -57,8 +58,7 @@ use Jet\Exception;
 )]
 class Directory extends DataModel implements Entity_Interface
 {
-	protected ?Form $_form_add = null;
-	protected ?Form $_form_edit = null;
+	use Entity_Trait;
 	protected ?Form $_form_file_upload = null;
 	protected ?Form $_form_file_delete = null;
 	
@@ -177,17 +177,7 @@ class Directory extends DataModel implements Entity_Interface
 
 		return static::$__directories[$id];
 	}
-
-	/**
-	 *
-	 * @return DataModel_Fetch_Instances|static[]
-	 * @noinspection PhpDocSignatureInspection
-	 */
-	public static function getList(): iterable
-	{
-		return static::fetchInstances();
-	}
-
+	
 	/**
 	 *
 	 * @return DataModel_Fetch_Instances|static[]

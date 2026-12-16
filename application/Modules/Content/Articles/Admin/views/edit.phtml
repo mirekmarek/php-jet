@@ -19,9 +19,9 @@ use JetApplicationModule\Content\Articles\Entity\Article;
 $item = $this->getRaw( 'item' );
 $form = $this->getRaw( 'form' );
 
-$image_manager = Application_Service_Admin::ImageManager();
 
-echo $image_manager?->includeSelectImageDialog();
+echo Application_Service_Admin::ImageManager()?->includeSelectImageDialog();
+echo Application_Service_Admin::LinksManager()?->includeSelectLinkDialog();
 ?>
 
 
@@ -48,7 +48,7 @@ echo $image_manager?->includeSelectImageDialog();
 		<?=Application_Service_Admin::UI()->renderLocalized(
 			$item::getLocales(),
 			$form,
-			function( Locale $locale ) use ($form, $image_manager, $item) : void {
+			function( Locale $locale ) use ($form, $item) : void {
 
 				$prefix = '/localized/'.$locale.'/';
 

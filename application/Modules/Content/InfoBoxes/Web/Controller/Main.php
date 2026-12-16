@@ -19,8 +19,16 @@ class Controller_Main extends MVC_Controller_Default
 
 	public function resolve() : string|false
 	{
-		//TODO:
-		return false;
+		if(
+			!($code = $this->content->getParameter('infobox_code')) ||
+			!($info_box = InfoBox_Localized::getActiveByCode( $code ))
+		) {
+			return false;
+		}
+		
+		$this->info_box = $info_box;
+		
+		return 'detail';
 	}
 
 	

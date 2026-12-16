@@ -53,13 +53,7 @@ $config_json = json_encode($editor_config);
 <script>
 
 	{
-		const selectLink = {
-			select: ( onSelect ) => {
-				alert('test');
-				onSelect('test');
-			}
-		};
-		
+
 		const config = <?= $config_json ?>;
 
 		config.file_picker_types = 'image';
@@ -93,8 +87,9 @@ $config_json = json_encode($editor_config);
 				onAction: function () {
 					const selected_node = editor.selection.getNode();
 					const existing_anchor = editor.dom.getParent(selected_node, 'a');
+					const current_url = existing_anchor ? (existing_anchor.getAttribute('href') || '') : '';
 
-					selectLink.select(
+					selectLink.open(
 						(URL) => {
 							if (!URL) {
 								return;
@@ -110,7 +105,9 @@ $config_json = json_encode($editor_config);
 							}
 
 							editor.save();
-						}
+						},
+						'<?=$field->getContextLocale()?>',
+						current_url
 					);
 				}
 			});

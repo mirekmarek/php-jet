@@ -183,8 +183,14 @@ class Article_Localized extends DataModel_Related_1toN implements
 		$this->annotation = $annotation;
 	}
 
-	public function getText(): string
+	public function getText( bool $process_text = false ): string
 	{
+		if($process_text) {
+			$text = $this->text;
+			Application_Service_General::LinksManager()?->processLinks( $text );
+			return $text;
+		}
+		
 		return $this->text;
 	}
 	

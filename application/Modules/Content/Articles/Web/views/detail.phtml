@@ -1,5 +1,4 @@
 <?php
-
 use JetApplicationModule\Content\Articles\Entity\Article_Localized;
 use Jet\Tr;
 use Jet\Locale;
@@ -10,6 +9,7 @@ use Jet\MVC_View;
  * @var Article_Localized $article
  */
 $article = $this->getRaw( 'article' );
+
 ?>
 
 <h1><?= $article->getTitle(); ?></h1>
@@ -22,6 +22,7 @@ $article = $this->getRaw( 'article' );
 <p>
 	<?= $article->getAnnotation(); ?>
 </p>
-
-<?= $article->getText(); ?>
+<article>
+	<?= $article->getText( process_text: true ) ?>
+</article>
 

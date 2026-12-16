@@ -24,7 +24,6 @@ class Application_Web_Pages
 		return static::getPage('password-reset');
 	}
 	
-	
 	public static function signUp() : ?MVC_Page_Interface
 	{
 		return static::getPage('sign-up');
@@ -33,11 +32,6 @@ class Application_Web_Pages
 	public static function secretArea() : ?MVC_Page_Interface
 	{
 		return static::getPage('secret_area');
-	}
-	
-	public static function RESTAPITest() : ?MVC_Page_Interface
-	{
-		return static::getPage('rest');
 	}
 	
 	public static function getPage( string $id, ?Locale $locale=null ) : ?MVC_Page_Interface

@@ -20,8 +20,8 @@ class Listing extends Admin_CRUD_Listing
 	
 	public function __construct()
 	{
-		$this->addColumn( new Listing_Column_IternalName() );
-		$this->addColumn( new Listing_Column_IternalDescription() );
+		$this->addColumn( new Listing_Column_InternalName() );
+		$this->addColumn( new Listing_Column_InternalDescription() );
 		$this->addColumn( new Listing_Column_IsActive() );
 		$this->addColumn( new Listing_Column_Title() );
 		$this->addColumn( new Listing_Column_DateTime() );

@@ -50,6 +50,15 @@ class Application_Service_Admin
 	}
 	
 	/**
+	 * @phpstan-return (Application_Module&Application_Service_Admin_LinksManager)|null
+	 */
+	public static function LinksManager() : null|Application_Module|Application_Service_Admin_LinksManager
+	{
+		/** @phpstan-ignore return.type */
+		return static::getList()->get( Application_Service_Admin_LinksManager::class );
+	}
+	
+	/**
 	 * @phpstan-return Application_Module&Application_Service_Admin_Auth_Controller
 	 */
 	public static function AuthController() : Application_Module|Application_Service_Admin_Auth_Controller

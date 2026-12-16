@@ -1,0 +1,51 @@
+<?php
+/**
+ *
+ * @copyright Copyright (c) Miroslav Marek <mirek.marek@web-jet.cz>
+ * @license http://www.php-jet.net/license/license.txt
+ * @author Miroslav Marek <mirek.marek@web-jet.cz>
+ */
+
+namespace JetApplicationModule\Content\Links\Admin;
+
+use Jet\MVC;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+
+/**
+ * @var MVC_View $this
+ */
+
+$dialog = UI::dialogNative('dialog_select_link', Tr::_( 'Select link' ));
+?>
+<script>
+	function dialogSelectLink_select( link ) {
+		selectLink.select( link );
+	}
+	
+	const selectLink = {
+		open: ( onSelect, locale, current_link ) => {
+
+			dialog_select_link_frame.src = '<?= MVC::getPage( 'dialog-select-link' )->getURLPath() ?>'
+				+'?current_link='+encodeURIComponent(current_link)
+				+'&locale='+locale;
+
+			selectLink.onSelect = onSelect;
+			dialog.open('dialog_select_link');
+		},
+
+		select: (link) => {
+			selectLink.onSelect( link );
+			dialog.close('dialog_select_link');
+		}
+	};
+</script>
+
+<?=$dialog->start()?>
+<iframe
+	src="about:blank"
+	id="dialog_select_link_frame"
+	style="width: 90vw;height: 85vh;border: none;"
+></iframe>
+<?=$dialog->end()?>

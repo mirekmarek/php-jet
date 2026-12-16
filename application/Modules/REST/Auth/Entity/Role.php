@@ -24,10 +24,9 @@ use Jet\Tr;
 use Jet\Form;
 use Jet\Auth_AvailablePrivilegeProvider;
 use JetApplication\Entity_Interface;
+use JetApplication\Entity_Trait;
 
-/**
- *
- */
+
 #[DataModel_Definition(
 	name: 'role',
 	id_controller_class: DataModel_IDController_Passive::class,
@@ -35,12 +34,11 @@ use JetApplication\Entity_Interface;
 )]
 class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 {
+	use Entity_Trait;
+	
 	public const PRIVILEGE_MODULE_ACTION = 'module_action';
 
 
-	/**
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_ID,
 		is_id: true,
@@ -56,9 +54,7 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 	)]
 	protected string $id = '';
 
-	/**
-	 * @var string
-	 */
+
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 100,
@@ -73,9 +69,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 	)]
 	protected string $name = '';
 
-	/**
-	 * @var string
-	 */
 	#[DataModel_Definition(
 		type: DataModel::TYPE_STRING,
 		max_len: 65536,
@@ -95,63 +88,7 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		data_model_class: Role_Privilege::class,
 	)]
 	protected array $privileges = [];
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_add = null;
-
-	/**
-	 * @var ?Form
-	 */
-	protected ?Form $_form_edit = null;
-
-
-	/**
-	 * @param string $id
-	 *
-	 * @return static|null
-	 */
-	public static function get( string $id ): static|null
-	{
-		return static::load( $id );
-	}
-
-	/**
-	 *
-	 * @param string $search
-	 *
-	 * @return Role[]
-	 */
-	public static function getList( string $search = '' ): iterable
-	{
-
-		$where = [];
-		if( $search ) {
-			$search = '%' . $search . '%';
-
-			$where[] = [
-				'name *'        => $search,
-				'OR',
-				'description *' => $search,
-			];
-		}
-
-
-		$list = static::fetchInstances(
-			$where,
-			[
-				'id',
-				'name',
-				'description',
-
-			] );
-
-		$list->getQuery()->setOrderBy( 'name' );
-
-		return $list;
-	}
-
+	
 
 	/**
 	 *
@@ -165,52 +102,33 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 			'id' => $id,
 		] ) );
 	}
-
-	/**
-	 * @return string
-	 */
+	
 	public function getId(): string
 	{
 		return $this->id;
 	}
-	
-	/**
-	 * @param string $id
-	 */
+
 	public function setId( string $id ): void
 	{
 		$this->id = $id;
 	}
 
 	
-
-	/**
-	 * @return string
-	 */
 	public function getName(): string
 	{
 		return $this->name;
 	}
 
-	/**
-	 * @param string $name
-	 */
 	public function setName( string $name ): void
 	{
 		$this->name = $name;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getDescription(): string
 	{
 		return $this->description;
 	}
 
-	/**
-	 * @param string $description
-	 */
 	public function setDescription( string $description ): void
 	{
 		$this->description = $description;
@@ -225,9 +143,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		return APIUser_Roles::getRoleUsers( $this->id );
 	}
 
-	/**
-	 *
-	 */
 	public function afterDelete(): void
 	{
 		APIUser_Roles::roleDeleted($this->id);
@@ -422,30 +337,18 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		return $forest;
 
 	}
-
-
-	/**
-	 * @return string
-	 */
+	
 	public function __toString(): string
 	{
 		return $this->toString();
 	}
 
-	/**
-	 * @return string
-	 */
 	public function toString(): string
 	{
 		return $this->name;
 	}
 
-
-	/**
-	 *
-	 *
-	 * @return Form
-	 */
+	
 	public function _getForm(): Form
 	{
 		$form = $this->createForm('role_edit');
@@ -490,11 +393,7 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 
 		return $form;
 	}
-
-
-	/**
-	 * @return Form
-	 */
+	
 	public function getEditForm(): Form
 	{
 		if( !$this->_form_edit ) {
@@ -504,18 +403,6 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 		return $this->_form_edit;
 	}
 
-	/**
-	 * @return bool
-	 */
-	public function catchEditForm(): bool
-	{
-		return $this->getEditForm()->catch();
-	}
-
-
-	/**
-	 * @return Form
-	 */
 	public function getAddForm(): Form
 	{
 		if( !$this->_form_add ) {
@@ -524,14 +411,7 @@ class Role extends DataModel implements Auth_Role_Interface, Entity_Interface
 
 		return $this->_form_add;
 	}
-
-	/**
-	 * @return bool
-	 */
-	public function catchAddForm(): bool
-	{
-		return $this->getAddForm()->catch();
-	}
+	
 	
 	public function getTitle(): string
 	{
