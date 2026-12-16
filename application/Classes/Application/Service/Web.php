@@ -64,34 +64,40 @@ class Application_Service_Web
 		return static::getList( $base, $locale )->get( Application_Service_Web_Auth_LoginModule::class );
 	}
 	
-	public static function CookieConsent( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Service_Web_CookieConsent|null
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_Web_CookieConsent)|null
+	 */
+	public static function CookieConsent( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Module|Application_Service_Web_CookieConsent|null
 	{
-		/**
-		 * @var Application_Service_Web_CookieConsent|null $s
-		 */
-		$s = static::getList( $base, $locale )->get( Application_Service_Web_CookieConsent::class );
-		return $s;
+		/** @phpstan-ignore return.type */
+		return static::getList( $base, $locale )->get( Application_Service_Web_CookieConsent::class );
 	}
 	
-	public static function Analytics( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Service_Web_Analytics_Manager|null
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_Web_Analytics_Manager)|null
+	 */
+	public static function Analytics( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Module|Application_Service_Web_Analytics_Manager|null
 	{
-		/**
-		 * @var Application_Service_Web_Analytics_Manager|null $s
-		 */
-		$s = static::getList( $base, $locale )->get( Application_Service_Web_Analytics_Manager::class );
-		return $s;
+		/** @phpstan-ignore return.type */
+		return static::getList( $base, $locale )->get( Application_Service_Web_Analytics_Manager::class );
 	}
 	
 	/**
 	 * @phpstan-return Application_Module&Application_Service_Web_UI
 	 */
-	public static function UI( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Service_Web_UI
+	public static function UI( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): Application_Module|Application_Service_Web_UI
 	{
-		/**
-		 * @var Application_Module&Application_Service_Web_UI $s
-		 */
-		$s = static::getList( $base, $locale )->get( Application_Service_Web_UI::class );
-		return $s;
+		/** @phpstan-ignore return.type */
+		return static::getList( $base, $locale )->get( Application_Service_Web_UI::class );
+	}
+	
+	/**
+	 * @phpstan-return (Application_Module&Application_Service_Web_InfoBox)|null
+	 */
+	public static function InfoBox( ?MVC_Base_Interface $base = null, ?Locale $locale = null ): null|Application_Module|Application_Service_Web_InfoBox
+	{
+		/** @phpstan-ignore return.type */
+		return static::getList( $base, $locale )->get( Application_Service_Web_InfoBox::class );
 	}
 	
 }

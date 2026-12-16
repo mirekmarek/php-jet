@@ -8,7 +8,7 @@ return [
 	'icon' => 'file',
 	'menu_title' => 'Subpage',
 	'breadcrumb_title' => 'Subpage',
-	'order' => 4,
+	'order' => 999,
 	'is_secret' => false,
 	'layout_script_name' => 'default',
 	'http_headers' => [

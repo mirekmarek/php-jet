@@ -1,7 +1,7 @@
 <?php
 return [
 	'id'           => 'static_page',
-	'order'        => 3,
+	'order'        => 998,
 	'name'         => 'Staticka stránka',
 	'title'        => 'Statická stránka',
 	'icon'         => 'file-code',

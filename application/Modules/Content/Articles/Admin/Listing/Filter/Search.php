@@ -17,6 +17,10 @@ class Listing_Filter_Search extends Admin_CRUD_Listing_Filter_Search
 		if( $this->search ) {
 			$search = '%' . $this->search . '%';
 			$this->listing->addFilterWhere( [
+				'internal_name *'       => $search,
+				'OR',
+				'internal_description *'       => $search,
+				'OR',
 				'article_localized.title *'      => $search,
 				'OR',
 				'article_localized.annotation *' => $search,

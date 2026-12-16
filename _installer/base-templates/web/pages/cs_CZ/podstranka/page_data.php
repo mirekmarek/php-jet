@@ -3,7 +3,7 @@ $content = require 'common_content.php';
 
 return [
 	'id'                 => 'subpage',
-	'order'              => 4,
+	'order'              => 999,
 	'name'               => 'Podstránka',
 	'title'              => 'Podstránka',
 	'menu_title'         => 'Podstránka',

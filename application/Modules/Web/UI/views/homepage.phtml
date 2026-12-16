@@ -1,14 +1,14 @@
 <?php
-use Jet\MVC_View;
+use JetApplication\Application_Service_Web;
+
+echo Application_Service_Web::InfoBox()?->redner('homepage');
+echo Application_Service_Web::Analytics()?->viewHomePage();
+
+/*
 use Jet\SysConf_URI;
 use Jet\Tr;
 use JetApplication\Application_Admin;
 use JetApplication\Application_Web_Pages;
-use JetApplication\Application_Service_Web;
-
-/**
- * @var MVC_View $this
- */
 
 $admin_page = Application_Admin::getHomePage();
 $secret_area_page = Application_Web_Pages::secretArea();
@@ -68,11 +68,5 @@ $analytics = Application_Service_Web::Analytics();
 	<div style="clear: both"></div>
 	<br>
 <?php endif; ?>
+*/
 
-
-<br>
-<p><?= Tr::_('I believe you will enjoy PHP Jet, and most importantly, it will help you create a number of amazing things by your skills, creativity and ideas.')?></p>
-<p><?= Tr::_('So good luck &#128522;')?><br>
-</p>
-
-<?=$analytics?->viewHomePage()?>

@@ -14,12 +14,12 @@ use Jet\Form_Definition;
 use Jet\Locale;
 use Jet\DataModel_IDController_UniqueString;
 use Jet\MVC_Cache;
+use JetApplication\Entity_HasInternalParams_Interface;
 use JetApplication\Entity_HasInternalParams_Trait;
 use JetApplication\Entity_Interface;
 use JetApplication\Entity_IsLocalized_Interface;
 use JetApplication\Entity_IsLocalized_Trait;
 use JetApplication\Entity_Trait;
-use JetApplication\Application_Web;
 
 
 /**
@@ -35,7 +35,8 @@ use JetApplication\Application_Web;
 )]
 class Article extends DataModel implements
 	Entity_Interface,
-	Entity_IsLocalized_Interface
+	Entity_IsLocalized_Interface,
+	Entity_HasInternalParams_Interface
 {
 	use Entity_Trait;
 	use Entity_IsLocalized_Trait;
@@ -57,17 +58,6 @@ class Article extends DataModel implements
 	)]
 	#[Form_Definition(is_sub_forms:true)]
 	protected array $localized = [];
-	
-	
-	/**
-	 * @return array<string,Locale>
-	 */
-	public static function getLocales() : array
-	{
-		/** @phpstan-ignore return.type */
-		return Application_Web::getBase()->getLocales();
-	}
-	
 	
 	public function afterUpdate(): void
 	{

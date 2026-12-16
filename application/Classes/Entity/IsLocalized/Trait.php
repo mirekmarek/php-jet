@@ -33,6 +33,17 @@ trait Entity_IsLocalized_Trait
 		$this->initLocalized();
 	}
 	
+	
+	/**
+	 * @return array<string,Locale>
+	 */
+	public static function getLocales() : array
+	{
+		/** @phpstan-ignore return.type */
+		return Application_Web::getBase()->getLocales();
+	}
+
+	
 	public static function getLocalizedEntityClassName() : string|Entity_IsLocalized_Item_Interface|DataModel_Related_1toN
 	{
 		/** @var DataModel_Definition_Property_DataModel $definition */
@@ -62,6 +73,7 @@ trait Entity_IsLocalized_Trait
 				/** @var Entity_IsLocalized_Item_Interface $item */
 				$item = new $class_name( $this->getId(), $locale );
 				$item->setLocale( $locale );
+				$this->initLocalized_setupNewItem( $item );
 				
 				$localized[$lc_str] = $item;
 			} else {
@@ -75,6 +87,9 @@ trait Entity_IsLocalized_Trait
 		$this->localized = $localized;
 	}
 	
+	protected function initLocalized_setupNewItem( Entity_IsLocalized_Item_Interface $localized_item ) : void
+	{
+	}
 	
 	
 	public function getLocalized( ?Locale $locale = null ): Entity_IsLocalized_Item_Interface

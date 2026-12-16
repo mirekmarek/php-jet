@@ -41,7 +41,7 @@ trait Entity_Trait
 	public function getEditForm(): Form
 	{
 		if( $this->_form_edit === null ) {
-			$this->_form_edit = $this->createForm('article_edit');
+			$this->_form_edit = $this->createForm('edit_form');
 		}
 		
 		return $this->_form_edit;
@@ -55,7 +55,7 @@ trait Entity_Trait
 	public function getAddForm(): Form
 	{
 		if( !$this->_form_add ) {
-			$this->_form_add = $this->createForm('article_add');
+			$this->_form_add = $this->createForm('add_form');
 		}
 		
 		return $this->_form_add;
