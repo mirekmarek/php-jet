@@ -9,6 +9,7 @@
 namespace JetApplication;
 
 use Jet\Application_Service_MetaInfo;
+use Jet\Data_Paginator;
 
 #[Application_Service_MetaInfo(
 	group: Application_Service_Web::GROUP,
@@ -19,5 +20,7 @@ use Jet\Application_Service_MetaInfo;
 interface Application_Service_Web_UI
 {
 	public function initUI() : void;
+	
+	public function renderPaginator( Data_Paginator $paginator ) : string;
 	
 }

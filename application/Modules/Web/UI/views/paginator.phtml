@@ -1,0 +1,41 @@
+<?php
+
+use Jet\Data_Paginator;
+use Jet\MVC_View;
+
+/**
+ * @var MVC_View $this
+ * @var Data_Paginator $paginator
+ */
+$paginator = $this->getRaw( 'paginator' );
+?>
+
+
+<?php if($paginator->getPagesCount()>1): ?>
+	<div style="background-color: #eeeeee;padding: 10px;">
+		<div style="display: inline-block;width: 30px;">
+			<?php if( ($p_URL = $paginator->getPrevPageURL()) ): ?>
+				<a href="<?= $p_URL; ?>" class="btn btn-light">&lt;</a>
+			<?php endif ?>
+		</div>
+		<div style="display: inline-block;width: 400px;text-align: center">
+			<?php foreach( $paginator->getPagesURL() as $p_no => $p_URL ): ?>
+				<?php if( $p_no == $paginator->getCurrentPageNo() ): ?>
+					<strong class="btn btn-info"><?php echo $p_no; ?></strong>
+				<?php else: ?>
+					<a href="<?= $p_URL; ?>" class="btn btn-light btn-sm"><?= $p_no; ?></a>
+				<?php endif; ?>
+			<?php endforeach; ?>
+		
+		</div>
+		<div style="display: inline-block;width: 30px;">
+			<?php if( ($p_URL = $paginator->getNextPageURL()) ): ?>
+				<a href="<?= $p_URL; ?>" class="btn btn-light">&gt;</a>
+			<?php endif ?>
+		</div>
+		
+		<div style="display: inline-block;float:right;" class="btn">
+			<?= $paginator->getShowFrom(); ?> - <?= $paginator->getShowTo(); ?> / <?= $paginator->getDataItemsCount(); ?>
+		</div>
+	</div>
+<?php endif; ?>

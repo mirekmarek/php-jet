@@ -47,7 +47,8 @@ class Test_Article_Put extends Test_Abstract
 
 		foreach( Article::getLocales() as $locale_str => $locale ) {
 			$data['localized'][$locale_str] = [
-				'date_time' => Data_DateTime::now()->toString(),
+				'is_active'  => true,
+				'date_time'  => Data_DateTime::now()->toString(),
 				'title'      => 'test title ' . time(),
 				'annotation' => 'annotation annotation ' . time(),
 				'text'       => 'text text text ' . time(),

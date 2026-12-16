@@ -9,14 +9,14 @@
 namespace JetApplicationModule\Web\UI;
 
 use Jet\Application_Module;
+use Jet\Data_Paginator;
+use Jet\Factory_MVC;
 use Jet\MVC;
 use Jet\SysConf_Jet_Form;
 use Jet\SysConf_Jet_UI;
 use JetApplication\Application_Service_Web_UI;
 
-/**
- *
- */
+
 class Main extends Application_Module implements Application_Service_Web_UI
 {
 	
@@ -25,5 +25,13 @@ class Main extends Application_Module implements Application_Service_Web_UI
 		SysConf_Jet_UI::setViewsDir( $this->getViewsDir() . 'ui/' );
 		SysConf_Jet_Form::setDefaultViewsDir( $this->getViewsDir() . 'form/' );
 		MVC::getBase()->setLayoutsPath( $this->getModuleManifest()->getModuleDir() . 'layouts/' );
+	}
+	
+	public function renderPaginator( Data_Paginator $paginator ): string
+	{
+		$view = Factory_MVC::getViewInstance( $this->getViewsDir() );
+		$view->setVar('paginator', $paginator);
+		
+		return $view->render('paginator');
 	}
 }
