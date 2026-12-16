@@ -22,8 +22,9 @@ Most frameworks put you on rails—fast as long as you follow their conventions,
 
 * **[Jet Studio](https://www.php-jet.net/doc/)** — Visual entity designer and CRUD module generator.
 * **[Unique MVC](https://www.php-jet.net/doc/mvc-in-general/jet-mvc) & [DataModel ORM](https://www.php-jet.net/doc/orm-datamodel)** — Explicit, strongly-typed architecture without hidden runtime magic.
+* **Advanced Debugging & Profiling** — Rich error visualization, automated error logging & reporting, and a deep performance profiler built right into the core.
 * **[Authentication & RBAC](https://www.php-jet.net/doc/auth-authentication-and-authorization)** — Fine-grained user roles, ACL actions, and OAuth support.
-* **Ready-to-Use Admin Panel & Sample App** — Pre-built admin UI, installer, profiler, and modular building blocks ready for immediate customization.
+* **Ready-to-Use Admin Panel & Sample App** — Pre-built admin UI, installer, and modular building blocks ready for immediate customization.
 
 ---
 
