@@ -1,46 +1,34 @@
-[![Watch the video](images/jet-logo.svg)](https://www.youtube.com/embed/y_15mc6kyfk?si=fmW9aOthoW2lzHwu)
+[![PHP Jet](images/jet-logo.svg)](https://www.youtube.com/embed/y_15mc6kyfk?si=fmW9aOthoW2lzHwu)
 
-# 🧰 Everything you need
+# PHP Jet — Pure PHP 8 RAD Framework & Application Platform
 
-Completely [unique MVC](https://www.php-jet.net/doc/mvc-in-general/jet-mvc) that will make your work much easier, flexible and powerful [ORM](https://www.php-jet.net/doc/orm-datamodel), perfect forms, all ready for international environment, support for [authentication and authorization](https://www.php-jet.net/doc/auth-authentication-and-authorization) including roles and rights, REST, AJAX, server-side UI generation and [many more](https://www.php-jet.net/doc/) ...
+**Stop laying tracks. Start flying.**
 
-Last but not least, the whole system is modular and built on the principle of [micro-applications - application modules](https://www.php-jet.net/doc/application-modules). This will quite fundamentally improve your productivity, testing and deployment, work organization, code reusability and so on.
+Most frameworks put you on rails—fast as long as you follow their conventions, painful the moment you need to deviate. **PHP Jet** is built like a jet engine: a visual RAD toolset launches your project into the air in minutes, while a pure, zero-magic PHP 8 core gives you total freedom to customize every line of code.
 
-# 🪛 Integrated tools
+---
 
-Of course, there is not only an integrated profiler, but also a comprehensive sample application, a pre-made admin panel, a pre-made installer and above all the unique and powerful Jet Studio tool that will make your work much easier.
+## ⚡ Why PHP Jet?
 
+<!-- * **Visual RAD That Generates Clean PHP 8 Code:** Design entities visually in **Jet Studio** and generate complete, modular CRUD applications (listings, filters, exports, forms, ACL) composed of standard PHP 8 classes. No black boxes, no proprietary DSL, zero vendor lock-in. -->
+* **True Micro-Application Modularity:** Everything is encapsulated into self-contained [Application Modules](https://www.php-jet.net/doc/application-modules)—entities, controllers, views, permissions, and translations live together and can be reused or replaced independently.
+* **EU-Ready Enterprise Foundation Out of the Box:** Skip weeks of boilerplate setup. Native multi-language & multi-site architecture, integrated Google Translate in admin, RBAC (roles & granular permissions), OAuth, audit logging, Cookie Consent, and Google Analytics 4 are built right in.
+* **Zero Magic, Pure Performance:** Built strictly on modern PHP 8 (native typing, attributes, static analysis ready) following the KISS principle. Proven in high-load European e-commerce environments handling hundreds of daily orders on a single VPS.
 
-# 🙂 Small and simple
+---
 
-Despite the fact that PHP Jet already includes everything you need in the base, including unique tools, everything remains as simple, small, easy to understand as possible. KISS - Keep It Simple and Straightforward.
+## 🛠️ What's Inside
 
-The best solution is always the simplest.
+* **[Unique MVC](https://www.php-jet.net/doc/mvc-in-general/jet-mvc) & [DataModel ORM](https://www.php-jet.net/doc/orm-datamodel)** — Explicit, strongly-typed architecture without hidden runtime magic.
+* **[Authentication & RBAC](https://www.php-jet.net/doc/auth-authentication-and-authorization)** — Fine-grained user roles, ACL actions, and OAuth support.
+* **Ready-to-Use Admin Panel & Sample App** — Pre-built admin UI, installer, profiler, and modular building blocks ready for immediate customization.
+* **[Jet Studio](https://www.php-jet.net/doc/)** — Visual entity designer and CRUD module generator.
 
+---
 
-#  🛈 Detailed documentation
+## 🚀 Quick Start
 
-Detailed and always up-to-date [documentation](https://www.php-jet.net/doc) is available. A large number of video tutorials will be produced in the near future.
+* **[Getting Started Guide](https://www.php-jet.net/getting-started/)** — Set up your first application in minutes.
+* **[Official Documentation](https://www.php-jet.net/doc)** — Complete, up-to-date architectural and API reference.
 
-# ⚛ Modern
-
-PHP Jet is fully customized for PHP 8. It uses typing, attributes and so on. It is fully future-ready.
-
-
-# 🚀 Very powerful and safe
-
-PHP Jet is developed by people with experience in banking, telecommunications, e-commerce and so on. So it puts a lot of emphasis on performance and security.
-
-
-# 👍 Proven by practice
-
-The framework was not developed by theorists, but by people from real practice, by people with decades of experience, by people who are constantly working on specific commercial projects and therefore know the real needs from real practice.
-
-
-# 🤝 Stable
-We know how important stability is. We know what it means to be accountable to our clients and users of our software. PHP Jet is already mature and will not change spontaneously. No unpleasant surprises await you.
-
-
-# [For a quick introduction to PHP Jet, click here](https://www.php-jet.net/getting-started/)
-
-![Promo image](images/promo.png "PHP Jet")
+[![PHP Jet Preview](images/promo.png "PHP Jet")](https://www.php-jet.net/getting-started/)
