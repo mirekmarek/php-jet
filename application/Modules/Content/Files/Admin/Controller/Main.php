@@ -56,7 +56,8 @@ class Controller_Main extends MVC_Controller_Default
 					'edit'    => Main::ACTION_UPDATE_DIRECTORY,
 					'delete'  => Main::ACTION_DELETE_DIRECTORY,
 					'file_upload' => Main::ACTION_ADD_FILE,
-					'file_delete' => Main::ACTION_DELETE_FILE
+					'file_delete' => Main::ACTION_DELETE_FILE,
+					'get_file_meta_data' => Main::ACTION_GET_DIRECTORY,
 				]
 			);
 

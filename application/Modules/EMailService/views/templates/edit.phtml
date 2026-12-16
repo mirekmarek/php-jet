@@ -111,6 +111,8 @@ echo $file_manager?->includeSelectFileDialog();
 	<div class="form-fields">
 	<?= $form->field( 'is_active' ) ?>
 	<?= $form->field( 'internal_name' ) ?>
+		<div></div>
+		<div><?=UI::flag($item->getLocale())?> <?=$item->getLocale()->getName()?></div>
 	<?= $form->field( 'internal_description' ) ?>
 	<?= $form->field( 'sender_email' ) ?>
 	<?= $form->field( 'sender_name' ) ?>

@@ -41,8 +41,8 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 		
 		$steps = [
 			'createDb' => Tr::_('Create database'),
-			'modules'  => Tr::_('Install modules'),
 			'bases'    => Tr::_('Create bases'),
+			'modules'  => Tr::_('Install modules'),
 		];
 		
 		$installation_step = Http_Request::GET()->getString('is', default_value: '', valid_values: array_keys( $steps ));
