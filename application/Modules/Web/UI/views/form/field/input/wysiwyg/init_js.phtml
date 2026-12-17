@@ -1,0 +1,89 @@
+<?php
+use Jet\MVC_View;
+use Jet\MVC_Layout;
+use Jet\Form_Renderer_Field_Input_WYSIWYG;
+use Jet\Locale;
+use Jet\Form_Field_WYSIWYG;
+
+/**
+ * @var MVC_View $this
+ * @var Form_Renderer_Field_Input_WYSIWYG $r
+ * @var Form_Field_WYSIWYG $field
+ */
+$r = $this->getRaw('renderer');
+$field = $r->getField();
+
+MVC_Layout::getCurrentLayout()->requireJavascriptFile('https://cdn.jsdelivr.net/npm/tinymce@6.8.5/tinymce.min.js');
+
+$language = Locale::getCurrentLocale()->getLanguage();
+$id = $field->getId();
+
+$editor_config = [
+	'height' => 600,
+	'directionality' => 'ltr',
+	'skin' => 'tinymce-5',
+	'menubar' => false,
+	'branding' => false,
+	'promotion' => false,
+	'relative_urls' => false,
+	'remove_script_host' => true,
+	'convert_urls' => false,
+	'plugins' => [
+		'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+		'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+		'insertdatetime', 'media', 'table', 'help', 'wordcount'
+	],
+	'toolbar' => 'undo redo | blocks fontfamily fontsize | ' .
+		'bold italic underline strikethrough forecolor backcolor | ' .
+		'alignleft aligncenter alignright alignjustify | ' .
+		'bullist numlist outdent indent | table link unlink image media | ' .
+		'removeformat code fullscreen preview',
+];
+
+$editor_config['selector'] = '#'.$id;
+if($language!='en') {
+	$editor_config['language'] = $language;
+	$editor_config['language_url'] = "https://cdn.jsdelivr.net/npm/tinymce-i18n@latest/langs6/{$language}.js";
+}
+
+
+?>
+<script>
+
+	{
+
+		const config = <?= json_encode($editor_config) ?>;
+		
+		config.setup = function (editor) {
+			let is_syncing_from_editor = false;
+			
+			editor.on('change blur SetContent', function () {
+				is_syncing_from_editor = true;
+				editor.save();
+				is_syncing_from_editor = false;
+			});
+
+			editor.on('init', function () {
+				const textarea = editor.getElement();
+				const descriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+
+				if (textarea && descriptor && descriptor.set) {
+					Object.defineProperty(textarea, 'value', {
+						configurable: true,
+						get: function () {
+							return descriptor.get.call(this);
+						},
+						set: function (val) {
+							descriptor.set.call(this, val);
+							if (!is_syncing_from_editor && !editor.hasFocus()) {
+								editor.setContent(val || '');
+							}
+						}
+					});
+				}
+			});
+		};
+
+		tinymce.init(config);
+	}
+</script>

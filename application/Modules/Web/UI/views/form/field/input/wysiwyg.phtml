@@ -2,67 +2,15 @@
 
 use Jet\MVC_View;
 use Jet\Form_Renderer_Field_Input_WYSIWYG;
-use Jet\Locale;
+use Jet\Form_Field_WYSIWYG;
 
 /**
  * @var MVC_View $this
  * @var Form_Renderer_Field_Input_WYSIWYG $r
+ * @var Form_Field_WYSIWYG $field
  */
 $r = $this->getRaw('renderer');
-$field = $r->getField();
-
-$language = Locale::getCurrentLocale()->getLanguage();
 
 
-$r->appendEditorJavaScriptFile('https://cdn.jsdelivr.net/npm/tinymce@6.8.5/tinymce.min.js');
-
-$r->setEditorInitializeCodeGenerator(function ( $field, array $editor_config) use ($language) : string {
-	$id = $field->getId();
-	$config_json = json_encode($editor_config);
-
-	ob_start();
-	?>
-	{
-		const config = <?= $config_json ?>;
-		config.selector = '#<?= $id ?>';
-		config.language = '<?= $language ?>';
-		config.language_url = 'https://cdn.jsdelivr.net/npm/tinymce-i18n@23.10.9/langs6/<?= $language ?>.js';
-
-		config.setup = function (editor) {
-	        editor.on('change blur SetContent', function () {
-				editor.save();
-			});
-		};
-
-		tinymce.init(config);
-	}
-	<?php
-	return ob_get_clean();
-});
-
-if (!$r->getEditorConfig()) {
-	$r->setEditorConfig([
-			'height' => 600,
-			'directionality' => 'ltr',
-			'skin' => 'tinymce-5',
-			'menubar' => false,
-			'branding' => false,
-			'promotion' => false,
-			'relative_urls' => false,
-			'remove_script_host' => true,
-			'convert_urls' => false,
-			'plugins' => [
-					'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-					'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-					'insertdatetime', 'media', 'table', 'help', 'wordcount'
-			],
-			'toolbar' => 'undo redo | blocks fontfamily fontsize | ' .
-					'bold italic underline strikethrough forecolor backcolor | ' .
-					'alignleft aligncenter alignright alignjustify | ' .
-					'bullist numlist outdent indent | table link image media | ' .
-					'removeformat code fullscreen preview',
-	]);
-}
-?>
-<textarea <?= $r->renderTagAttributes() ?>><?= $field->getValueRaw() ?></textarea>
-<script><?= $r->generateEditorInitializeCode(); ?></script>
+echo '<textarea '.$r->renderTagAttributes() .'>'.$r->getField()->getValueRaw().'</textarea>';
+echo $this->render('field/input/wysiwyg/init_js');
