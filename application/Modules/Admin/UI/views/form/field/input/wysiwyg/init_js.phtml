@@ -1,5 +1,6 @@
 <?php
 use Jet\MVC_View;
+use Jet\MVC_Layout;
 use Jet\Form_Renderer_Field_Input_WYSIWYG;
 use Jet\Locale;
 use JetApplication\Admin_Form_Field_WYSIWYG;
@@ -12,10 +13,9 @@ use JetApplication\Admin_Form_Field_WYSIWYG;
 $r = $this->getRaw('renderer');
 $field = $r->getField();
 
+MVC_Layout::getCurrentLayout()->requireJavascriptFile('https://cdn.jsdelivr.net/npm/tinymce@6.8.5/tinymce.min.js');
 
 $language = Locale::getCurrentLocale()->getLanguage();
-
-
 $id = $field->getId();
 
 $editor_config = [
@@ -43,10 +43,8 @@ $editor_config = [
 $editor_config['selector'] = '#'.$id;
 if($language!='en') {
 	$editor_config['language'] = $language;
-	$editor_config['language_url'] = "https://cdn.jsdelivr.net/npm/tinymce-i18n@23.10.9/langs6/{$language}.js";
+	$editor_config['language_url'] = "https://cdn.jsdelivr.net/npm/tinymce-i18n@latest/langs6/{$language}.js";
 }
-
-$config_json = json_encode($editor_config);
 
 
 ?>
@@ -54,7 +52,7 @@ $config_json = json_encode($editor_config);
 
 	{
 
-		const config = <?= $config_json ?>;
+		const config = <?= json_encode($editor_config) ?>;
 
 		config.file_picker_types = 'image';
 		config.file_picker_callback = function (callback, value, meta) {

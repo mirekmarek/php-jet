@@ -1,6 +1,5 @@
 <?php
 
-use Jet\MVC_Layout;
 use Jet\MVC_View;
 use Jet\Form_Renderer_Field_Input_WYSIWYG;
 use JetApplication\Admin_Form_Field_WYSIWYG;
@@ -12,7 +11,6 @@ use JetApplication\Admin_Form_Field_WYSIWYG;
  */
 $r = $this->getRaw('renderer');
 
-MVC_Layout::getCurrentLayout()->requireJavascriptFile('https://cdn.jsdelivr.net/npm/tinymce@6.8.5/tinymce.min.js');
 
 echo '<textarea '.$r->renderTagAttributes() .'>'.$r->getField()->getValueRaw().'</textarea>';
 echo $this->render('field/input/wysiwyg/init_js');
