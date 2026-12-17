@@ -8,7 +8,6 @@
 
 namespace JetApplicationModule\Test\REST;
 
-use Jet\MVC;
 use Jet\MVC_Page_Interface;
 use JetApplication\Application_REST;
 use CURLFile;
@@ -103,7 +102,8 @@ class Client
 		$this->username = $username;
 		$this->password = $password;
 		
-		$this->root_page = Application_REST::getBase()->getHomepage( MVC::getLocale() );
+		$base = Application_REST::getBase();
+		$this->root_page = $base->getHomepage($base->getDefaultLocale());
 	}
 	
 	

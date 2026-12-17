@@ -45,6 +45,11 @@
 
 }
 
+.main-layout .navigation .user-links {
+	text-align: right;
+	padding-right: 5%;
+}
+
 .main-layout .main-content {
 	display: grid;
 	grid-template-columns: 1fr 3fr 1fr;
@@ -54,6 +59,24 @@
 .main-layout .main-content .main {
 	padding: 10px 10px 20px;
 }
+
+
+@media (max-width: 1199px) {
+	.main-layout .main-content {
+		grid-template-columns: 1fr;
+	}
+
+	.main-layout .navigation .breadcrumb-navigation {
+		display: none;
+	}
+
+	.main-layout .navigation {
+		grid-template-columns: 1fr 1fr;
+	}
+
+
+}
+
 
 .form-fields {
 	margin-left: 2%;

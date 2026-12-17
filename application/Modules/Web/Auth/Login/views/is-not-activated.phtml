@@ -3,11 +3,12 @@
 use Jet\Tr;
 use Jet\UI;
 use Jet\UI_icon;
+use Jet\UI_button;
 
 ?>
 
-<div class="col-md-6 offset-md-3 col-sm-8 offset-sm-2">
-	<div class="card">
+
+	<div class="card" style="margin: 10%">
 		<h5 class="card-header">
 			<?= Tr::_( 'Account is not activated' ) ?>
 			<?php require '_language_select.phtml'; ?>
@@ -24,8 +25,7 @@ use Jet\UI_icon;
 			</div>
 
 			<div style="padding-top: 10px">
-				<a href="?logout" class="btn btn-light"><?= Tr::_( 'Logout' ); ?></a>
+				<?=UI::button(Tr::_( 'Logout' ))->setUrl("?logout")->setClass( UI_button::CLASS_LIGHT)?>
 			</div>
 		</div>
 	</div>
-</div>

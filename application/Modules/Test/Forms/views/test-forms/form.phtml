@@ -3,6 +3,8 @@
 use Jet\Form;
 use Jet\Tr;
 use Jet\MVC_View;
+use Jet\UI;
+use Jet\UI_button;
 
 /**
  * @var MVC_View $this
@@ -14,21 +16,18 @@ $form = $this->getRaw( 'form' );
 ?>
 <?= $form->start() ?>
 <div class="form-fields">
-<?php foreach( $form->getFields() as $field ):
-	echo $field;
-endforeach;
-?>
+	<?php foreach( $form->getFields() as $field ):
+		echo $field;
+	endforeach;
+	?>
 
-<?php if( !$form->getIsReadonly() ): ?>
-	<div></div>
-	<div>
-		<input type="submit" class="btn btn-primary" value="<?= Tr::_( 'Submit' ) ?>"/>
-
-		<input type="button" class="btn btn-secondary" value="<?= Tr::_( 'Submit (AJAX)' ) ?>"
-		       onclick="testSendForm.submit('<?= $form->getId() ?>')"/>
-
-	</div>
-<?php endif; ?>
+	<?php if( !$form->getIsReadonly() ): ?>
+		<div></div>
+		<div>
+			<?= UI::button( Tr::_( 'Submit' ) )->setType( UI_button::TYPE_SUBMIT )->setClass( UI_button::CLASS_PRIMARY ) ?>
+			<?= UI::button( Tr::_( 'Submit (AJAX)' ) )->setOnClick( "testSendForm.submit('{$form->getId()}')" )->setClass( UI_button::CLASS_SECONDARY ) ?>
+		</div>
+	<?php endif; ?>
 </div>
 <?= $form->end() ?>
 <br><br><br>

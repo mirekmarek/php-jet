@@ -4,6 +4,8 @@ namespace JetApplicationModule\Test\REST;
 use Jet\Http_Request;
 use Jet\Tr;
 use Jet\MVC_View;
+use Jet\UI;
+use Jet\UI_button;
 
 /**
  *
@@ -44,7 +46,7 @@ $session = Main::getSession();
 				<?= Tr::_( 'Current REST API client user: %TITLE%', ['TITLE' => $session->getValue( 'username' )] ) ?>
 			</div>
 			<div>
-				<a href="?logout" class="btn btn-light btn-sm"><?= Tr::_( 'Logout' ) ?></a>
+				<?=UI::button(Tr::_( 'Logout' ))->setUrl("?logout")->setSize(UI_button::SIZE_SMALL)->setClass(UI_button::CLASS_LIGHT)?>
 			</div>
 		</div>
 		<div style="padding: 20px;">

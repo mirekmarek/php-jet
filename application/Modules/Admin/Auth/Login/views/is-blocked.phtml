@@ -3,10 +3,11 @@
 use Jet\Tr;
 use Jet\UI;
 use Jet\UI_icon;
+use Jet\UI_button;
 
 ?>
 
-<div class="card">
+<div class="card" style="margin: 10%;">
 	<h1 class="card-header">
 		<?= Tr::_( 'Account is blocked' ) ?>
 	</h1>
@@ -22,7 +23,7 @@ use Jet\UI_icon;
 		</div>
 
 		<div style="padding-top: 10px">
-			<a href="?logout" class="btn btn-light"><?= Tr::_( 'Logout' ); ?></a>
+			<?=UI::button(Tr::_( 'Logout' ))->setUrl("?logout")->setClass( UI_button::CLASS_LIGHT)?>
 		</div>
 	</div>
 </div>

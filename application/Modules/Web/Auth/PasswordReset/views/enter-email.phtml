@@ -3,6 +3,7 @@
 use Jet\Form;
 use Jet\MVC_View;
 use Jet\UI;
+use Jet\UI_button;
 use Jet\UI_icon;
 use Jet\Tr;
 
@@ -14,23 +15,21 @@ $form = $this->getRaw('form');
 
 ?>
 
-<div class="login-container">
-<div class="card">
+<div class="card" style="margin: 10%">
 	<h5 class="card-header">
 		<?=UI::icon('user')->setSize(UI_icon::SIZE_NORMAL)?> <?= Tr::_( 'Password reset' ) ?>
 	</h5>
 	
-	<?= $form->start() ?>
 	<div class="card-body">
-		
+		<?= $form->start() ?>
 		<?= $form->getCommonMessage() ?>
-		
-		<?= $form->field( 'email' ) ?>
-		
-		<div class="text-left">
-			<input type="submit" class="btn btn-primary" value="<?= Tr::_( 'Send me the reset code' ) ?>"/>
+		<div class="form-fields">
+			<?= $form->field( 'email' ) ?>
+			<div></div>
+			<div>
+				<?=UI::button(Tr::_( 'Send me the reset code' ))->setType( UI_button::TYPE_SUBMIT)->setClass( UI_button::CLASS_PRIMARY)?>
+			</div>
 		</div>
+		<?= $form->end() ?>
 	</div>
-	<?= $form->end() ?>
-</div>
 </div>

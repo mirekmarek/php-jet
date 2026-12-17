@@ -6,12 +6,13 @@ use Jet\UI;
 use Jet\Tr;
 use JetApplication\Application_Web_Pages;
 
+
 ?>
 
 
 <?= UI::icon( 'user' ) ?><?= Auth::getCurrentUser()->getUsername() ?>
 
-&nbsp;&nbsp;
+
 <a href="<?= Http_Request::currentURI(['logout' => 'logout'] ) ?>">
 	<?= UI::icon( 'sign-out-alt' ) ?>
 	<?= Tr::_( 'Logout' ) ?>

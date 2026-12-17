@@ -37,12 +37,13 @@ $current_page = $paginator->getCurrentPageNo();
 		<?php foreach( $paginator->getPagesURL() as $p_no => $p_URL ):
 			if( $p_no == $current_page ): ?>
 				<strong class="btn btn-info" aria-current="page" title="<?= Tr::_( 'Current page' ); ?>"><?= $p_no; ?></strong>
-			<?php else: ?>
-				<a href="<?= $p_URL; ?>"
-				   class="btn btn-light btn-sm"
-				   title="<?= Tr::_( 'Go to page %PAGE%', [ 'PAGE' => $p_no ] ); ?>"
-				   aria-label="<?= Tr::_( 'Go to page %PAGE%', [ 'PAGE' => $p_no ] ); ?>"><?= $p_no; ?></a>
-			<?php endif;
+			<?php else:
+				echo UI::button($p_no)
+						->setTitle(Tr::_( 'Go to page %PAGE%', [ 'PAGE' => $p_no ] ))
+						->setUrl( $p_URL )
+						->setSize(UI_button::SIZE_SMALL)
+						->setClass(UI_button::CLASS_LIGHT);
+			endif;
 		endforeach; ?>
 	</div>
 	<div>

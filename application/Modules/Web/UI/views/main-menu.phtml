@@ -1,8 +1,15 @@
 <?php
 use Jet\MVC;
+use Jet\MVC_Layout;
 use Jet\MVC_View;
 use Jet\MVC_Page;
+use Jet\SysConf_URI;
+use Jet\Tr;
 use Jet\UI;
+use JetApplication\Application_Service_Web;
+
+Application_Service_Web::UI()->requireModuleCSS('main-menu.css');
+MVC_Layout::getCurrentLayout()->requireJavascriptFile( SysConf_URI::getJs().'ui.js' );
 
 /**
  * @var MVC_View $this
@@ -56,10 +63,12 @@ $show_menu = function( $pages, $level = 0 ) use ( &$show_menu ) {
 
 };
 ?>
-<div class="card bg-light text-dark">
-	<div class="card-body">
-		<ul class="list-group list-group-flush">
-			<?php $show_menu( $pages ); ?>
-		</ul>
-	</div>
+<div id="main-menu">
+	<button id="main-menu-mobile-button" onclick="effects.slideToggle('main-menu-items');">
+		<?=UI::icon('bars')?>
+		<?= Tr::_('Menu');?>
+	</button>
+	<ul class="list-group list-group-flush card bg-light text-darkcard-body" id="main-menu-items">
+		<?php $show_menu( $pages ); ?>
+	</ul>
 </div>

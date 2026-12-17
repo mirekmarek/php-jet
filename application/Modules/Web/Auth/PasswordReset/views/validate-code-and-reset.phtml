@@ -6,6 +6,7 @@ use Jet\MVC_View;
 use Jet\UI;
 use Jet\UI_icon;
 use Jet\Tr;
+use Jet\UI_button;
 
 /**
  * @var MVC_View $this
@@ -15,28 +16,29 @@ $form = $this->getRaw( 'form' );
 
 ?>
 
-<div class="login-container">
-	<div class="card">
+	<div class="card" style="margin: 10%">
 		<h5 class="card-header">
 			<?= UI::icon( 'user' )->setSize( UI_icon::SIZE_NORMAL ) ?> <?= Tr::_( 'Password reset' ) ?>
 		</h5>
 		
-		<?= $form->start() ?>
 		<div class="card-body">
 			<h2><?=Tr::_('Enter the code and new password')?></h2>
 			
 			<?= $form->getCommonMessage() ?>
 			
 			<p><?=Tr::_('A verification code has been sent to your email. Please enter it in this form.')?></p>
-			
-			<?= $form->field( 'code' ) ?>
-			<?= $form->field( 'new_password' ) ?>
-			
-			
-			<div class="text-left">
-				<input type="submit" class="btn btn-primary" value="<?= Tr::_( 'Reset password' ) ?>"/>
+
+			<?= $form->start() ?>
+			<div class="form-fields">
+
+    			<?= $form->field( 'code' ) ?>
+				<?= $form->field( 'new_password' ) ?>
+
+				<div></div>
+				<div>
+					<?= UI::button( Tr::_( 'Reset password' ) )->setType( UI_button::TYPE_SUBMIT )->setClass( UI_button::CLASS_PRIMARY ) ?>
+				</div>
 			</div>
+			<?= $form->end() ?>
 		</div>
-		<?= $form->end() ?>
 	</div>
-</div>
