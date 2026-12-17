@@ -56,20 +56,4 @@ class Controller_Main extends MVC_Controller_Default
 		
 		
 	}
-	
-	public function sign_up_link_Action() : void
-	{
-		if(Auth::getCurrentUser()) {
-			return;
-		}
-		
-		$page = Application_Web_Pages::signUp();
-		if(!$page) {
-			return;
-		}
-		
-		$this->view->setVar('page', $page);
-		
-		$this->output('sign-up-link');
-	}
 }

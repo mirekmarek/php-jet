@@ -19,19 +19,12 @@ use JetApplication\Application_Web_Pages;
 class Controller_Main extends MVC_Controller_Default
 {
 
-
-	/**
-	 *
-	 */
 	public function homepage_Action(): void
 	{
 		$this->output( 'homepage' );
 	}
 	
 
-	/**
-	 *
-	 */
 	public function main_menu_Action(): void
 	{
 
@@ -40,9 +33,6 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'main-menu' );
 	}
 
-	/**
-	 *
-	 */
 	public function secret_area_menu_Action(): void
 	{
 		$secret_area_page = Application_Web_Pages::secretArea();
@@ -53,15 +43,20 @@ class Controller_Main extends MVC_Controller_Default
 		}
 	}
 
-	/**
-	 *
-	 */
-	public function breadcrumbNavigation_Action(): void
+	public function breadcrumb_navigation_Action(): void
 	{
 		$view = $this->content->getParameter( 'view', 'default' );
 
 		$this->output( 'breadcrumb-navigation/' . $view );
 
+	}
+	
+	public function locale_switch_Action(): void
+	{
+		$view = $this->content->getParameter( 'view', 'default' );
+		
+		$this->output( 'locale_switch/' . $view );
+		
 	}
 	
 }

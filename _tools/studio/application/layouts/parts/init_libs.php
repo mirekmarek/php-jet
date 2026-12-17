@@ -7,7 +7,7 @@ use Jet\SysConf_URI;
  */
 
 
-$this->requireMainCssFile( 'https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css' );
+$this->requireMainCssFile( SysConf_URI::getCss().'ui-base.css' );
 $this->requireMainCssFile( 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css' );
 $this->requireMainCssFile( 'https://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css' );
 $this->requireMainCssFile( SysConf_URI::getCss().'main.css?v=9' );

@@ -28,4 +28,5 @@ return [
 	'Sign In / Sign Up with your Google account' => '',
 	'Week password' => '',
 	'Password verification does not match' => '',
+	'Sign up' => '',
 ];

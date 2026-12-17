@@ -15,4 +15,8 @@ return [
 	'File is too large' => '',
 	'Please select image' => '',
 	'Uploaded file is not supported image' => '',
+	'Please enter a value' => '',
+	'Invalid value' => '',
+	'%file_name%: File is too large (%file_size%). Maximal file size is %max_file_size%' => '',
+	'%file_name%: Unsupported file type' => '',
 ];

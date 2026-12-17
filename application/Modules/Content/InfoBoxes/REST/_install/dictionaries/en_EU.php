@@ -10,4 +10,5 @@ return [
 	'Please enter title' => '',
 	'Please enter a value' => '',
 	'Invalid value' => '',
+	'Info Boxes' => '',
 ];

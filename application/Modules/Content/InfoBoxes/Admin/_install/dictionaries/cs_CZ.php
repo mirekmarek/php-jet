@@ -43,5 +43,5 @@ return [
 	'Internal code' => 'Interní kód',
 	'Please enter internal code' => 'Prosím zadejte interní kód',
 	'This code has already been used.' => 'Tento kód je již použit',
-	'Text' => '',
+	'Text' => 'Text',
 ];

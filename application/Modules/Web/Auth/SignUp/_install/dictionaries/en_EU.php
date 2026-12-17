@@ -15,4 +15,11 @@ return [
 	'E-mail %EMAIL% is already in use.' => '',
 	'Thank you for your sign up' => '',
 	'Continue' => '',
+	'Sign In / Sign Up with your Facebook account' => '',
+	'Sign In / Sign Up with your GitHub account' => '',
+	'Sign In / Sign Up with your Google account' => '',
+	'Invalid value' => '',
+	'Invalid e-mail domain' => '',
+	'Week password' => '',
+	'Password verification does not match' => '',
 ];

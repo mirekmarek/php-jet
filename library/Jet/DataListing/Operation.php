@@ -64,10 +64,10 @@ abstract class DataListing_Operation extends DataListing_ElementBase_WithView
 				$listing->filterIsActive()
 				//&& $listing->getGrid()->getPaginator()->getDataItemsCount()<=$this->item_count_limit
 			) {
-				$options[static::AFFECT_ALL_FILTERED] = Tr::_( 'All filtered items', dictionary: Tr::COMMON_DICTIONARY );
+				$options[static::AFFECT_ALL_FILTERED] = Tr::_( 'All filtered items' );
 			}
 			
-			$options[static::AFFECT_SELECTED] = Tr::_( 'Manually selected items', dictionary: Tr::COMMON_DICTIONARY );
+			$options[static::AFFECT_SELECTED] = Tr::_( 'Manually selected items' );
 			
 			
 			$affect->setSelectOptions( $options );

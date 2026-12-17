@@ -26,10 +26,6 @@ use JetApplicationModule\Web\Auth\Entity\Visitor;
  */
 class Controller_Main extends MVC_Controller_Default
 {
-	/**
-	 *
-	 * @param MVC_Page_Content_Interface $content
-	 */
 	public function __construct( MVC_Page_Content_Interface $content )
 	{
 		parent::__construct( $content );
@@ -39,9 +35,6 @@ class Controller_Main extends MVC_Controller_Default
 		}
 	}
 	
-	/**
-	 *
-	 */
 	public function logout_Action(): void
 	{
 		Auth::logout();
@@ -49,9 +42,6 @@ class Controller_Main extends MVC_Controller_Default
 		Http_Headers::movedTemporary( MVC::getHomePage()->getURL() );
 	}
 
-	/**
-	 *
-	 */
 	public function login_Action(): void
 	{
 		/**
@@ -80,27 +70,18 @@ class Controller_Main extends MVC_Controller_Default
 
 		$this->output( 'login' );
 	}
+	
 
-
-	/**
-	 *
-	 */
 	public function is_not_activated_Action(): void
 	{
 		$this->output( 'is-not-activated' );
 	}
 
-	/**
-	 *
-	 */
 	public function is_blocked_Action(): void
 	{
 		$this->output( 'is-blocked' );
 	}
 
-	/**
-	 *
-	 */
 	public function must_change_password_Action(): void
 	{
 		/**
@@ -138,18 +119,15 @@ class Controller_Main extends MVC_Controller_Default
 		$this->output( 'must-change-password' );
 	}
 	
-	public function current_user_bar_Action() : void
+	public function user_bar_Action() : void
 	{
 		if(!Auth::getCurrentUser()) {
+			$this->output( 'sign-up-link' );
 			return;
 		}
 		$this->output( 'current-user-bar' );
 	}
-	
-	
-	/**
-	 *
-	 */
+
 	public function change_password_Action(): void
 	{
 		/**

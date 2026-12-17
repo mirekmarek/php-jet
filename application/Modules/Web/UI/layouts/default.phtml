@@ -23,46 +23,43 @@ $cookie_consent = Application_Service_Web::CookieConsent();
 </head>
 <body>
 <?=$analytics?->documentStart()?>
-<div class="container-fluid">
-	<div class="text-white bg-dark" style="display: grid;grid-template-columns: 200px 1fr;align-items: center">
-		<div><img src="https://php-jet.net/images/logo-st.svg" style="width: 180px;height: auto"></div>
-		<div style="padding: 10px;">
-			<b><?= Tr::_( 'Hello WORLD!' ) ?></b><br>
-			<small><?= Tr::_( 'Example Application' ); ?></small>
-		</div>
-	</div>
-	
-	<div class="row no-gutters">
-		<div class="col-md-9">
-			<jet_module module="Web.UI" action="breadcrumbNavigation" view="default" is_cacheable="true"/>
-		</div>
-		<div class="col-md-3">
-			<nav aria-label="breadcrumb">
-				<ol class="breadcrumb">
-					<li class="text-right">
-						<jet_module module="Web.Auth.Login" action="current_user_bar"/>
-						<jet_module module="Web.Auth.SignUp" action="sign_up_link"/>
-					</li>
-				</ol>
-			</nav>
-		</div>
-	</div>
-	
-	
+	<div class="main-layout">
 
-	<div class="row">
-		<div class="col-md-3">
-			<jet_module module="Web.UI" action="main_menu" is_cacheable="true"/>
-			<jet_layout_position name="left"/>
+		<div class="header">
+			<div class="logo"><img src="https://php-jet.net/images/logo-st.svg"></div>
+			<div class="title">
+				<b><?= Tr::_( 'Hello WORLD!' ) ?></b><br>
+				<small><?= Tr::_( 'Example Application' ); ?></small>
+			</div>
 		</div>
-		<div class="col-md-7" style="padding-top: 10px;padding-bottom: 20px;">
-			<jet_layout_main_position/>
+
+		<div class="navigation">
+			<div class="locale-switch">
+				<jet_module module="Web.UI" action="locale_switch" view="default" is_cacheable="true"/>
+			</div>
+			<div class="breadcrumb-navigation">
+				<jet_module module="Web.UI" action="breadcrumb_navigation" view="default" is_cacheable="true"/>
+			</div>
+			<div class="user-links">
+				<jet_module module="<?=Application_Service_Web::AuthLoginModule()->getModuleManifest()->getName()?>" action="user_bar"/>
+			</div>
 		</div>
-		<div class="col-md-2">
-			<jet_layout_position name="right"/>
+
+
+
+		<div class="main-content">
+			<div class="left">
+				<jet_module module="Web.UI" action="main_menu" is_cacheable="true"/>
+				<jet_layout_position name="left"/>
+			</div>
+			<div class="main">
+				<jet_layout_main_position/>
+			</div>
+			<div class="right">
+				<jet_layout_position name="right"/>
+			</div>
 		</div>
 	</div>
-</div>
 
 <?=$analytics?->documentEnd()?>
 <?=$cookie_consent?->renderDialog()?>
