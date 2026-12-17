@@ -32,5 +32,7 @@ return [
 	'Switch language, current language: %locale_name%' => 'Přepnout jazyk, aktuální jazyk: %locale_name%',
 	'Switch to %locale_name%' => 'Přepnout na %locale_name%',
 	'Create' => 'Vytvořit',
-	'What to affect:' => '',
+	'What to affect:' => 'Co ovlivnit:',
+	'Manually selected items' => 'Ručně vybrané položky',
+	'All filtered items' => 'Všechny vyfiltrované položky',
 ];

@@ -64,10 +64,10 @@ abstract class DataListing_Operation extends DataListing_ElementBase_WithView
 				$listing->filterIsActive()
 				//&& $listing->getGrid()->getPaginator()->getDataItemsCount()<=$this->item_count_limit
 			) {
-				$options[static::AFFECT_ALL_FILTERED] = Tr::_( 'All filtered items' );
+				$options[static::AFFECT_ALL_FILTERED] = Tr::_( 'All filtered items', dictionary: Tr::COMMON_DICTIONARY );
 			}
 			
-			$options[static::AFFECT_SELECTED] = Tr::_( 'Manually selected items' );
+			$options[static::AFFECT_SELECTED] = Tr::_( 'Manually selected items', dictionary: Tr::COMMON_DICTIONARY );
 			
 			
 			$affect->setSelectOptions( $options );
@@ -76,9 +76,10 @@ abstract class DataListing_Operation extends DataListing_ElementBase_WithView
 			
 			$form->addField( $affect );
 			
-			$selected_ids = new Form_Field_Input('selected_ids');
+			$selected_ids = new Form_Field_Textarea('selected_ids');
 			$selected_ids->input()->addCustomCssClass('selected_ids');
-			$selected_ids->row()->addCustomCssStyle('display: none');
+			$selected_ids->label()->addCustomCssStyle('display: none');
+			$selected_ids->container()->addCustomCssStyle('display: none');
 			
 			$form->addField( $selected_ids );
 

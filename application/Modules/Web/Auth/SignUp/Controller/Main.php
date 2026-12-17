@@ -11,7 +11,6 @@ use Jet\Auth;
 use Jet\Http_Headers;
 use Jet\Locale;
 use Jet\MVC_Controller_Default;
-use JetApplication\Application_Web_Pages;
 use JetApplicationModule\Web\Auth\Entity\Visitor;
 
 /**

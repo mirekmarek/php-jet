@@ -41,4 +41,6 @@ return [
 	'Yes' => 'Ano',
 	'Do you really want to delete this item?' => 'Opravdu si přejete smazat tento článek?',
 	'No' => 'Ne',
+	'Manually selected items' => '',
+	'What to affect:' => '',
 ];
