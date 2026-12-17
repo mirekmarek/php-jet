@@ -2,8 +2,11 @@
 namespace JetApplicationModule\Test\InputCatchers;
 
 use Jet\Data_Array;
+use Jet\Data_Text;
 use Jet\Tr;
 use Jet\MVC_View;
+use Jet\UI;
+use Jet\UI_messages;
 
 /**
  * @var MVC_View $this
@@ -11,6 +14,24 @@ use Jet\MVC_View;
  */
 
 $tests = $this->getRaw( 'tests' );
+
+$secureVarDump = function( mixed $data ) : void
+{
+	ob_start();
+	var_dump($data);
+	$res = ob_get_clean();
+
+	if(str_contains($res, 'script')) {
+
+		$res = Data_Text::htmlSpecialChars( $res );
+
+		$res = UI_messages::createDanger('XSS')."<pre>{$res}</pre>";
+	} else {
+		$res = "<pre>{$res}</pre>";
+	}
+
+	echo $res;
+}
 ?>
 
 <h2><?= Tr::_( 'Input catcher test' ) ?></h2>
@@ -40,7 +61,7 @@ $tests = $this->getRaw( 'tests' );
 			$raw_value = $input_catcher->getValueRaw();
 			?>
 			<tr>
-				<td><pre><?php var_dump( $input->getRaw($input_catcher->getName(), 'input data does not exist') )?></pre></td>
+				<td><?php $secureVarDump( $input->getRaw($input_catcher->getName(), 'input data does not exist') )?></td>
 				<td><pre><?php var_dump( $raw_value ); ?></pre></td>
 				<td><pre><?php var_dump( $value ); ?></pre></td>
 			</tr>
