@@ -8,7 +8,7 @@ $form = DataModels::getCurrentRelation()->getEditForm();
 ?>
 
 <?= UI::button_save()
-	->setOnClick( "$('#" . $form->getId() . "').submit()" )
+	->setOnClick( "document.getElementById('#" . $form->getId() . "')" )
 ?>
 <?=$this->render('model/edit/toolbar/generate')?>
 <?php if( DataModels::getCurrentRelation() ): ?>

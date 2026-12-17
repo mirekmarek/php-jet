@@ -4,13 +4,12 @@ namespace JetStudioModule\ApplicationModules;
 use Jet\Tr;
 use Jet\UI;
 use Jet\MVC_View;
-use Jet\UI_dialog;
 
 /**
  * @var MVC_View $this
  */
 
-$add_menu_item_dialog = UI::dialog( 'add_menu_item_dialog', Tr::_( 'Add menu item' ), UI_dialog::SIZE_EXTRA_LARGE );
+$add_menu_item_dialog = UI::dialogNative( 'add_menu_item_dialog', Tr::_( 'Add menu item' ) );
 
 ?>
 

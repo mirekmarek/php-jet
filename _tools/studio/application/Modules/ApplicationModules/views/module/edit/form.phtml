@@ -7,7 +7,6 @@ use Jet\Tr;
 use Jet\MVC_View;
 use Jet\UI;
 use Jet\UI_button;
-use Jet\UI_dialog;
 use JetStudio\JetStudio_UI;
 
 /**
@@ -80,10 +79,9 @@ $form = $current->getEditForm();
 <?= $form->end() ?>
 
 <?php
-$delete_module_info = UI::dialog(
+$delete_module_info = UI::dialogNative(
 	id: 'delete_module_info',
-	title: Tr::_('How to delete module?'),
-	size: UI_dialog::SIZE_LARGE
+	title: Tr::_('How to delete module?')
 );
 
 echo $delete_module_info->start();
@@ -131,10 +129,9 @@ echo $delete_module_info->end();
 
 
 
-$collect_dictionaries_info = UI::dialog(
+$collect_dictionaries_info = UI::dialogNative(
 	id: 'collect_dictionaries_info',
-	title: Tr::_('Collect module dictionaries'),
-	size: UI_dialog::SIZE_LARGE
+	title: Tr::_('Collect module dictionaries')
 );
 
 echo $collect_dictionaries_info->start();
@@ -152,10 +149,9 @@ echo $collect_dictionaries_info->end();
 
 
 
-$clone_module_dialog = UI::dialog(
+$clone_module_dialog = UI::dialogNative(
 	id: 'clone_module_dialog',
-	title: Tr::_('Clone module'),
-	size: UI_dialog::SIZE_LARGE
+	title: Tr::_('Clone module')
 );
 
 echo $clone_module_dialog->start();

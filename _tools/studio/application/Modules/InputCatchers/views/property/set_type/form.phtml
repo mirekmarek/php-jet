@@ -23,8 +23,8 @@ echo $form->end();
 ?>
 <script>
 	function selectType( type ) {
-		$('#<?=$form->field('type')->getId()?>').val( type );
-		$('#<?=$form->getId()?>').submit();
+		document.getElementById('<?=$form->field('type')->getId()?>').value = type;
+		document.getElementById('<?=$form->getId()?>').submit();
 	}
 </script>
 <h2><?=Tr::_('Select Input Catcher type please')?></h2>
@@ -34,17 +34,17 @@ echo $form->end();
 			continue;
 		}
 		?>
-	<tr>
-		<?php if(str_starts_with($type_label, 'InputCatcher::TYPE_')):
-			$type_label_readable = substr($type_label, strlen('InputCatcher::TYPE_'));
-			?>
-			<td nowrap=""><a href="" onclick="selectType('<?=$type?>'); return false;"><?=$type_label_readable;?></a></td>
-			<td class="text-secondary" nowrap=""><?=$type_label?></td>
-		<?php else: ?>
-			<td colspan="2" nowrap=""><a href="" onclick="selectType('<?=$type?>'); return false;"><?=$type_label?></a></td>
-		<?php endif; ?>
+		<tr>
+			<?php if(str_starts_with($type_label, 'InputCatcher::TYPE_')):
+				$type_label_readable = substr($type_label, strlen('InputCatcher::TYPE_'));
+				?>
+				<td nowrap=""><a href="" onclick="selectType('<?=$type?>'); return false;"><?=$type_label_readable;?></a></td>
+				<td class="text-secondary" nowrap=""><?=$type_label?></td>
+			<?php else: ?>
+				<td colspan="2" nowrap=""><a href="" onclick="selectType('<?=$type?>'); return false;"><?=$type_label?></a></td>
+			<?php endif; ?>
 			<td style="width: 100%"></td>
-		
-	</tr>
+
+		</tr>
 	<?php endforeach; ?>
 </table>

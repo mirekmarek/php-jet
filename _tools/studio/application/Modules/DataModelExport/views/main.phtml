@@ -13,7 +13,7 @@ use Jet\UI_button;
  */
 $form = $this->getRaw('form');
 
-$form->renderer()->addJsAction('onsubmit', "$('#__progress__').show();return true;");
+$form->renderer()->addJsAction('onsubmit', "visibility.show('__progress__');return true;");
 ?>
 
 

@@ -5,7 +5,6 @@ namespace JetStudioModule\DataModel;
 use Jet\DataModel;
 use Jet\UI;
 use Jet\Tr;
-use Jet\UI_dialog;
 use Jet\UI_messages;
 use Jet\MVC_View;
 use JetStudio\JetStudio_UI;
@@ -127,17 +126,17 @@ $allow_to_create_related = (
 <?= $this->render( 'relation/create/dialog' ); ?>
 
 <?php
-$dialog_SQL_create = UI::dialog( 'dialog_SQL_create', Tr::_( 'SQL - create' ), UI_dialog::SIZE_LARGE );
+$dialog_SQL_create = UI::dialogNative( 'dialog_SQL_create', Tr::_( 'SQL - create' ) );
 echo $dialog_SQL_create->start();
 ?><textarea id="SQL_create_result" style="width: 100%;height: 400px;"></textarea><?php
 echo $dialog_SQL_create->end();
 
-$dialog_SQL_update = UI::dialog( 'dialog_SQL_update', Tr::_( 'SQL - update' ), UI_dialog::SIZE_LARGE );
+$dialog_SQL_update = UI::dialogNative( 'dialog_SQL_update', Tr::_( 'SQL - update' ) );
 echo $dialog_SQL_update->start();
 ?><textarea id="SQL_update_result" style="width: 100%;height: 400px;"></textarea><?php
 echo $dialog_SQL_update->end();
 
-$dialog_class_source = UI::dialog( 'dialog_class_source', Tr::_( 'Class source code' ), UI_dialog::SIZE_LARGE );
+$dialog_class_source = UI::dialogNative( 'dialog_class_source', Tr::_( 'Class source code' ) );
 echo $dialog_class_source->start();
 ?><textarea id="class_source_result" style="width: 100%;height: 400px;"></textarea><?php
 echo $dialog_class_source->end();

@@ -14,8 +14,8 @@ $item = $this->getRaw( 'item' );
 
 $form = $item->getEditForm();
 ?>
-<?= UI::button_save()->setOnClick( "$('#" . $form->getId() . "').submit()" ) ?>
+<?= UI::button_save()->setOnClick( "document.getElementById('" . $form->getId() . "').submit()" ) ?>
 
 <?php if(!$this->getBool('plugin_mode')):
-echo UI::button_delete( Tr::_( 'Delete this menu item' ) )->setOnClick( "$('#delete_menu_item_dialog').modal('show')" );
+echo UI::button_delete( Tr::_( 'Delete this menu item' ) )->setOnClick( "dialog.open('delete_menu_item_dialog')" );
 endif; ?>

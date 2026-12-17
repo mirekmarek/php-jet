@@ -24,15 +24,15 @@ echo $form->start();
 ?>
 <?=$form->getCommonMessage();?>
 
-<div class="form-fields">
-	<?=$form->field( 'content_kind' );?>
-	
-	<?=$form->field( 'output_position' );?>
-	<?=$form->field( 'output_position_order' );?>
-	<?=$form->field( 'is_cacheable' );?>
-	<?=$form->field( 'params' );?>
+	<div class="form-fields">
+		<?=$form->field( 'content_kind' );?>
 
-</div>
+		<?=$form->field( 'output_position' );?>
+		<?=$form->field( 'output_position_order' );?>
+		<?=$form->field( 'is_cacheable' );?>
+		<?=$form->field( 'params' );?>
+
+	</div>
 
 	<?php
 
@@ -44,22 +44,22 @@ $form_id = $form->getId();
 		<li class="nav-item">
 			<a class="nav-link<?= $selected_content_kind == Page_Content::CONTENT_KIND_MODULE ? ' active' : '' ?>"
 			   data-toggle="tab" href="#tab_content_module<?= $tabs_suffix ?>"
-			   onclick="$('#<?= $form_id ?>__content_kind').val('<?= Page_Content::CONTENT_KIND_MODULE ?>')"><?= Tr::_( 'Module' ) ?></a>
+			   onclick="document.getElementById('<?= $form_id ?>__content_kind').value='<?= Page_Content::CONTENT_KIND_MODULE ?>'"><?= Tr::_( 'Module' ) ?></a>
 		</li>
 		<li class="nav-item">
 			<a class="nav-link<?= $selected_content_kind == Page_Content::CONTENT_KIND_CLASS ? ' active' : '' ?>"
 			   data-toggle="tab" href="#tab_content_class<?= $tabs_suffix ?>"
-			   onclick="$('#<?= $form_id ?>__content_kind').val('<?= Page_Content::CONTENT_KIND_CLASS ?>')"><?= Tr::_( 'Controller class' ) ?></a>
+			   onclick="document.getElementById('<?= $form_id ?>__content_kind').value='<?= Page_Content::CONTENT_KIND_CLASS ?>'"><?= Tr::_( 'Controller class' ) ?></a>
 		</li>
 		<li class="nav-item">
 			<a class="nav-link<?= $selected_content_kind == Page_Content::CONTENT_KIND_STATIC ? ' active' : '' ?>"
 			   data-toggle="tab" href="#tab_content_static<?= $tabs_suffix ?>"
-			   onclick="$('#<?= $form_id ?>__content_kind').val('<?= Page_Content::CONTENT_KIND_STATIC ?>')"><?= Tr::_( 'Static content' ) ?></a>
+			   onclick="document.getElementById('<?= $form_id ?>__content_kind').value='<?= Page_Content::CONTENT_KIND_STATIC ?>'"><?= Tr::_( 'Static content' ) ?></a>
 		</li>
 		<li class="nav-item">
 			<a class="nav-link<?= $selected_content_kind == Page_Content::CONTENT_KIND_CALLBACK ? ' active' : '' ?>"
 			   data-toggle="tab" href="#tab_content_callback<?= $tabs_suffix ?>"
-			   onclick="$('#<?= $form_id ?>__content_kind').val('<?= Page_Content::CONTENT_KIND_CALLBACK ?>')"><?= Tr::_( 'Callback' ) ?></a>
+			   onclick="document.getElementById('<?= $form_id ?>__content_kind').value='<?= Page_Content::CONTENT_KIND_CALLBACK ?>'"><?= Tr::_( 'Callback' ) ?></a>
 		</li>
 	</ul>
 
@@ -67,59 +67,59 @@ $form_id = $form->getId();
 		<div id="tab_content_module<?= $tabs_suffix ?>"
 		     class="tab-pane fade<?= $selected_content_kind == Page_Content::CONTENT_KIND_MODULE ? ' show active' : '' ?>"
 		     style="padding-top: 10px;min-height: 400px;">
-			
+
 			<div style="display: grid;grid-template-columns: 1fr 1fr;gap: 20px;">
-				
-					<div class="card">
-						<div class="card-header"><?=Tr::_('Module:')?></div>
-						<div class="card-body">
-							
-							<?=JetStudio_UI::search(
-									id: 'create_page_content_module_search',
-									placeholder: Tr::_('Search for module ...'),
-									search_action: 'Pages.editPage.content.moduleSearch.search();',
-									search_reset_action: 'Pages.editPage.content.moduleSearch.reset();') ?>
-							
-							<div style="height: 250px;overflow: auto;">
-								<table class="table table-striped">
-									<?php foreach(Application_Modules::allModulesList() as $module): ?>
-										<tr
-												class="create_page_content_module_row"
-												id="create_page_content_module_row_<?=$module->getName()?>"
-												onclick="Pages.editPage.content.moduleSelected('<?=$module->getName()?>', this )"
-												data-name="<?=$module->getName()?>"
-												data-label="<?=$module->getLabel()?>"
-										>
-											<td><a href="#"><?=$module->getName()?></a></td>
-											<td><a href="#"><?=$module->getLabel()?></a></td>
-										</tr>
-									<?php endforeach; ?>
-								</table>
-								
-								<?=$form->field( 'module_name' );?>
-							</div>
+
+				<div class="card">
+					<div class="card-header"><?=Tr::_('Module:')?></div>
+					<div class="card-body">
+
+						<?=JetStudio_UI::search(
+								id: 'create_page_content_module_search',
+								placeholder: Tr::_('Search for module ...'),
+								search_action: 'Pages.editPage.content.moduleSearch.search();',
+								search_reset_action: 'Pages.editPage.content.moduleSearch.reset();') ?>
+
+						<div style="height: 250px;overflow: auto;">
+							<table class="table table-striped">
+								<?php foreach(Application_Modules::allModulesList() as $module): ?>
+									<tr
+											class="create_page_content_module_row"
+											id="create_page_content_module_row_<?=$module->getName()?>"
+											onclick="Pages.editPage.content.moduleSelected('<?=$module->getName()?>', this )"
+											data-name="<?=$module->getName()?>"
+											data-label="<?=$module->getLabel()?>"
+									>
+										<td><a href="#"><?=$module->getName()?></a></td>
+										<td><a href="#"><?=$module->getLabel()?></a></td>
+									</tr>
+								<?php endforeach; ?>
+							</table>
+
+							<?=$form->field( 'module_name' );?>
 						</div>
 					</div>
-				
-				
-					<div class="card" id="create_page_content_module_controller" style="visibility: hidden;">
-						<div class="card-header"><?=Tr::_('Module controller:')?></div>
-						<div class="card-body">
-							<?php
-							$form->field( 'controller_name' )->input()->addJsAction( 'onchange', 'Pages.editPage.content.controllerSelected(this.value)' );
-							echo $form->field( 'controller_name' );
-							echo $form->field( 'controller_action' );
-							?>
-						</div>
+				</div>
+
+
+				<div class="card" id="create_page_content_module_controller" style="visibility: hidden;">
+					<div class="card-header"><?=Tr::_('Module controller:')?></div>
+					<div class="card-body">
+						<?php
+						$form->field( 'controller_name' )->input()->addJsAction( 'onchange', 'Pages.editPage.content.controllerSelected(this.value)' );
+						echo $form->field( 'controller_name' );
+						echo $form->field( 'controller_action' );
+						?>
 					</div>
-				
+				</div>
+
 			</div>
 		</div>
 
 		<div id="tab_content_class<?= $tabs_suffix ?>"
 		     class="tab-pane fade<?= $selected_content_kind == Page_Content::CONTENT_KIND_CLASS ? ' show active' : '' ?>"
 		     style="padding-top: 10px;min-height: 400px;">
-			
+
 			<?php
 			echo $form->field( 'controller_class' );
 			echo $form->field( 'controller_class_action' );
@@ -139,8 +139,8 @@ $form_id = $form->getId();
 		<div id="tab_content_callback<?= $tabs_suffix ?>"
 		     class="tab-pane fade<?= $selected_content_kind == Page_Content::CONTENT_KIND_CALLBACK ? ' show active' : '' ?>"
 		     style="padding-top: 10px;min-height: 400px;">
-			
-			
+
+
 			<?=$form->field( 'output_callback' )?>
 		</div>
 

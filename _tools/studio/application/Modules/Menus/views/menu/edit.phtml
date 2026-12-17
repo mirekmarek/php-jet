@@ -3,7 +3,6 @@ namespace JetStudioModule\Menus;
 
 use Jet\Tr;
 use Jet\UI;
-use Jet\UI_dialog;
 use Jet\MVC_View;
 
 /**
@@ -15,7 +14,7 @@ $menu = Main::getCurrentMenu();
 $form = $menu->getEditForm();
 
 
-$delete_menu_dialog = UI::dialog( 'delete_menu_dialog', Tr::_( 'Delete menu' ), UI_dialog::SIZE_LARGE );
+$delete_menu_dialog = UI::dialogNative( 'delete_menu_dialog', Tr::_( 'Delete menu' ) );
 
 ?>
 
@@ -31,15 +30,15 @@ $delete_menu_dialog = UI::dialog( 'delete_menu_dialog', Tr::_( 'Delete menu' ), 
 	<label class="control-label"><?= Tr::_( 'Items:' ) ?></label>
 	<div id="items_sort_area">
 
-	<?php foreach( $menu->getMenuItems() as $item ): ?>
-		<div class="list-group-item menu-item-sort-item" data-id="<?= $item->getId() ?>" style="display: flex;align-items: center;gap: 10px;">
-			<input type="hidden" name="items_sort[]" value="<?= $item->getId() ?>">
-			<div><span class="fa fa-arrows-v" style="font-size:16px;padding-right: 5px"></span></div>
-			<div><a href="<?= Main::getActionUrl( '', [], null, null, $item->getId() ) ?>"><?= $item->getTitle() ?></a></div>
-		</div>
-	<?php endforeach; ?>
+		<?php foreach( $menu->getMenuItems() as $item ): ?>
+			<div class="list-group-item menu-item-sort-item" data-id="<?= $item->getId() ?>" draggable="true" style="display: flex;align-items: center;gap: 10px;cursor: grab;">
+				<input type="hidden" name="items_sort[]" value="<?= $item->getId() ?>">
+				<div><span class="fa fa-arrows-v" style="font-size:16px;padding-right: 5px"></span></div>
+				<div><a href="<?= Main::getActionUrl( '', [], null, null, $item->getId() ) ?>"><?= $item->getTitle() ?></a></div>
+			</div>
+		<?php endforeach; ?>
 	</div>
-	
+
 </div>
 
 <?= $form->end() ?>
@@ -55,7 +54,7 @@ echo $delete_menu_dialog->end();
 <?= $this->render( 'item/create/dialog' ); ?>
 
 <script type="text/javascript">
-	$(document).ready(function () {
+	document.addEventListener('DOMContentLoaded', () => {
 		Menus.initSort();
 	});
 </script>

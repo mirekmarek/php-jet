@@ -8,7 +8,6 @@ const DisplayedColumnsSetting = {
 	visible_cols: [],
 	all_columns: [],
 	URL: '',
-	draggedItem: null,
 
 	toggle() {
 		const settingsEl = document.getElementById('column_schema_settings');
@@ -72,63 +71,12 @@ const DisplayedColumnsSetting = {
 				`;
 		}).join('');
 
-		this.initDragAndDrop(selectedContainer);
-	},
-
-	initDragAndDrop(container) {
-		const items = container.querySelectorAll('.display_column_item');
-
-		items.forEach(item => {
-			item.addEventListener('dragstart', (e) => {
-				this.draggedItem = item;
-				requestAnimationFrame(() => item.classList.add('dragging'));
-				e.dataTransfer.effectAllowed = 'move';
-				e.dataTransfer.setData('text/plain', item.dataset.key);
-			});
-
-			item.addEventListener('dragend', () => {
-				item.classList.remove('dragging');
-				this.draggedItem = null;
-				this.syncOrderFromDOM(container);
-			});
-		});
-
-		if (!container.dataset.dndInitialized) {
-			container.addEventListener('dragover', (e) => {
-				e.preventDefault();
-				if (!this.draggedItem) return;
-
-				const afterElement = this.getDragAfterElement(container, e.clientY);
-				if (afterElement == null) {
-					container.appendChild(this.draggedItem);
-				} else {
-					container.insertBefore(this.draggedItem, afterElement);
-				}
-			});
-			container.dataset.dndInitialized = 'true';
-		}
-	},
-
-	getDragAfterElement(container, y) {
-		const draggableElements = [
-			...container.querySelectorAll('.display_column_item:not(.dragging)')
-		];
-
-		return draggableElements.reduce((closest, child) => {
-			const box = child.getBoundingClientRect();
-			const offset = y - box.top - box.height / 2;
-
-			if (offset < 0 && offset > closest.offset) {
-				return { offset: offset, element: child };
-			} else {
-				return closest;
+		Sortable.init(selectedContainer, {
+			itemSelector: '.display_column_item',
+			onSort: (items) => {
+				this.visible_cols = items.map(item => item.dataset.key);
 			}
-		}, { offset: Number.NEGATIVE_INFINITY }).element;
-	},
-
-	syncOrderFromDOM(container) {
-		const items = container.querySelectorAll('.list-group-item');
-		this.visible_cols = Array.from(items).map(item => item.dataset.key);
+		});
 	},
 
 	set() {
@@ -137,7 +85,7 @@ const DisplayedColumnsSetting = {
 	},
 
 	saveNewSchema() {
-		const input = document.getElementById( DisplayedColumnsSetting.add_form_cols_id );
+		const input = document.getElementById(DisplayedColumnsSetting.add_form_cols_id);
 		if (input) {
 			input.value = this.visible_cols.join(DisplayedColumnsSetting.COLS_SEPARATOR);
 		}
@@ -145,7 +93,7 @@ const DisplayedColumnsSetting = {
 	},
 
 	updateCurrentSchema() {
-		const input = document.getElementById( DisplayedColumnsSetting.update_form_cols_id );
+		const input = document.getElementById(DisplayedColumnsSetting.update_form_cols_id);
 		if (input) {
 			input.value = this.visible_cols.join(DisplayedColumnsSetting.COLS_SEPARATOR);
 		}

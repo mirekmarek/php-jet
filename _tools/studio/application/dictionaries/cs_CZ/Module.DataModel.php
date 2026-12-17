@@ -188,5 +188,6 @@ return [
 	'ORM definition' => 'Definice ORM',
 	'Form field definition' => 'Definice formulářového pole',
 	'Validator definition' => 'Definice validátoru',
-	
+	'Prefer property hooks' => '',
+	'Add doc blocks always' => '',
 ];

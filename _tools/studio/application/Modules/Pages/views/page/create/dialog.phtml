@@ -4,9 +4,8 @@ namespace JetStudioModule\Pages;
 
 use Jet\Tr;
 use Jet\UI;
-use Jet\UI_dialog;
 
-$dialog = UI::dialog( 'dialog_create_new_page', Tr::_( 'Create a new Page' ), UI_dialog::SIZE_LARGE );
+$dialog = UI::dialogNative( 'dialog_create_new_page', Tr::_( 'Create a new Page' ) );
 
 echo $dialog->start();
 ?>

@@ -4,13 +4,12 @@ namespace JetStudioModule\ApplicationModules;
 use Jet\Tr;
 use Jet\UI;
 use Jet\MVC_View;
-use Jet\UI_dialog;
 
 /**
  * @var MVC_View $this
  */
 
-$add_page_dialog = UI::dialog( 'add_page_dialog', Tr::_( 'Add page' ), UI_dialog::SIZE_LARGE );
+$add_page_dialog = UI::dialogNative( 'add_page_dialog', Tr::_( 'Add page' ) );
 ?>
 
 <?= $add_page_dialog->start() ?>

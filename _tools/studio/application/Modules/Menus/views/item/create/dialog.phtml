@@ -4,9 +4,8 @@ namespace JetStudioModule\Menus;
 
 use Jet\UI;
 use Jet\Tr;
-use Jet\UI_dialog;
 
-$dialog = UI::dialog( 'dialog_create_new_menu_item', Tr::_( 'Create a new Menu item' ), UI_dialog::SIZE_LARGE );
+$dialog = UI::dialogNative( 'dialog_create_new_menu_item', Tr::_( 'Create a new Menu item' ) );
 
 echo $dialog->start();
 ?>

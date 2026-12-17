@@ -33,8 +33,7 @@ $id = '__message__' . md5( $m->getMessage() . microtime( true ) );
 
 		if( $m->getIsCloseable() ):
 			?>
-			<button type="button" class="close" data-dismiss="alert" aria-label=""><span aria-hidden="true"
-			                                                                             onclick="$('#<?= $id ?>').fadeOut({duration:250});">&times;</span>
+			<button type="button" class="close" data-dismiss="alert" aria-label=""><span aria-hidden="true" onclick="effects.fadeOut('<?= $id ?>');">&times;</span>
 			</button><?php
 		endif; ?>
 		<?= $m->getMessage() ?>
@@ -42,12 +41,7 @@ $id = '__message__' . md5( $m->getMessage() . microtime( true ) );
 <?php if( $m->getIsCloseable() && $m->getClass() == UI_messages::C_SUCCESS ): ?>
 	<script type="text/javascript">
 		setTimeout(function () {
-			$('#<?=$id?>').fadeOut({
-				duration: 1000,
-				complete: function () {
-				}
-			});
-
+			effects.fadeOut('<?=$id?>');
 		}, 3000);
 	</script>
 <?php endif; ?>

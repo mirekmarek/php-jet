@@ -6,108 +6,96 @@ namespace JetStudioModule\DataModel;
 	const DataModel = {
 		search: {
 			reset: function () {
-				$('#class_search').val('');
+				document.getElementById('class_search').value = '';
 
-				$('.class_list_item').show();
-				$('#current-item').show();
+				document.querySelectorAll('.class_list_item').forEach((row) => {
+					row.style.display = '';
+				});
+				const currentItem = document.getElementById('current-item');
+				if (currentItem) {
+					currentItem.style.display = '';
+				}
 			},
 			search: function () {
-				$('#current-item').hide();
+				const currentItem = document.getElementById('current-item');
+				if (currentItem) {
+					currentItem.style.display = 'none';
+				}
 
-				let value = $('#class_search').val();
+				let value = document.getElementById('class_search').value;
 
 				if (!value) {
-					Modules.search.reset();
+					DataModel.search.reset();
 					return;
 				}
 
 				value = value.toLowerCase();
 
-				$('.class_list_item').each(function (index, row) {
-					row = $(row);
+				document.querySelectorAll('.class_list_item').forEach((row) => {
+					const name = (row.dataset.name || '').toLowerCase();
 
-					const name = row.data('name').toLowerCase();
-
-					if (
-						name.includes(value)
-					) {
-						row.show();
+					if (name.includes(value)) {
+						row.style.display = '';
 					} else {
-						row.hide();
+						row.style.display = 'none';
 					}
-
 				});
-
 			}
 		},
 		create: {
 			openDialog: function (type) {
-				$('#dialog_create_new_data_model_' + type).modal('show');
+				dialog.open('dialog_create_new_data_model_' + type);
 			},
 			createSend: function (type) {
 				JetAjaxForm.submit(
 					'create_data_model_form_' + type,
 					{
 						onSuccess: function (form, response_data) {
-							location = '?class=' + encodeURIComponent(response_data['new_class_name'])
+							location = '?class=' + encodeURIComponent(response_data['new_class_name']);
 						}
 					}
 				);
 			},
 
 			generateScriptPath: function (form) {
-				let namespace = form.namespace.value;
+				const namespace = form.namespace.value;
 				let class_name = form['class_name'].value;
 				class_name = class_name.replace(' ', '_');
 				form['class_name'].value = class_name;
 
-				$.ajax({
-					url: '<?=DataModels::getActionUrl( 'model_generate_script_path' )?>&namespace=' + encodeURIComponent(namespace) + '&class_name=' + class_name,
+				AJAX.do('<?=DataModels::getActionUrl( 'model_generate_script_path' )?>&namespace=' + encodeURIComponent(namespace) + '&class_name=' + class_name, {
 					dataType: 'json',
-					success: function (data) {
+					success: (data) => {
 						form['script_path'].value = data['path'];
 					}
 				});
-
-
 			},
 
 			generateModelName: function (form) {
-				let class_name = form['class_name'].value;
-				let _model_name = class_name;
+				const class_name = form['class_name'].value;
 				let model_name = '';
-				for( let i=0;i<_model_name.length;i++ ) {
-					let char = _model_name.charAt(i);
-					if(
-						char=='\\' ||
-						char=='_'
-					) {
+				for (let i = 0; i < class_name.length; i++) {
+					let char = class_name.charAt(i);
+					if (char === '\\' || char === '_') {
 						model_name += '_';
 						continue;
 					}
-					
-					if(
-						(i>0 && char===char.toUpperCase())
-					) {
+
+					if (i > 0 && char === char.toUpperCase()) {
 						model_name += '_';
 					}
-					
-					char = char.toLowerCase();
-					
-					model_name += char;
+
+					model_name += char.toLowerCase();
 				}
-				
-				//model_name = model_name.toLowerCase();
-				//model_name = model_name.replace('\\', '_');
 
 				form['model_name'].value = model_name;
 			},
 
-			generateRelationPropertyName: function ( form, current_model_name ) {
+			generateRelationPropertyName: function (form, current_model_name) {
 				let name = form['model_name'].value;
-				
-				if(name.startsWith(current_model_name+'_')) {
-					name = name.substring( current_model_name.length+1 );
+
+				if (name.startsWith(current_model_name + '_')) {
+					name = name.substring(current_model_name.length + 1);
 				}
 
 				form['relation_property_name'].value = name;
@@ -116,176 +104,133 @@ namespace JetStudioModule\DataModel;
 
 		edit: {
 			showSQLCreate: function () {
-				$.ajax(
-					'<?=DataModels::getActionUrl( 'model_generate_SQL_create' )?>'
-				).done(function (data) {
-					$('#SQL_create_result').val(data);
-					$('#dialog_SQL_create').modal('show');
+				AJAX.do('<?=DataModels::getActionUrl('model_generate_SQL_create')?>', {
+					dataType: 'text',
+					success: (data) => {
+						document.getElementById('SQL_create_result').value = data;
+						dialog.open('dialog_SQL_create');
+					}
 				});
 			},
 
 			showSQLUpdate: function () {
-				$.ajax(
-					'<?=DataModels::getActionUrl( 'model_generate_SQL_update' )?>'
-				).done(function (data) {
-					$('#SQL_update_result').val(data);
-					$('#dialog_SQL_update').modal('show');
+				AJAX.do('<?=DataModels::getActionUrl('model_generate_SQL_update')?>', {
+					dataType: 'text',
+					success: (data) => {
+						document.getElementById('SQL_update_result').value = data;
+						dialog.open('dialog_SQL_update');
+					}
 				});
 			},
 
 			defaultOrderBy: {
 				selectItem: function (id) {
-					let values_field = $('#edit_model_form__default_order_by');
-					let values = values_field.val();
-
-					if (values.length) {
-						values = values.split('|');
-					} else {
-						values = [];
-					}
+					const values_field = document.getElementById('edit_model_form__default_order_by');
+					const values = values_field.value.length ? values_field.value.split('|') : [];
 
 					values.push('+' + id);
-					values = values.join('|');
 
-					$('.order_by_options_item[data-id="' + id + '"]').hide();
+					const item = document.querySelector('.order_by_options_item[data-id="' + id + '"]');
+					if (item) {
+						item.style.display = 'none';
+					}
 
-					values_field.val(values);
+					values_field.value = values.join('|');
 
 					DataModel.edit.defaultOrderBy.actualizeSelected();
 				},
 
 				unSelectItem: function (id) {
-					$('.order_by_options_item[data-id="' + id + '"]').show();
-					let values_field = $('#edit_model_form__default_order_by');
-
-					let values = values_field.val().split('|');
-
-					let val = '';
-					let e_id = '';
-					let new_values = [];
-
-					for (let i = 0; i < values.length; i++) {
-						val = values[i];
-						e_id = val.substring(1);
-
-						if (id != e_id) {
-							new_values.push(val);
-						}
+					const item = document.querySelector('.order_by_options_item[data-id="' + id + '"]');
+					if (item) {
+						item.style.display = '';
 					}
 
-					new_values = new_values.join('|');
+					const values_field = document.getElementById('edit_model_form__default_order_by');
+					const new_values = values_field.value.split('|').filter((val) => val.substring(1) != id);
 
-					values_field.val(new_values);
+					values_field.value = new_values.join('|');
 
 					DataModel.edit.defaultOrderBy.actualizeSelected();
 				},
-
 
 				setSort: function (id, sort) {
-					let values_field = $('#edit_model_form__default_order_by');
+					const values_field = document.getElementById('edit_model_form__default_order_by');
+					const new_values = values_field.value.split('|').map((val) => {
+						const e_id = val.substring(1);
+						return (id == e_id) ? (sort + e_id) : val;
+					});
 
-					let values = values_field.val().split('|');
+					values_field.value = new_values.join('|');
 
-					let val = '';
-					let e_id = '';
-					let o_sort = '';
-					let new_values = [];
-
-					for (let i = 0; i < values.length; i++) {
-						val = values[i];
-						o_sort = val.substring(0, 1);
-						e_id = val.substring(1);
-
-						if (id == e_id) {
-							new_values.push(sort + e_id);
-						} else {
-							new_values.push(val);
-						}
+					const selectedItem = document.querySelector('.order_by_options_item_selected[data-id="' + id + '"]');
+					if (selectedItem) {
+						selectedItem.dataset.sort = sort;
 					}
-
-					new_values = new_values.join('|');
-
-					values_field.val(new_values);
-
-					$('.order_by_options_item_selected[data-id="' + id + '"]').data('sort', sort);
 
 					DataModel.edit.defaultOrderBy.actualizeSelected();
 				},
 
-
 				actualizeSelected: function () {
-					let values_field = $('#edit_model_form__default_order_by');
-					if (!values_field.length) {
+					const values_field = document.getElementById('edit_model_form__default_order_by');
+					if (!values_field) {
 						return;
 					}
 
-					let values = values_field.val().split('|');
-					let selected_area = $('#order_by_options_selected');
-
+					const selected_area = document.getElementById('order_by_options_selected');
 					let html = '';
-					let id = '';
-					let label = '';
-					let sort = '';
 
-					if (values_field.val()) {
+					if (values_field.value) {
+						const values = values_field.value.split('|');
+
 						for (let i = 0; i < values.length; i++) {
-							id = values[i];
-							sort = id.substring(0, 1);
-							id = id.substring(1);
-							let obo = $('.order_by_options_item[data-id="' + id + '"]');
-							label = obo.data('label');
+							const sort = values[i].substring(0, 1);
+							const id = values[i].substring(1);
+							const obo = document.querySelector('.order_by_options_item[data-id="' + id + '"]');
+							const label = obo ? obo.dataset.label : id;
 
-							obo.hide();
+							if (obo) {
+								obo.style.display = 'none';
+							}
 
 							html += '<div'
 								+ ' class="list-group-item order_by_options_item_selected"'
 								+ ' data-id="' + id + '"'
 								+ ' data-sort="' + sort + '"'
+								+ ' draggable="true"'
 								+ '>';
 
-							html += '<i class="property-option-move ui-sortable-handle" style="cursor: ns-resize"><span class="fa fa-arrows-v" style="font-size:16px;padding-right: 5px"></span></i>';
+							html += '<i class="property-option-move" style="cursor: ns-resize"><span class="fa fa-arrows-v" style="font-size:16px;padding-right: 5px"></span></i>';
+							html += '<span class="fa fa-minus" style="font-size:16px;padding-right: 5px;cursor: pointer" onclick="DataModel.edit.defaultOrderBy.unSelectItem(\'' + id + '\')"></span>';
 
-							html += '<span class="fa fa-minus" style="font-size:16px;padding-right: 5px" onclick="DataModel.edit.defaultOrderBy.unSelectItem(\'' + id + '\')"></span>';
-
-							if (sort == '-') {
-								html += '<span class="fa fa-sort-alpha-up" style="font-size:16px;padding-right: 5px" onclick="DataModel.edit.defaultOrderBy.setSort(\'' + id + '\',\'+\')"></span>';
+							if (sort === '-') {
+								html += '<span class="fa fa-sort-alpha-up" style="font-size:16px;padding-right: 5px;cursor: pointer" onclick="DataModel.edit.defaultOrderBy.setSort(\'' + id + '\',\'+\')"></span>';
 							} else {
-								html += '<span class="fa fa-sort-alpha-down" style="font-size:16px;padding-right: 5px" onclick="DataModel.edit.defaultOrderBy.setSort(\'' + id + '\',\'-\')"></span>';
+								html += '<span class="fa fa-sort-alpha-down" style="font-size:16px;padding-right: 5px;cursor: pointer" onclick="DataModel.edit.defaultOrderBy.setSort(\'' + id + '\',\'-\')"></span>';
 							}
+
 							html += label;
 							html += '</div>';
 						}
 					}
 
-					selected_area.html(html);
+					selected_area.innerHTML = html;
 
-					selected_area.sortable({
-						handle: 'i.property-option-move',
-						stop: function () {
-
-							let new_values = [];
-
-							selected_area.find('.order_by_options_item_selected').each(function (i, item) {
-								let id = $(item).data('id');
-								let sort = $(item).data('sort');
-
-								new_values.push(sort + id);
-							});
-
-							$('#edit_model_form__default_order_by').val(new_values.join('|'));
+					Sortable.init(selected_area, {
+						itemSelector: '.order_by_options_item_selected',
+						onSort: (items) => {
+							const new_values = items.map((item) => item.dataset.sort + item.dataset.id);
+							document.getElementById('edit_model_form__default_order_by').value = new_values.join('|');
 						}
-
 					});
-
 				}
 			}
 		},
 
-
 		key: {
 			create: {
 				openDialog: function () {
-					$('#dialog_create_new_key').modal('show');
+					dialog.open('dialog_create_new_key');
 				},
 				createSend: function () {
 					JetAjaxForm.submit(
@@ -301,7 +246,7 @@ namespace JetStudioModule\DataModel;
 
 			delete: {
 				openDialog: function () {
-					$('#delete_key').modal('show');
+					dialog.open('delete_key');
 				}
 			}
 		},
@@ -309,12 +254,13 @@ namespace JetStudioModule\DataModel;
 		relation: {
 			create: {
 				openDialog: function () {
-					$('#dialog_create_new_relation').modal('show');
+					dialog.open('dialog_create_new_relation');
 				},
 
 				selectModel: function (related_model_id) {
-					$('#create_relation_form_area').load(
-						'<?=DataModels::getActionUrl( 'relation_add_form' )?>&related_model=' + related_model_id
+					AJAX.loadHtml(
+						'create_relation_form_area',
+						'<?=DataModels::getActionUrl( 'relation_add_form' )?>&related_model=' + encodeURIComponent(related_model_id)
 					);
 				},
 				createSend: function () {
@@ -327,12 +273,11 @@ namespace JetStudioModule\DataModel;
 						}
 					);
 				}
-
 			},
 
 			delete: {
 				openDialog: function () {
-					$('#delete_relation').modal('show');
+					dialog.open('delete_relation');
 				}
 			}
 		},
@@ -340,7 +285,7 @@ namespace JetStudioModule\DataModel;
 		property: {
 			create: {
 				openDialog: function () {
-					$('#dialog_create_new_property').modal('show');
+					dialog.open('dialog_create_new_property');
 				},
 				createSend: function () {
 					JetAjaxForm.submit(
@@ -363,31 +308,32 @@ namespace JetStudioModule\DataModel;
 						'property_edit_form_' + property_id,
 						{
 							onSuccess: function (form, response_data) {
-								let id_controller_field = $('#edit_model_form__id_controller_class');
-								if (id_controller_field.length) {
-									id_controller_field.val(response_data['id_controller_class']);
+								const id_controller_field = document.getElementById('edit_model_form__id_controller_class');
+								if (id_controller_field) {
+									id_controller_field.value = response_data['id_controller_class'];
 								}
 
-								let header = $('#property_panel_' + property_id);
-								header.removeClass('panel-default');
-								header.removeClass('panel-primary');
-								header.removeClass('panel-success');
-								header.removeClass('panel-info');
-								header.removeClass('panel-warning');
-								header.removeClass('panel-danger');
-
-								header.addClass('panel-' + response_data['head_css_class']);
+								const header = document.getElementById('property_panel_' + property_id);
+								if (header) {
+									header.classList.remove(
+										'panel-default',
+										'panel-primary',
+										'panel-success',
+										'panel-info',
+										'panel-warning',
+										'panel-danger'
+									);
+									header.classList.add('panel-' + response_data['head_css_class']);
+								}
 							}
 						}
 					);
-
 				}
 			}
-
 		}
 	};
 
-	$(document).ready(function () {
-		DataModel.edit.defaultOrderBy.actualizeSelected()
+	document.addEventListener('DOMContentLoaded', () => {
+		DataModel.edit.defaultOrderBy.actualizeSelected();
 	});
 </script>

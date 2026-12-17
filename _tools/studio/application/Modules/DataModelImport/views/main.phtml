@@ -71,7 +71,7 @@ $selected_import = $imports[$selected_import_name]??null;
 				<td>
 					<?=UI::button( Tr::_('Perform import') )
 						->setUrl( Http_Request::currentURI(['perform_import'=>'do']) )
-						->setOnClick("$('#__progress__').show();")
+						->setOnClick("visibility.show('__progress__');")
 						->setClass(UI_button::CLASS_SUCCESS)
 					?>
 				</td>

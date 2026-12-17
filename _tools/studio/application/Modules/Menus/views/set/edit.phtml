@@ -24,7 +24,7 @@ $form = $set->getEditForm();
 	<label class="control-label"><?= Tr::_( 'Menus:' ) ?></label>
 	<div id="items_sort_area">
 		<?php foreach( $set->getMenus() as $item ): ?>
-			<div class="list-group-item menu-item-sort-item" data-id="<?= $item->getId() ?>" style="display: flex;align-items: center;gap: 10px;">
+			<div class="list-group-item menu-item-sort-item" data-id="<?= $item->getId() ?>" draggable="true" style="display: flex;align-items: center;gap: 10px;cursor: grab;">
 				<input type="hidden" name="items_sort[]" value="<?= $item->getId() ?>">
 
 				<div><span class="fa fa-arrows-v" style="font-size:16px;padding-right: 5px"></span></div>
@@ -43,8 +43,7 @@ $form = $set->getEditForm();
 <?= $this->render( 'menu/create/dialog' ); ?>
 
 <script type="text/javascript">
-	$(document).ready(function () {
+	document.addEventListener('DOMContentLoaded', () => {
 		Menus.initSort();
 	});
 </script>
-

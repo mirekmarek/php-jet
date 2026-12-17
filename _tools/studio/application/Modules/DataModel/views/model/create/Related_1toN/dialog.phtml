@@ -5,9 +5,8 @@ namespace JetStudioModule\DataModel;
 use Jet\DataModel;
 use Jet\UI;
 use Jet\Tr;
-use Jet\UI_dialog;
 
-$dialog = UI::dialog( 'dialog_create_new_data_model_'.DataModel::MODEL_TYPE_RELATED_1TON, Tr::_( 'Create a new DataModel - Related 1toN' ), UI_dialog::SIZE_EXTRA_LARGE );
+$dialog = UI::dialogNative( 'dialog_create_new_data_model_'.DataModel::MODEL_TYPE_RELATED_1TON, Tr::_( 'Create a new DataModel - Related 1toN' ) );
 
 echo $dialog->start();
 ?>

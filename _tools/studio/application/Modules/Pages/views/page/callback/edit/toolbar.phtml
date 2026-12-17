@@ -15,4 +15,4 @@ $page = $this->getRaw( 'page' );
 $form = $page->getEditForm_callback();
 
 ?>
-<?= UI::button_save( Tr::_('Stave content settings') )->setOnClick( "$('#{$form->getId()}').submit()" ) ?>
+<?= UI::button_save( Tr::_('Stave content settings') )->setOnClick( "document.getElementById('{$form->getId()}').submit()" ) ?>

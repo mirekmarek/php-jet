@@ -15,7 +15,7 @@ if( $form->getIsReadonly() ) {
 ?>
 
 <?= UI::button_save()
-	->setOnClick( "$('#" . $form->getId() . "').submit()" )
+	->setOnClick( "document.getElementById('" . $form->getId() . "').submit()" )
 ?>
 <?=$this->render('model/edit/toolbar/generate')?>
 &nbsp;&nbsp;&nbsp;

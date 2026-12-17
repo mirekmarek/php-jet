@@ -5,84 +5,81 @@ use Jet\Translator;
 use Jet\UI;
 use Jet\Locale;
 use Jet\Tr;
-use Jet\UI_dialog;
 
 ?>
-<script type="text/javascript">
-	const Dialog_SelectLocale = {
-		open: function( callback ) {
-			Dialog_SelectLocale.responseCallback = callback;
+	<script type="text/javascript">
+		const Dialog_SelectLocale = {
+			open: function( callback ) {
+				Dialog_SelectLocale.responseCallback = callback;
 
-			Dialog_SelectLocale.resetSearch();
-
-			$('#dialog_select_locale').modal('show');
-		},
-
-		responseCallback: function( locale_data ) {
-			console.debug( 'Selected:', locale_data );
-		},
-
-		search: function() {
-			let value = $('#search_locale_value').val();
-
-			if(!value) {
 				Dialog_SelectLocale.resetSearch();
-				return;
-			}
 
-			value = value.toLowerCase();
+				dialog.open('dialog_select_locale');
+			},
 
-			$('.locale-row').each( function (index, row) {
-				row = $(row);
+			responseCallback: function( locale_data ) {
+				console.debug( 'Selected:', locale_data );
+			},
 
-				const name = row.data('name').toLowerCase();
-				const name_local = row.data('nameLocal').toLowerCase();
-				const locale = row.data('locale').toLowerCase();
+			search: function() {
+				let value = document.getElementById('search_locale_value').value;
 
-				if(
-					name.includes( value ) ||
-					name_local.includes( value ) ||
-					locale.includes( value )
-				) {
-					row.show();
-				} else {
-					row.hide();
+				if (!value) {
+					Dialog_SelectLocale.resetSearch();
+					return;
 				}
 
-			} );
+				value = value.toLowerCase();
 
-		},
+				document.querySelectorAll('.locale-row').forEach((row) => {
+					const name = (row.dataset.name || '').toLowerCase();
+					const name_local = (row.dataset.nameLocal || '').toLowerCase();
+					const locale = (row.dataset.locale || '').toLowerCase();
 
-		resetSearch: function() {
-			$('#search_locale_value').val('');
+					if (
+						name.includes(value) ||
+						name_local.includes(value) ||
+						locale.includes(value)
+					) {
+						row.style.display = '';
+					} else {
+						row.style.display = 'none';
+					}
+				});
+			},
 
-			$('.locale-row').show();
-		},
+			resetSearch: function() {
+				document.getElementById('search_locale_value').value = '';
 
-		select: function( locale ) {
-			const locale_row = $('#locale_' + locale);
+				document.querySelectorAll('.locale-row').forEach((row) => {
+					row.style.display = '';
+				});
+			},
 
-			const locale_data = {
-				locale: locale,
-				name: locale_row.data('name'),
-				name_local: locale_row.data('nameLocal')
-			};
+			select: function( locale ) {
+				const locale_row = document.getElementById('locale_' + locale);
 
-			Dialog_SelectLocale.responseCallback( locale_data );
+				const locale_data = {
+					locale: locale,
+					name: locale_row.dataset.name,
+					name_local: locale_row.dataset.nameLocal
+				};
 
-			$('#dialog_select_locale').modal('hide');
-		}
+				Dialog_SelectLocale.responseCallback( locale_data );
 
-	};
+				dialog.close('dialog_select_locale');
+			}
 
-</script>
+		};
 
-<?php
-$dialog = UI::dialog('dialog_select_locale', Tr::_('Select locale', [], Translator::COMMON_DICTIONARY), UI_dialog::SIZE_LARGE);
+	</script>
+
+	<?php
+$dialog = UI::dialogNative('dialog_select_locale', Tr::_('Select locale', [], Translator::COMMON_DICTIONARY) );
 
 echo $dialog->start();
 ?>
-	<?=JetStudio_UI::search(
+<?=JetStudio_UI::search(
 		id: 'search_locale_value',
 		placeholder: Tr::_('Search for locale ...', dictionary:  Translator::COMMON_DICTIONARY),
 		search_action: 'Dialog_SelectLocale.search();',
@@ -91,30 +88,29 @@ echo $dialog->start();
 
 	<div style="height: 400px;overflow: auto;margin-top: 20px;">
 		<table class="table table-striped">
-		<?php
-		$current_locale = Locale::getCurrentLocale();
-		foreach( Locale::getAllLocalesList() as $l=>$name ):
-			$l = new Locale($l);
-			?>
-			<tr
-				class="locale-row"
-				id="locale_<?=$l?>"
-				data-name="<?=$l->getName($current_locale)?>"
-				data-name-local="<?=$l->getName($l)?>"
-				data-locale="<?=$l?>"
-				style="cursor: pointer;"
-				onclick="Dialog_SelectLocale.select('<?=$l?>');"
-			>
-				<td style="padding: 5px;font-size: 30px;"><?=UI::flag($l)?></td>
+			<?php
+			$current_locale = Locale::getCurrentLocale();
+			foreach( Locale::getAllLocalesList() as $l=>$name ):
+				$l = new Locale($l);
+				?>
+				<tr
+						class="locale-row"
+						id="locale_<?=$l?>"
+						data-name="<?=$l->getName($current_locale)?>"
+						data-name-local="<?=$l->getName($l)?>"
+						data-locale="<?=$l?>"
+						style="cursor: pointer;"
+						onclick="Dialog_SelectLocale.select('<?=$l?>');"
+				>
+					<td style="padding: 5px;font-size: 30px;"><?=UI::flag($l)?></td>
 
-				<td><?=$l?></td>
-				<td><?=$l->getName($current_locale)?></td>
-				<td><?=$l->getName($l)?></td>
+					<td><?=$l?></td>
+					<td><?=$l->getName($current_locale)?></td>
+					<td><?=$l->getName($l)?></td>
 
-			</tr>
-		<?php endforeach; ?>
+				</tr>
+			<?php endforeach; ?>
 		</table>
 	</div>
 	<?php
 echo $dialog->end();
-

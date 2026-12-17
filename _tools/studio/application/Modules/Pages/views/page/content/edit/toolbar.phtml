@@ -15,5 +15,5 @@ $page = $this->getRaw( 'page' );
 $form = $page->getEditForm_content();
 
 ?>
-<?= UI::button_save( Tr::_('Stave content settings') )->setOnClick( "$('#{$form->getId()}').submit()" ) ?>
+<?= UI::button_save( Tr::_('Stave content settings') )->setOnClick( "document.getElementById('{$form->getId()}').submit()" ) ?>
 <?= UI::button_create( Tr::_( 'Add content' ) )->setOnClick( 'Pages.editPage.content.addContent()' )?>

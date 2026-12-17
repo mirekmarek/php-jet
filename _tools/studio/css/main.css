@@ -1,12 +1,77 @@
-html, body {
+html, body, .container {
+	height: 100%;
 }
 
-/*
- * .sr-only normally comes from the CDN-hosted Bootstrap stylesheet (see init_libs.php).
- * If that request fails or is blocked, every "visually hidden" accessibility text in
- * Studio would become fully visible. Define it here too, in our own always-loaded
- * stylesheet, as a safety net.
- */
+.main-container {
+	display: grid;
+	grid-template-columns: 1fr 5fr;
+	grid-template-rows: 70px calc(100vh - 70px)
+}
+
+.progress-area {
+	background-color: #264081;
+	padding: 10px;
+}
+
+.header {
+	background-color: #000000;
+	color: #ffffff;
+	text-align: left;
+	padding-left: 10px;
+	padding-top: 10px;
+	font-size: 12px;
+	font-weight: bolder;
+	display: flex;align-items: center
+}
+
+.step-title {
+	background-color: #000000;
+	color: #ffffff;
+	padding-top: 15px;
+	font-size: 30px;
+}
+
+
+.step {
+	padding: 5px;
+}
+
+.step-prev {
+
+}
+
+.step-prev a {
+	color: #cccccc;
+}
+
+.step-current {
+	background-color: #0f0f0f;
+	color: #c9c9c9;
+	padding: 5px;
+	font-weight: bolder;
+	border-radius: 5px;
+}
+
+.step-next {
+	color: #999999;
+}
+
+.step-sub {
+	padding-left: 10px;
+}
+
+.main {
+	background-color: #ffffff;
+	overflow: auto;
+	padding: 30px;
+}
+
+.steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -19,7 +84,7 @@ html, body {
 	border: 0;
 }
 
-.sr-only-focusable:focus {
+.skip-link.sr-only-focusable:focus {
 	position: fixed;
 	top: 0.5rem;
 	left: 0.5rem;
@@ -35,6 +100,8 @@ html, body {
 	color: #000000;
 	border-radius: 4px;
 }
+
+
 
 .section-title
 {

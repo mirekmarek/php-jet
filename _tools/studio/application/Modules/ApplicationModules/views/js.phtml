@@ -10,13 +10,14 @@ use Jet\Http_Request;
 	const Modules = {
 		search: {
 			reset: function () {
-				$('#module_search').val('');
+				document.getElementById('module_search').value = '';
 
-				$('.module_list_item').show();
+				document.querySelectorAll('.module_list_item').forEach((row) => {
+					row.style.display = '';
+				});
 			},
 			search: function () {
-
-				let value = $('#module_search').val();
+				let value = document.getElementById('module_search').value;
 
 				if (!value) {
 					Modules.search.reset();
@@ -25,43 +26,38 @@ use Jet\Http_Request;
 
 				value = value.toLowerCase();
 
-				$('.module_list_item').each(function (index, row) {
-					row = $(row);
-
-					const name = row.data('name').toLowerCase();
-					const label = row.data('label').toLowerCase();
+				document.querySelectorAll('.module_list_item').forEach((row) => {
+					const name = (row.dataset.name || '').toLowerCase();
+					const label = (row.dataset.label || '').toLowerCase();
 
 					if (
 						name.includes(value) ||
 						label.includes(value)
 					) {
-						row.show();
+						row.style.display = '';
 					} else {
-						row.hide();
+						row.style.display = 'none';
 					}
-
 				});
-
 			}
 		},
 
 		cloneModule: {
 			openDialog: function () {
-				$('#clone_module_dialog').modal('show');
+				dialog.open('clone_module_dialog');
 			},
-			
+
 			clone: function () {
 				JetAjaxForm.submit(
 					'clone_module_form',
 					{
 						onSuccess: function (form, response_data) {
-							if(response_data['redirect']) {
+							if (response_data['redirect']) {
 								location = response_data['redirect'];
 							}
 						}
 					}
 				);
-				
 			}
 		},
 
@@ -69,32 +65,28 @@ use Jet\Http_Request;
 		editModule: {
 			addPage: {
 				openDialog: function () {
-					Modules.editModule.addPage.toggleFields($('#add_page_form__base_id').val());
-					$('#add_page_dialog').modal('show');
+					Modules.editModule.addPage.toggleFields(
+						document.getElementById('add_page_form__base_id').value
+					);
+					dialog.open('add_page_dialog');
 				},
 
 				generateId: function (name) {
-					const base_id = $('#add_page_form__base_id').val();
+					const base_id = document.getElementById('add_page_form__base_id').value;
 
-					$.ajax({
-						url: '<?=Main::getActionUrl( 'page_generate_id' )?>&name=' + encodeURIComponent(name) + '&base_id=' + encodeURIComponent(base_id),
+					AJAX.do('<?=Main::getActionUrl('page_generate_id')?>&name=' + encodeURIComponent(name) + '&base_id=' + encodeURIComponent(base_id), {
 						dataType: 'json',
-						success: function (result) {
-							$('#add_page_form__page_id').val(result.id);
+						success: (result) => {
+							document.getElementById('add_page_form__page_id').value = result.id;
 						}
 					});
 				},
 
 				toggleFields: function (base_id) {
-					if (base_id) {
-						$('#add_page_form__page_id').attr('readonly', false);
-						$('#add_page_form__page_name').attr('readonly', false);
-					} else {
-						$('#add_page_form__page_id').attr('readonly', true);
-						$('#add_page_form__page_name').attr('readonly', true);
-					}
+					const is_read_only = !base_id;
+					document.getElementById('add_page_form__page_id').readOnly = is_read_only;
+					document.getElementById('add_page_form__page_name').readOnly = is_read_only;
 				},
-
 				send: function () {
 					JetAjaxForm.submit(
 						'add_page_form',
@@ -104,13 +96,12 @@ use Jet\Http_Request;
 							}
 						}
 					);
-
 				}
 			},
 
 			addMenuItem: {
 				openDialog: function () {
-					$('#add_menu_item_dialog').modal('show');
+					dialog.open('add_menu_item_dialog');
 				},
 
 				send: function () {
@@ -124,26 +115,21 @@ use Jet\Http_Request;
 					);
 				},
 				generateId: function (name) {
-					$.ajax({
-						url: '<?=Main::getActionUrl( 'menu_item_generate_id' )?>&name=' + encodeURIComponent(name),
+					AJAX.do('<?=Main::getActionUrl('menu_item_generate_id')?>&name=' + encodeURIComponent(name), {
 						dataType: 'json',
-						success: function (result) {
-							$('#create_menu_item_form__id').val(result.id);
+						success: (result) => {
+							document.getElementById('create_menu_item_form__id').value = result.id;
 						}
 					});
 				}
 			}
-
-
 		},
 
 		deleteModule: {
 			openDialog: function () {
-				$('#delete_module').modal('show');
+				dialog.open('delete_module');
 			}
 		}
-	}
-
-
+	};
 
 </script>

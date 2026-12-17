@@ -6,7 +6,7 @@ use Jet\UI;
 use Jet\Tr;
 use JetStudio\JetStudio_UI;
 use Jet\Locale;
-use Jet\UI_dialog;
+
 
 /**
  * @var MVC_View $this
@@ -20,47 +20,33 @@ $form = $base->getEditForm();
 $add_locale_form = $base->getAddLocaleForm();
 $sort_locales_form = $base->getSortLocalesForm();
 
-$sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_dialog::SIZE_LARGE );
+$sort_dialog = UI::dialogNative( 'locales_sort_dialog', Tr::_( 'Sort locales' ) );
 
 ?>
-<!--suppress JSUnresolvedReference -->
+
 <script type="text/javascript">
 	const Bases = {
 		editBase: {
 			addLocale: function () {
 				Dialog_SelectLocale.open(function (locale_data) {
-
-					$('#add_locale_form__locale').val(locale_data.locale);
-					$('#add_locale_form').submit();
-
+					document.getElementById('add_locale_form__locale').value = locale_data.locale;
+					document.getElementById('add_locale_form').submit();
 				});
 			},
 
 			sortLocales: function () {
-				$('#locales_sort_dialog').modal('show');
+				dialog.open('locales_sort_dialog');
 
-
-				setTimeout(function () {
-					$('#locales_sort_area').sortable({
-						stop: function () {
-							const locales = [];
-
-							$('#locales_sort_area').find('.locale-sort-item').each(function (i, item) {
-								const id = $(item).data('locale');
-
-								locales.push(id);
-							});
-
-							$('#sort_locales_form__locales').val(locales.join(','));
-						}
-
-					});
-
-				}, 1000)
-
+				Sortable.init('locales_sort_area', {
+					itemSelector: '.locale-sort-item',
+					onSort: (items) => {
+						const locales = items.map((item) => item.dataset.locale);
+						document.getElementById('sort_locales_form__locales').value = locales.join(',');
+					}
+				});
 			}
 		}
-	}
+	};
 
 	function copyBaseIDtoClipboard()
 	{
@@ -76,8 +62,8 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 		<?= UI::button_create( Tr::_( 'Create a new base' ) )->setUrl( Main::getActionUrl('create_new_base') ) ?>
 	</div>
 	<div>
-		<?= UI::button_save()->setOnClick( "$('#{$form->getId()}').submit()" ) ?>
-		
+		<?= UI::button_save()->setOnClick( "document.getElementById('{$form->getId()}').submit()" ) ?>
+
 		<?= UI::button_create( Tr::_( 'Add locale' ) )->setOnClick( 'Bases.editBase.addLocale()' ) ?>
 		<?= UI::button_edit( Tr::_( 'Sort locales' ) )->setOnClick( 'Bases.editBase.sortLocales()' ) ?>
 	</div>
@@ -100,7 +86,7 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 			</a>
 
 		</div>
-		
+
 		<?= JetStudio_UI::messages(); ?>
 
 		<div class="form-fields">
@@ -112,7 +98,7 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 			<?= $form->field( 'redirect_to_default_URL' ) ?>
 			<?= $form->field( 'initializer' ) ?>
 		</div>
-		
+
 		<?php foreach( $base->getLocales() as $locale ): ?>
 			<div>
 				<div class="section-title">
@@ -134,7 +120,7 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 							if( !$form->fieldExists( '/' . $locale . '/URLs/' . $u ) ) {
 								break;
 							}
-							
+
 							$field = $form->field( '/' . $locale . '/URLs/' . $u );
 							$field->input()->addCustomCssStyle( 'width: 400px' );
 							?>
@@ -148,7 +134,7 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 							</div>
 							<?= $field->row()->end() ?>
 						<?php endfor; ?>
-						
+
 					</div>
 
 					<?=$form->field('/' . $locale . '/meta_tags')?>
@@ -156,10 +142,10 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 				</div>
 			</div>
 		<?php endforeach; ?>
-  
-		
+
+
 		<?= $form->end() ?>
-		
+
 	</div>
 </div>
 
@@ -173,8 +159,8 @@ $sort_dialog = UI::dialog( 'locales_sort_dialog', Tr::_( 'Sort locales' ), UI_di
 
 <div id="locales_sort_area">
 	<?php foreach( $base->getLocales() as $l ): ?>
-		<div class="list-group-item locale-sort-item" data-locale="<?= $l ?>"
-		     style="display: grid;grid-template-columns: 20px 40px 80px 1fr 1fr;align-items: center;gap: 5px;"
+		<div class="list-group-item locale-sort-item" data-locale="<?= $l ?>" draggable="true"
+		     style="display: grid;grid-template-columns: 20px 40px 80px 1fr 1fr;align-items: center;gap: 5px;cursor: grab;"
 		>
 			<div><span class="fa fa-arrows-v" style="font-size:16px;"></span></div>
 			<div style="font-size: 30px;"><?= UI::flag( $l ) ?></div>

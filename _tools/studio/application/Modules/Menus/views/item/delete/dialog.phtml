@@ -5,13 +5,12 @@ namespace JetStudioModule\Menus;
 use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
-use Jet\UI_dialog;
 
 /**
  * @var MVC_View $this
  */
 
-$delete_menu_item_dialog = UI::dialog( 'delete_menu_item_dialog', Tr::_( 'Delete menu' ), UI_dialog::SIZE_LARGE );
+$delete_menu_item_dialog = UI::dialogNative( 'delete_menu_item_dialog', Tr::_( 'Delete menu' ) );
 
 echo $delete_menu_item_dialog->start();
 echo Tr::_( 'Do you really want to delete this menu item?' );

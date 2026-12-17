@@ -18,7 +18,7 @@ if(!$form) {
 }
 
 echo UI::button_save()
-	->setOnClick( "$('#" . $form->getId() . "').submit()" );
+	->setOnClick( "document.getElementById('" . $form->getId() . "').submit()" );
 ?>
 &nbsp;&nbsp;&nbsp;
 

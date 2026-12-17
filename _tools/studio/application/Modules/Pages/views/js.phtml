@@ -9,29 +9,28 @@ namespace JetStudioModule\Pages;
 		id_input.select();
 		document.execCommand("copy");
 	}
-	
+
 	const Pages = {
-		
+
 		createPage: {
 			openDialog: function () {
-				$('#dialog_create_new_page').modal('show');
+				dialog.open('dialog_create_new_page');
 			},
 			createSend: function () {
 				JetAjaxForm.submit(
 					'<?=Page::getCreateForm()->getId()?>',
 					{
 						onSuccess: function (form, response_data) {
-							location = '?base=<?=Main::getCurrentBaseId()?>&locale=<?=Main::getCurrentLocale()?>&page=' + encodeURIComponent(response_data['new_page_id'])
+							location = '?base=<?=Main::getCurrentBaseId()?>&locale=<?=Main::getCurrentLocale()?>&page=' + encodeURIComponent(response_data['new_page_id']);
 						}
 					}
 				);
 			},
 			generateId: function (name) {
-				$.ajax({
-					url: '<?=Main::getActionUrl( 'generate_id', [], false )?>&name=' + encodeURIComponent(name),
+				AJAX.do('<?=Main::getActionUrl( 'generate_id', [], false )?>&name=' + encodeURIComponent(name), {
 					dataType: 'json',
-					success: function (result) {
-						$('#page_create_form__id').val(result.id);
+					success: (result) => {
+						document.getElementById('page_create_form__id').value = result.id;
 					}
 				});
 			}
@@ -40,100 +39,94 @@ namespace JetStudioModule\Pages;
 			content: {
 				moduleSearch: {
 					reset: function() {
-						$('#create_page_content_module_search').val('');
+						document.getElementById('create_page_content_module_search').value = '';
 
-						$('.create_page_content_module_row').show();
+						document.querySelectorAll('.create_page_content_module_row').forEach((row) => {
+							row.style.display = '';
+						});
 					},
 					search: function() {
+						let value = document.getElementById('create_page_content_module_search').value;
 
-						let value = $('#create_page_content_module_search').val();
-
-						if(!value) {
+						if (!value) {
 							Pages.editPage.content.moduleSearch.reset();
 							return;
 						}
 
 						value = value.toLowerCase();
 
-						$('.create_page_content_module_row').each( function (index, row) {
-							row = $(row);
+						document.querySelectorAll('.create_page_content_module_row').forEach((row) => {
+							const name = (row.dataset.name || '').toLowerCase();
+							const label = (row.dataset.label || '').toLowerCase();
 
-							const name = row.data('name').toLowerCase();
-							const label = row.data('label').toLowerCase();
-
-							if(
-								name.includes( value ) ||
-								label.includes( value )
+							if (
+								name.includes(value) ||
+								label.includes(value)
 							) {
-								row.show();
+								row.style.display = '';
 							} else {
-								row.hide();
+								row.style.display = 'none';
 							}
-
-						} );
-
+						});
 					}
 				},
 
 				moduleSelected: function (module_name, row) {
-					let controllers = $('#create_page_content_form__controller_name');
-					let controller_action = $('#create_page_content_form__controller_action');
-					let module_name_input = $("#create_page_content_form__module_name");
-					let controller_area = $('#create_page_content_module_controller')[0];
+					const controllers = document.getElementById('create_page_content_form__controller_name');
+					const controller_action = document.getElementById('create_page_content_form__controller_action');
+					const module_name_input = document.getElementById('create_page_content_form__module_name');
+					const controller_area = document.getElementById('create_page_content_module_controller');
 
-					$('.create_page_content_module_row').removeClass('table-info');
-					$(row).addClass('table-info');
+					document.querySelectorAll('.create_page_content_module_row').forEach((el) => {
+						el.classList.remove('table-info');
+					});
+					row.classList.add('table-info');
 
+					module_name_input.value = module_name;
 
-					module_name_input.val(module_name);
+					controllers.innerHTML = '';
+					controller_action.innerHTML = '';
 
-					controllers.empty();
-					controller_action.empty();
+					controller_area.style.visibility = 'hidden';
 
-					controller_area.style.visibility='hidden';
+					controllers.classList.remove('is-invalid');
+					controller_action.classList.remove('is-invalid');
 
-					controllers.removeClass('is-invalid');
-					controller_action.removeClass('is-invalid');
-
-					$.ajax({
-						url: '<?=Main::getActionUrl( 'get_module_controllers' )?>&module=' + encodeURIComponent(module_name),
+					AJAX.do('<?=Main::getActionUrl( 'get_module_controllers' )?>&module=' + encodeURIComponent(module_name), {
 						dataType: 'json',
-						success: function (result) {
-							$.each(result['controllers'], function (name) {
-								controllers.append($('<option></option>').attr('value', name).text(name));
+						success: (result) => {
+							Object.keys(result.controllers).forEach((name) => {
+								controllers.appendChild(new Option(name, name));
 							});
 
-							controllers.val(result['default_controller']);
+							controllers.value = result.default_controller;
 
-							$.each(result['actions'], function (name) {
-								controller_action.append($('<option></option>').attr('value', name).text(name));
+							Object.keys(result.actions).forEach((name) => {
+								controller_action.appendChild(new Option(name, name));
 							});
 
-							controller_area.style.visibility='visible';
-
+							controller_area.style.visibility = 'visible';
 						}
 					});
 				},
 				controllerSelected: function (controller) {
-					let module_name = $("#create_page_content_form__module_name");
-					let controller_action = $('#create_page_content_form__controller_action');
+					const module_name = document.getElementById('create_page_content_form__module_name');
+					const controller_action = document.getElementById('create_page_content_form__controller_action');
 
-					controller_action.empty();
+					controller_action.innerHTML = '';
 
-					$.ajax({
-						url: '<?=Main::getActionUrl( 'get_module_controller_actions' )?>&module=' + encodeURIComponent(module_name.val()) + '&controller=' + encodeURIComponent(controller),
+					AJAX.do('<?=Main::getActionUrl( 'get_module_controller_actions' )?>&module=' + encodeURIComponent(module_name.value) + '&controller=' + encodeURIComponent(controller), {
 						dataType: 'json',
-						success: function (result) {
-
-							$.each(result['actions'], function (name) {
-								controller_action.append($('<option></option>').attr('value', name).text(name));
+						success: (result) => {
+							Object.keys(result.actions).forEach((name) => {
+								controller_action.appendChild(new Option(name, name));
 							});
 						}
 					});
 				},
 
 				addContent: function () {
-					$('#dialog_create_new_page_content').modal('show');
+					dialog.open('dialog_create_new_page_content');
 				},
 
 				createSend: function () {
@@ -147,21 +140,21 @@ namespace JetStudioModule\Pages;
 				},
 
 				deleteContent: function (index) {
-					$('#delete_content_form__index').val(index);
-					$('#delete_content').modal('show');
+					document.getElementById('delete_content_form__index').value = index;
+					dialog.open('delete_content');
 				},
 
 				deleteContentSend: function () {
-					$('#delete_content_form').submit();
+					document.getElementById('delete_content_form').submit();
 				}
 			}
 		},
 
 		deletePage: {
 			openDialog: function () {
-				$('#delete_page').modal('show');
+				dialog.open('delete_page');
 			}
 		}
 
-	}
+	};
 </script>

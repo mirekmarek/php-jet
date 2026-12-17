@@ -20,7 +20,7 @@ $form = $current->getEditForm();
 
 ?>
 
-<?= UI::button_save()->setOnClick( "$('#" . $form->getId() . "').submit()" ) ?>
+<?= UI::button_save()->setOnClick( "document.getElementById('" . $form->getId() . "').submit()" ) ?>
 
 <?php if( $current->isInstalled() ):
 	if( !$current->isMandatory() ):
@@ -45,9 +45,9 @@ else:
 
 <?= UI::button_create( Tr::_( 'Add page' ) )->setOnClick( 'Modules.editModule.addPage.openDialog()' ) ?>
 <?= UI::button_create( Tr::_( 'Add menu item' ) )->setOnClick( 'Modules.editModule.addMenuItem.openDialog()' ) ?>
-<?= UI::button( Tr::_( 'Collect dictionaries' ) )->setOnClick( "$('#collect_dictionaries_info').modal('show');" )->setIcon('file-arrow-down') ?>
+<?= UI::button( Tr::_( 'Collect dictionaries' ) )->setOnClick( "dialog.open('collect_dictionaries_info')" )->setIcon('file-arrow-down') ?>
 &nbsp;&nbsp;&nbsp;
 <?=UI::button( Tr::_( 'Clone this module' ) )->setOnClick( 'Modules.cloneModule.openDialog();' )->setClass(UI_button::CLASS_PRIMARY)->setIcon('clone');?>
 &nbsp;&nbsp;&nbsp;
-<?= UI::button_delete( ' ' )->setOnClick("$('#delete_module_info').modal('show');"); ?>
+<?= UI::button_delete( ' ' )->setOnClick("dialog.open('delete_module_info');"); ?>
 

@@ -108,91 +108,21 @@ const ImagesHandler = {
 			return;
 		}
 
-		let dragged_item = null;
-		let initial_order = [];
 
-		const setupDraggables = () => {
-			images.querySelectorAll(':scope > .image').forEach((card) => {
-				card.draggable = true;
-				card.querySelectorAll('a').forEach((a) => {
-					a.draggable = false;
-				});
-			});
-		};
+		Sortable.init(images, {
+			itemSelector: ':scope > .image',
+			observe: true,
+			onSort: (items, area) => {
+				const sortIds = Array.from(area.querySelectorAll('.image-sort'))
+					.map((item) => item.dataset.id)
+					.join(',');
 
-		setupDraggables();
-
-		const observer = new MutationObserver(setupDraggables);
-		observer.observe(images, { childList: true });
-
-		images.addEventListener('dragstart', (e) => {
-			dragged_item = e.target.closest('#images > .image');
-			if (!dragged_item) {
-				return;
-			}
-
-			initial_order = Array.from(images.querySelectorAll(':scope > .image'));
-
-			e.dataTransfer.effectAllowed = 'move';
-			e.dataTransfer.setData('text/plain', ''); // Nutné pro Firefox
-
-			requestAnimationFrame(() => {
-				dragged_item.style.opacity = '0.4';
-			});
-		});
-
-		images.addEventListener('dragover', (e) => {
-			e.preventDefault();
-			e.dataTransfer.dropEffect = 'move';
-
-			const target_item = e.target.closest('#images > .image');
-			if (!target_item || target_item === dragged_item) {
-				return;
-			}
-
-			const children = Array.from(images.querySelectorAll(':scope > .image'));
-			const dragged_index = children.indexOf(dragged_item);
-			const target_index = children.indexOf(target_item);
-
-			if (dragged_index < target_index) {
-				target_item.after(dragged_item);
-			} else {
-				target_item.before(dragged_item);
-			}
-		});
-
-		images.addEventListener('dragend', () => {
-			if (!dragged_item) {
-				return;
-			}
-
-			dragged_item.style.opacity = '';
-			dragged_item = null;
-
-			const current_order = Array.from(images.querySelectorAll(':scope > .image'));
-			const has_changed = current_order.some((el, index) => el !== initial_order[index]);
-
-			if (has_changed) {
-				let sort_items = Array.from(images.querySelectorAll('#images .image-sort'));
-				let sort_ids = [];
-				sort_items.forEach((item)=>{
-					sort_ids.push( item.dataset['id'] );
-				});
-
-				sort_ids = sort_ids.join(',');
-
-				document.getElementById('sort_image_ids').value = sort_ids;
+				document.getElementById('sort_image_ids').value = sortIds;
 
 				JetAjaxForm.submit('sort_images_form', {
-					showProgressIndicator: function (form) {
-						//Progress.show();
-					},
-
-					hideProgressIndicator: function (form) {
-						//Progress.hide();
-					}
+					showProgressIndicator: function () {},
+					hideProgressIndicator: function () {}
 				});
-
 			}
 		});
 	}

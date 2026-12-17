@@ -5,7 +5,6 @@ namespace JetStudioModule\Pages;
 use Jet\MVC_View;
 use Jet\UI;
 use Jet\Tr;
-use Jet\UI_dialog;
 
 /**
  * @var MVC_View $this
@@ -14,7 +13,7 @@ use Jet\UI_dialog;
 
 $page = $this->getRaw( 'page' );
 
-$dialog = UI::dialog( 'delete_content', Tr::_( 'Delete this content' ), UI_dialog::SIZE_LARGE );
+$dialog = UI::dialogNative( 'delete_content', Tr::_( 'Delete this content' ) );
 
 echo $dialog->start();
 
