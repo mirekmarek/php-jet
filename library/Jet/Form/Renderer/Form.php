@@ -20,6 +20,7 @@ class Form_Renderer_Form extends Form_Renderer_Pair
 	protected Form $form;
 	
 	/**
+	 * @deprecated
 	 * @var array<string,int>
 	 */
 	protected array $default_label_width = [
@@ -27,6 +28,7 @@ class Form_Renderer_Form extends Form_Renderer_Pair
 	];
 	
 	/**
+	 * @deprecated
 	 * @var array<string,int>
 	 */
 	protected array $default_field_width = [
@@ -106,6 +108,7 @@ class Form_Renderer_Form extends Form_Renderer_Pair
 	}
 	
 	/**
+	 * @deprecated
 	 * @return array<string,int>
 	 */
 	public function getDefaultLabelWidth(): array
@@ -114,6 +117,7 @@ class Form_Renderer_Form extends Form_Renderer_Pair
 	}
 	
 	/**
+	 * @deprecated
 	 * @param array<string,int> $default_label_width
 	 *
 	 * @return $this
@@ -126,6 +130,7 @@ class Form_Renderer_Form extends Form_Renderer_Pair
 	}
 	
 	/**
+	 * @deprecated
 	 * @return array<string,int>
 	 */
 	public function getDefaultFieldWidth(): array
@@ -134,6 +139,7 @@ class Form_Renderer_Form extends Form_Renderer_Pair
 	}
 	
 	/**
+	 * @deprecated
 	 * @param array<string,int> $default_field_width
 	 *
 	 * @return $this

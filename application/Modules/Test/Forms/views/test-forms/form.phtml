@@ -13,14 +13,15 @@ $form = $this->getRaw( 'form' );
 
 ?>
 <?= $form->start() ?>
-
+<div class="form-fields">
 <?php foreach( $form->getFields() as $field ):
 	echo $field;
 endforeach;
 ?>
 
 <?php if( !$form->getIsReadonly() ): ?>
-	<div style="text-align: right">
+	<div></div>
+	<div>
 		<input type="submit" class="btn btn-primary" value="<?= Tr::_( 'Submit' ) ?>"/>
 
 		<input type="button" class="btn btn-secondary" value="<?= Tr::_( 'Submit (AJAX)' ) ?>"
@@ -28,5 +29,6 @@ endforeach;
 
 	</div>
 <?php endif; ?>
-
+</div>
 <?= $form->end() ?>
+<br><br><br>

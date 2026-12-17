@@ -2,7 +2,6 @@
 namespace JetApplicationModule\Test\Forms;
 
 use Jet\Form;
-use Jet\Form_Renderer;
 use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
@@ -22,13 +21,6 @@ $main_getters = $this->getRaw( 'main_getters' );
 $sub_entities_getters = $this->getRaw( 'sub_entities_getters' );
 $sub_entity_getters = $this->getRaw( 'sub_entity_getters' );
 
-$form->renderer()
-	->setDefaultLabelWidth( [
-		Form_Renderer::LJ_SIZE_MEDIUM => 3
-	] )
-	->setDefaultFieldWidth( [
-		Form_Renderer::LJ_SIZE_MEDIUM => 9
-	] );
 
 ?>
 
@@ -37,6 +29,7 @@ $form->renderer()
 <?= $form->start() ?>
 <?= $form->message() ?>
 
+<div class="form-fields">
 <?php
 foreach( $form->getFields() as $field ) {
 	if( $field->getName()[0] != '/' ) {
@@ -44,33 +37,37 @@ foreach( $form->getFields() as $field ) {
 	}
 }
 ?>
+
 <?php foreach( DefinitionTest_FormGenerator::getLocales() as $locale ): ?>
-	<h3><?= UI::locale( $locale ) ?> <?= $locale->getName( $locale ) ?></h3>
+	<div></div>
+	<div><h3><?= UI::locale( $locale ) ?> <?= $locale->getName( $locale ) ?></h3></div>
+
 	<?php if($form->fieldExists( '/sub_entities/' . $locale . '/title' )): ?>
 		<?= $form->field( '/sub_entities/' . $locale . '/title' ) ?>
 	<?php endif; ?>
 	<?php if($form->fieldExists( '/sub_entities/' . $locale . '/text' )): ?>
 		<?= $form->field( '/sub_entities/' . $locale . '/text' ) ?>
 	<?php endif; ?>
+
 <?php endforeach; ?>
 
 <?php if($form->fieldExists('/sub_entity/some_text')): ?>
-<h3><?=Tr::_('Sub entity')?></h3>
-<?= $form->field( '/sub_entity/some_text' ); ?>
+	<div></div>
+	<h3><?=Tr::_('Sub entity')?></h3>
+
+	<?= $form->field( '/sub_entity/some_text' ); ?>
 <?php endif; ?>
 
-<div class="row">
-	<div class="offset-md-3">
-		<?= UI::button( Tr::_( 'Submit' ) )->setType( UI_button::TYPE_SUBMIT ) ?>
-	</div>
+<div></div>
+<div>
+	<?= UI::button( Tr::_( 'Submit' ) )->setType( UI_button::TYPE_SUBMIT )->setClass(UI_button::CLASS_PRIMARY) ?>
 </div>
-
+</div>
 <?= $form->end(); ?>
 
 
 <?php if( $test_object ): ?>
-	<div class="row">
-		<div class="offset-md-4">
+		<div style="padding: 20px">
 			<hr/>
 			<?= Tr::_( 'Form sent:' ) ?>
 
@@ -121,6 +118,6 @@ foreach( $form->getFields() as $field ) {
 
 
 		</div>
-	</div>
 <?php endif; ?>
 
+<br><br><br><br><br><br>

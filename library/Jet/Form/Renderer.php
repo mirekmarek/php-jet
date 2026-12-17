@@ -13,9 +13,13 @@ namespace Jet;
  */
 abstract class Form_Renderer extends BaseObject
 {
+	/** @deprecated  */
 	public const LJ_SIZE_EXTRA_SMALL = 'xs';
+	/** @deprecated  */
 	public const LJ_SIZE_SMALL = 'sm';
+	/** @deprecated  */
 	public const LJ_SIZE_MEDIUM = 'md';
+	/** @deprecated  */
 	public const LJ_SIZE_LARGE = 'lg';
 	
 	
@@ -40,11 +44,13 @@ abstract class Form_Renderer extends BaseObject
 	protected array $custom_css_styles = [];
 
 	/**
+	 * @deprecated
 	 * @var array<string,int>|null
 	 */
 	protected array|null $width = null;
 
 	/**
+	 * @deprecated
 	 * @var ?callable
 	 */
 	protected $width_css_classes_creator = null;
@@ -117,6 +123,7 @@ abstract class Form_Renderer extends BaseObject
 	
 
 	/**
+	 * @deprecated
 	 * @return array<string,int>|null
 	 */
 	public function getWidth(): array|null
@@ -125,6 +132,7 @@ abstract class Form_Renderer extends BaseObject
 	}
 
 	/**
+	 * @deprecated
 	 * @param array<string,int> $width
 	 */
 	public function setWidth( array $width ): void
@@ -133,6 +141,7 @@ abstract class Form_Renderer extends BaseObject
 	}
 
 	/**
+	 * @deprecated
 	 * @return callable|null
 	 */
 	public function getWidthCssClassesCreator(): ?callable
@@ -141,6 +150,8 @@ abstract class Form_Renderer extends BaseObject
 	}
 
 	/**
+	 * @deprecated
+	 *
 	 * @param callable $width_css_classes_creator
 	 */
 	public function setWidthCssClassesCreator( callable $width_css_classes_creator ): void
@@ -227,7 +238,7 @@ abstract class Form_Renderer extends BaseObject
 	}
 
 	/**
-	 *
+	 * @deprecated
 	 * @return array<string>
 	 */
 	public function getWidthCssClasses(): array

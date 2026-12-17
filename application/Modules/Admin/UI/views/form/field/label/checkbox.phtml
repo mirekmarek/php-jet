@@ -13,9 +13,4 @@ if( !$r->getBaseCssClasses() ) {
 	$r->setBaseCssClass( 'col-form-label' );
 }
 
-$r->setWidthCssClassesCreator(function( $size, $width ) {
-	//return 'col-' . $size . '-' . $width;
-	return '';
-} );
-
 echo '<div '.$r->renderTagAttributes().'></div>';

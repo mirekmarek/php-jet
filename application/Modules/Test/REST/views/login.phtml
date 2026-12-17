@@ -44,55 +44,52 @@ $client = $this->getRaw( 'client' );
 	<div style="padding: 10px;"><img src="https://php-jet.net/images/logo-st.svg" style="width: 120px;height: auto"></div>
 	<div><b><?= Tr::_( 'REST API Tests - client login' ) ?></b></div>
 </div>
-<div class="container-fluid">
-	<div class="row">
-		<div class="col-md-6 offset-md-3 col-sm-8 offset-sm-2">
-			<div class="card" style="margin-top: 20px;margin-bottom: 20px;">
-				<h5 class="card-header">
-					<?= Tr::_( 'Sign In' ) ?>
-				</h5>
+<div>
+	<div style="padding: 10%">
 
-				<div class="card-body">
-					<?php
-					echo $form->start();
-					echo $form->getField( 'username' );
-					echo $form->getField( 'password' );
-					?>
-					<div class="text-right">
+		<div class="card">
+			<h5 class="card-header">
+				<?= Tr::_( 'Sign In' ) ?>
+			</h5>
+
+			<div class="card-body">
+				<?=$form->start();?>
+				<div class="form-fields">
+					<?=$form->getField( 'username' );?>
+					<?=$form->getField( 'password' );?>
+					<div></div>
+					<div>
 						<?= UI::button( Tr::_( 'Sign In' ) )->setType( UI_button::TYPE_SUBMIT )->setClass( UI_button::CLASS_PRIMARY ); ?>
 					</div>
-
-					<?php
-					echo $form->end();
-					?>
-
 				</div>
+
+				<?=$form->end(); ?>
+
 			</div>
 		</div>
+
 	</div>
 	<?php if( $client ): ?>
-		<div class="row">
-			<div class="col-md-12">
-				<h3><?= Tr::_( 'Request' ) ?></h3>
-				<h4><?= Tr::_( 'Header' ) ?></h4>
-				<pre><?= $client->request() ?></pre>
-				<?php if( $client->requestBody() ): ?>
-					<h4><?= Tr::_( 'Body' ) ?></h4>
-					<pre><?= is_string( $client->requestBody() ) ? $client->requestBody() : print_r( $client->requestBody(), true ) ?></pre>
-					<h4><?= Tr::_( 'Data' ) ?></h4>
-					<pre><?= var_export( $client->requestData(), true ) ?></pre>
-				<?php endif; ?>
+	<div style="padding: 20px">
+		<h3><?= Tr::_( 'Request' ) ?></h3>
+		<h4><?= Tr::_( 'Header' ) ?></h4>
+		<pre><?= $client->request() ?></pre>
+		<?php if( $client->requestBody() ): ?>
+			<h4><?= Tr::_( 'Body' ) ?></h4>
+			<pre><?= is_string( $client->requestBody() ) ? $client->requestBody() : print_r( $client->requestBody(), true ) ?></pre>
+			<h4><?= Tr::_( 'Data' ) ?></h4>
+			<pre><?= var_export( $client->requestData(), true ) ?></pre>
+		<?php endif; ?>
 
 
-				<h3><?= Tr::_( 'Response' ) ?></h3>
-				<h4><?= Tr::_( 'Header' ) ?></h4>
-				<pre><?= $client->responseHeader() ?></pre>
-				<h4><?= Tr::_( 'Body' ) ?></h4>
-				<pre><?= $client->responseBody() ?></pre>
-				<h4><?= Tr::_( 'Data' ) ?></h4>
-				<pre><?= var_export( $client->responseData(), true ) ?></pre>
-			</div>
-		</div>
+		<h3><?= Tr::_( 'Response' ) ?></h3>
+		<h4><?= Tr::_( 'Header' ) ?></h4>
+		<pre><?= $client->responseHeader() ?></pre>
+		<h4><?= Tr::_( 'Body' ) ?></h4>
+		<pre><?= $client->responseBody() ?></pre>
+		<h4><?= Tr::_( 'Data' ) ?></h4>
+		<pre><?= var_export( $client->responseData(), true ) ?></pre>
+	</div>
 	<?php endif; ?>
 </div>
 
