@@ -39,6 +39,7 @@ class Form_Field_Callable extends Form_Field
 	protected function initValidator( Validator|Validator_Callable $validator ) : void
 	{
 		parent::initValidator( $validator );
+		/** @var Validator_Callable $validator */
 		$validator->setClassContext( $this->class_context );
 	}
 	

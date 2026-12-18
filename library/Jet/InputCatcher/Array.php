@@ -50,6 +50,9 @@ class InputCatcher_Array extends InputCatcher {
 		
 	}
 	
+	/**
+	 * @return array<string>
+	 */
 	public function getValue() : array
 	{
 		if(!$this->value) {

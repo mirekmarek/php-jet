@@ -52,6 +52,9 @@ class InputCatcher_AssocArray extends InputCatcher {
 		
 	}
 	
+	/**
+	 * @return array<string,string>
+	 */
 	public function getValue() : array
 	{
 		if(!$this->value) {
