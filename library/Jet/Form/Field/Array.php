@@ -6,23 +6,14 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Factory_Form;
-use Jet\Factory_InputCatcher;
-use Jet\Factory_Validator;
-use Jet\Form_Field;
-use Jet\SysConf_Jet_Form_DefaultViews;
-
-/**
- *
- */
 class Form_Field_Array extends Form_Field
 {
 	
-	protected string $_type = 'array';
-	protected string $_validator_type = 'array';
-	protected string $_input_catcher_type = 'array';
+	protected string $_type = Form_Field::TYPE_ARRAY;
+	protected string $_validator_type = Validator::TYPE_ARRAY;
+	protected string $_input_catcher_type = InputCatcher::TYPE_ARRAY;
 
 	protected int $new_rows_count = 5;
 	
@@ -59,25 +50,6 @@ class Form_Field_Array extends Form_Field
 	{
 		$this->append_text = $append_text;
 	}
-	
-	
-	public static function register() : void
-	{
-		Factory_InputCatcher::registerNewInputCatcherType( InputCatcher_Array::getType(), InputCatcher_Array::class );
-		Factory_Validator::registerNewValidatorType( Validator_Array::getType(), Validator_Array::class );
-		
-		Factory_Form::registerNewFieldType(
-			field_type: 'array',
-			field_class_name: Form_Field_Array::class,
-			renderers: [
-				'input' => Form_Renderer_Field_Input_Array::class
-			]
-		);
-		
-		SysConf_Jet_Form_DefaultViews::registerNewFieldType('array', [
-			'input' => 'field/input/array'
-		]);
-	}
+
 }
 
-Form_Field_Array::register();

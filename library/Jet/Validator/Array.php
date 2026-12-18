@@ -6,13 +6,12 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Validator;
 
-class Validator_AssocArray extends Validator {
+class Validator_Array extends Validator {
 	
-	protected static string $type = 'assoc-array';
+	protected static string $type = 'array';
 	
 	public function validate_value( mixed $value ): bool
 	{

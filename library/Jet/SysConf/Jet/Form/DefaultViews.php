@@ -323,7 +323,55 @@ class SysConf_Jet_Form_DefaultViews
 			'help' => 'field/help',
 			'label' => 'field/label',
 			'input' => 'field/input/wysiwyg',
-		]
+		],
+
+		Form_Field::TYPE_ARRAY => [
+			'field' => 'field',
+			'row_start' => 'field/row/start',
+			'row_end' => 'field/row/end',
+			'container_start' => 'field/container/start',
+			'container_end' => 'field/container/end',
+			'error' => 'field/error',
+			'help' => 'field/help',
+			'label' => 'field/label',
+			'input' => 'field/input/array',
+		],
+		
+		Form_Field::TYPE_ASSOC_ARRAY => [
+			'field' => 'field',
+			'row_start' => 'field/row/start',
+			'row_end' => 'field/row/end',
+			'container_start' => 'field/container/start',
+			'container_end' => 'field/container/end',
+			'error' => 'field/error',
+			'help' => 'field/help',
+			'label' => 'field/label',
+			'input' => 'field/input/assoc-array',
+		],
+		
+		Form_Field::TYPE_CALLABLE => [
+			'field' => 'field',
+			'row_start' => 'field/row/start',
+			'row_end' => 'field/row/end',
+			'container_start' => 'field/container/start',
+			'container_end' => 'field/container/end',
+			'error' => 'field/error',
+			'help' => 'field/help',
+			'label' => 'field/label',
+			'input' => 'field/input/callable',
+		],
+		
+		Form_Field::TYPE_META_TAGS => [
+			'field' => 'field',
+			'row_start' => 'field/row/start',
+			'row_end' => 'field/row/end',
+			'container_start' => 'field/container/start',
+			'container_end' => 'field/container/end',
+			'error' => 'field/error',
+			'help' => 'field/help',
+			'label' => 'field/label',
+			'input' => 'field/input/meta-tags',
+		],
 	];
 
 

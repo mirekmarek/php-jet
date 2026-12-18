@@ -9,6 +9,8 @@
 namespace JetStudioModule\Pages;
 
 use Jet\Form;
+use Jet\Form_Field_AssocArray;
+use Jet\Form_Field_Callable;
 use Jet\Form_Field;
 use Jet\Form_Field_Checkbox;
 use Jet\Form_Field_Hidden;
@@ -17,9 +19,7 @@ use Jet\Form_Field_Int;
 use Jet\Form_Field_Select;
 use Jet\Form_Field_Textarea;
 use Jet\MVC_Page_Content;
-use JetStudio\Form_Field_AssocArray;
 use JetStudio\JetStudio;
-use JetStudio\Form_Field_Callable;
 
 /**
  *

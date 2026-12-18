@@ -8,18 +8,18 @@
 
 namespace JetStudioModule\Menus;
 
+use Jet\Form;
+use Jet\Form_Field_Array;
+use Jet\Form_Field_AssocArray;
 use Jet\Form_Field;
 use Jet\Form_Field_Checkbox;
-use Jet\Form_Field_Int;
-use Jet\Form;
 use Jet\Form_Field_Input;
+use Jet\Form_Field_Int;
 use Jet\Form_Field_Select;
 use Jet\Locale;
 use Jet\MVC;
 use Jet\MVC_Page_Interface;
 use Jet\Navigation_Menu_Item;
-use JetStudio\Form_Field_Array;
-use JetStudio\Form_Field_AssocArray;
 use JetStudio\JetStudio;
 
 /**

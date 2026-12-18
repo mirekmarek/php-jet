@@ -56,6 +56,12 @@ abstract class Form_Field extends BaseObject implements JsonSerializable
 	
 	public const TYPE_CSRF_PROTECTION = 'CSRFProtection';
 	
+	public const TYPE_ARRAY = 'array';
+	public const TYPE_ASSOC_ARRAY = 'assoc-array';
+	public const TYPE_CALLABLE = 'callable';
+	public const TYPE_META_TAGS = 'meta-tags';
+	
+	
 	
 	use Form_Field_Trait_Validation;
 	use Form_Field_Trait_Render;

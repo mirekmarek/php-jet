@@ -6,12 +6,8 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Autoloader;
-use Jet\Form_Field;
-use Jet\IO_File;
-use Jet\Validator;
 
 class Validator_Callable extends Validator {
 	

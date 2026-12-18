@@ -6,27 +6,18 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Factory_Form;
-use Jet\Factory_InputCatcher;
-use Jet\Factory_Validator;
-use Jet\Form_Field;
-use Jet\SysConf_Jet_Form_DefaultViews;
-use Jet\Validator;
 
-/**
- *
- */
 class Form_Field_Callable extends Form_Field
 {
+	protected string $_type = Form_Field::TYPE_CALLABLE;
+	protected string $_validator_type = Validator::TYPE_CALLABLE;
+	protected string $_input_catcher_type = InputCatcher::TYPE_CALLABLE;
+	
 	public const ERROR_CODE_NOT_CALLABLE = 'not_callable';
 	
 	protected string $class_context = '';
-	
-	protected string $_type = 'callable';
-	protected string $_validator_type = 'callable';
-	protected string $_input_catcher_type = 'callable';
 	
 	protected string $method_arguments = '';
 	
@@ -106,25 +97,4 @@ class Form_Field_Callable extends Form_Field
 	{
 		$this->method_return_type = $method_return_type;
 	}
-	
-	public static function register() : void
-	{
-		Factory_InputCatcher::registerNewInputCatcherType( InputCatcher_Callable::getType(), InputCatcher_Callable::class );
-		Factory_Validator::registerNewValidatorType( Validator_Callable::getType(), Validator_Callable::class );
-		
-		Factory_Form::registerNewFieldType(
-			field_type: 'callable',
-			field_class_name: Form_Field_Callable::class,
-			renderers: [
-				'input' => Form_Renderer_Field_Input_Callable::class
-			]
-		);
-		
-		SysConf_Jet_Form_DefaultViews::registerNewFieldType('callable', [
-			'input' => 'field/input/callable'
-		]);
-	}
-	
 }
-
-Form_Field_Callable::register();

@@ -34,6 +34,12 @@ abstract class Validator extends BaseObject {
 	
 	public const ERROR_CODE_EMPTY = 'empty';
 	
+	public const TYPE_ARRAY = 'array';
+	public const TYPE_ASSOC_ARRAY = 'assoc-array';
+	public const TYPE_CALLABLE = 'callable';
+	public const TYPE_META_TAGS = 'meta-tags';
+	
+	
 	protected ?Validator_ErrorMessageGenerator $error_message_generator = null;
 	
 	protected static string $type;

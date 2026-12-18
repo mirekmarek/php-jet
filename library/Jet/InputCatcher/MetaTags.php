@@ -6,10 +6,8 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Data_Array;
-use Jet\InputCatcher;
 
 class InputCatcher_MetaTags extends InputCatcher {
 	

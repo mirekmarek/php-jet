@@ -17,17 +17,21 @@ class Factory_InputCatcher
 	 * @var array<string,string>
 	 */
 	protected static array $input_catcher_class_names = [
-		InputCatcher::TYPE_STRING     => InputCatcher_String::class,
-		InputCatcher::TYPE_STRINGS    => InputCatcher_Strings::class,
-		InputCatcher::TYPE_STRING_RAW => InputCatcher_StringRaw::class,
-		InputCatcher::TYPE_DATE       => InputCatcher_Date::class,
-		InputCatcher::TYPE_DATE_TIME  => InputCatcher_DateTime::class,
-		InputCatcher::TYPE_FLOAT      => InputCatcher_Float::class,
-		InputCatcher::TYPE_FLOATS     => InputCatcher_Floats::class,
-		InputCatcher::TYPE_INT        => InputCatcher_Int::class,
-		InputCatcher::TYPE_INTS       => InputCatcher_Ints::class,
-		InputCatcher::TYPE_BOOL       => InputCatcher_Bool::class,
-		InputCatcher::TYPE_FILE       => InputCatcher_File::class,
+		InputCatcher::TYPE_STRING      => InputCatcher_String::class,
+		InputCatcher::TYPE_STRINGS     => InputCatcher_Strings::class,
+		InputCatcher::TYPE_STRING_RAW  => InputCatcher_StringRaw::class,
+		InputCatcher::TYPE_DATE        => InputCatcher_Date::class,
+		InputCatcher::TYPE_DATE_TIME   => InputCatcher_DateTime::class,
+		InputCatcher::TYPE_FLOAT       => InputCatcher_Float::class,
+		InputCatcher::TYPE_FLOATS      => InputCatcher_Floats::class,
+		InputCatcher::TYPE_INT         => InputCatcher_Int::class,
+		InputCatcher::TYPE_INTS        => InputCatcher_Ints::class,
+		InputCatcher::TYPE_BOOL        => InputCatcher_Bool::class,
+		InputCatcher::TYPE_FILE        => InputCatcher_File::class,
+		InputCatcher::TYPE_ARRAY       => InputCatcher_Array::class,
+		InputCatcher::TYPE_ASSOC_ARRAY => InputCatcher_AssocArray::class,
+		InputCatcher::TYPE_CALLABLE    => InputCatcher_Callable::class,
+		InputCatcher::TYPE_META_TAGS   => InputCatcher_MetaTags::class,
 	];
 	
 	public static function getInputCatcherClassName( string $type ): string|InputCatcher

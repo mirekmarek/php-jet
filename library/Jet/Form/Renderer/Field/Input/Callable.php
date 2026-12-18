@@ -6,14 +6,11 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Form_Renderer_Field_Input;
 
-class Form_Renderer_Field_Input_MetaTags extends Form_Renderer_Field_Input {
-	/**
-	 *
-	 */
+class Form_Renderer_Field_Input_Callable extends Form_Renderer_Field_Input {
+
 	protected function generateTagAttributes_Standard() : void
 	{
 		$field = $this->getField();
@@ -23,6 +20,9 @@ class Form_Renderer_Field_Input_MetaTags extends Form_Renderer_Field_Input {
 		
 		if( $field->getIsReadonly() ) {
 			$this->_tag_attributes['readonly'] = 'readonly';
+		}
+		if( $field->getIsRequired() ) {
+			$this->_tag_attributes['required'] = 'required';
 		}
 	}
 	

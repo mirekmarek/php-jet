@@ -6,10 +6,7 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
-
-use Jet\Data_Array;
-use Jet\InputCatcher;
+namespace Jet;
 
 class InputCatcher_AssocArray extends InputCatcher {
 	

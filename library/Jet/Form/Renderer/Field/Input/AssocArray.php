@@ -6,14 +6,11 @@
  * @author Miroslav Marek <mirek.marek@web-jet.cz>
  */
 
-namespace JetStudio;
+namespace Jet;
 
-use Jet\Form_Renderer_Field_Input;
 
 class Form_Renderer_Field_Input_AssocArray extends Form_Renderer_Field_Input {
-	/**
-	 *
-	 */
+
 	protected function generateTagAttributes_Standard() : void
 	{
 		$field = $this->getField();

@@ -23,6 +23,11 @@ abstract class InputCatcher extends BaseObject
 	public const TYPE_DATE_TIME = 'date_time';
 	public const TYPE_BOOL = 'bool';
 	public const TYPE_FILE = 'file';
+	public const TYPE_ARRAY = 'array';
+	public const TYPE_ASSOC_ARRAY = 'assoc-array';
+	public const TYPE_CALLABLE = 'callable';
+	public const TYPE_META_TAGS = 'meta-tags';
+
 	
 	protected static string $type = '';
 	

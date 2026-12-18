@@ -9,6 +9,7 @@
 namespace JetStudioModule\InputCatchers;
 
 use Jet\Cache;
+use Jet\Entity_InputCatcher_Definition_InputCatcherOption;
 use Jet\Entity_InputCatcher_Definition_PropertyInputCatcher;
 use Jet\Entity_InputCatcher_Definition_SubEntity_InputCatcher;
 use Jet\Entity_InputCatcher_Definition_SubEntity_InputCatchers;
@@ -17,8 +18,10 @@ use Jet\Entity_InputCatcher_Trait;
 use Jet\Exception;
 use Jet\Factory_InputCatcher;
 use Jet\Form;
+use Jet\Form_Field_Array;
+use Jet\Form_Field_AssocArray;
+use Jet\Form_Field_Callable;
 use Jet\Form_Field_Checkbox;
-use Jet\Entity_InputCatcher_Definition_InputCatcherOption;
 use Jet\Form_Field_Float;
 use Jet\Form_Field_Hidden;
 use Jet\Form_Field_Input;
@@ -26,17 +29,12 @@ use Jet\Form_Field_Int;
 use Jet\InputCatcher;
 use Jet\IO_File;
 use Jet\Tr;
-
+use JetStudio\ClassCreator_Attribute;
 use JetStudio\ClassCreator_Class_UseTrait;
 use JetStudio\ClassCreator_Config;
-use JetStudio\JetStudio;
-use JetStudio\Form_Field_Callable;
-use JetStudio\Form_Field_Array;
-use JetStudio\Form_Field_AssocArray;
-use JetStudio\ClassCreator_Attribute;
 use JetStudio\ClassCreator_UseClass;
 use JetStudio\ClassParser;
-
+use JetStudio\JetStudio;
 use ReflectionClass;
 use ReflectionProperty;
 

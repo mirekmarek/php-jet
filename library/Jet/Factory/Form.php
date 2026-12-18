@@ -43,6 +43,11 @@ class Factory_Form
 		Form_Field::TYPE_PASSWORD     => Form_Field_Password::class,
 		Form_Field::TYPE_FILE         => Form_Field_File::class,
 		Form_Field::TYPE_FILE_IMAGE   => Form_Field_FileImage::class,
+		Form_Field::TYPE_ARRAY       => Form_Field_Array::class,
+		Form_Field::TYPE_ASSOC_ARRAY => Form_Field_AssocArray::class,
+		Form_Field::TYPE_CALLABLE    => Form_Field_Callable::class,
+		Form_Field::TYPE_META_TAGS   => Form_Field_MetaTags::class,
+		
 	];
 	
 	/**
@@ -274,6 +279,48 @@ class Factory_Form
 			'label'     => Form_Renderer_Field_Label::class,
 			'row'       => Form_Renderer_Field_Row::class,
 		],
+		
+		Form_Field::TYPE_ARRAY       => [
+				'field'     => Form_Renderer_Field::class,
+				'container' => Form_Renderer_Field_Container::class,
+				'error'     => Form_Renderer_Field_Error::class,
+				'help'      => Form_Renderer_Field_Help::class,
+				'input'     => Form_Renderer_Field_Input_Array::class,
+				'label'     => Form_Renderer_Field_Label::class,
+				'row'       => Form_Renderer_Field_Row::class,
+			
+		],
+		Form_Field::TYPE_ASSOC_ARRAY        => [
+			'field'     => Form_Renderer_Field::class,
+			'container' => Form_Renderer_Field_Container::class,
+			'error'     => Form_Renderer_Field_Error::class,
+			'help'      => Form_Renderer_Field_Help::class,
+			'input'     => Form_Renderer_Field_Input_AssocArray::class,
+			'label'     => Form_Renderer_Field_Label::class,
+			'row'       => Form_Renderer_Field_Row::class,
+		
+		],
+		Form_Field::TYPE_CALLABLE           => [
+			'field'     => Form_Renderer_Field::class,
+			'container' => Form_Renderer_Field_Container::class,
+			'error'     => Form_Renderer_Field_Error::class,
+			'help'      => Form_Renderer_Field_Help::class,
+			'input'     => Form_Renderer_Field_Input_Callable::class,
+			'label'     => Form_Renderer_Field_Label::class,
+			'row'       => Form_Renderer_Field_Row::class,
+		
+		],
+		Form_Field::TYPE_META_TAGS          => [
+			'field'     => Form_Renderer_Field::class,
+			'container' => Form_Renderer_Field_Container::class,
+			'error'     => Form_Renderer_Field_Error::class,
+			'help'      => Form_Renderer_Field_Help::class,
+			'input'     => Form_Renderer_Field_Input_MetaTags::class,
+			'label'     => Form_Renderer_Field_Label::class,
+			'row'       => Form_Renderer_Field_Row::class,
+		
+		],
+		
 	];
 	
 	
