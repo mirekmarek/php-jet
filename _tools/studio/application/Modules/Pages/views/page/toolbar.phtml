@@ -1,13 +1,16 @@
 <?php
 namespace JetStudioModule\Pages;
 
+use Jet\MVC;
+use Jet\MVC_Page_Interface;
 use Jet\Tr;
 use Jet\MVC_View;
 use Jet\UI;
+use Jet\UI_button;
 
 /**
  * @var MVC_View $this
- * @var Page $page
+ * @var MVC_Page_Interface $page
  */
 
 $page = $this->getRaw( 'page' );
@@ -17,17 +20,13 @@ $what = $this->getRaw( 'what' );
 echo $this->render( 'page/' . $what . '/edit/toolbar' );
 ?>
 
-<?= Tr::_( 'Page' ) ?>
-
-<span style="font-weight: bolder"><?= $page->getName() ?></span>
-
-
-<a href="#" onclick="copyPageIDtoClipboard();" class="entity-id">
-	ID: <?=UI::icon('clipboard')?>
-	<input id="page_id_to_cb" readonly value="<?= $page->getId() ?>"/>
-</a>
-
-
 <a href="<?=$page->getURL()?>" target="_blank"><?=UI::icon('eye')->setTitle(Tr::_('Show this page'))?> <?=Tr::_('Show this page')?></a>
 
+<?php
 
+if($page->getId()!=MVC::HOMEPAGE_ID):
+	echo UI::button_delete( Tr::_('Delete this page') )
+			->setOnClick("dialog.open('delete_page_confirmation');")
+			->setSize(UI_button::SIZE_EXTRA_SMALL)
+			->addCustomCssStyle("position: absolute;right: 20px");
+endif;

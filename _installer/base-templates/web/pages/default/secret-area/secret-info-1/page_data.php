@@ -12,7 +12,7 @@ return [
 	'contents'           => [
 		[
 			'output_position_order' => 1,
-			'output'                => <<<EOT
+			'static_output'                => <<<EOT
 <h2>&#128526;</h2>
 <img src="https://cdn.images.express.co.uk/img/dynamic/galleries/x701/146831.jpg"/>
 EOT

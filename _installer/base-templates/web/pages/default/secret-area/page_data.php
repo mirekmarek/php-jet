@@ -17,7 +17,7 @@ return [
 	'contents'           => [
 		[
 			'output_position_order' => 1,
-			'output'                => <<<EOT
+			'static_output'                => <<<EOT
 <h2>Secret area</h2>
 <p>Welcome to the secret area</p>
 EOT

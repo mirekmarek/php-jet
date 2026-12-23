@@ -8,7 +8,28 @@ $form->getField( 'name' )->input()->addJsAction( 'onkeyup', 'Pages.createPage.ge
 
 echo $form->start();
 echo $form->getCommonMessage();
+
+echo '<div class="form-fields-full">';
 echo $form->field( 'name' );
 echo $form->field( 'id' );
+
+$field = $form->field( 'relative_path_fragment' );
+
+$parent_URL = Main::getCurrentPage()->getURL();
+?>
+
+<?= $field->label() ?>
+<div style="justify-content:left;display: grid;grid-template-columns: auto 1fr;align-items: center">
+				<span class="input-group-prepend" style="font-weight: bolder">
+					<span class="input-group-text"><?= rtrim( $parent_URL, '/' ) ?>/</span>
+				</span>
+	<?=$field->container()->start()?>
+	<?= $field->input() ?>
+	<?= $field->error() ?>
+	<?=$field->container()->end()?>
+</div>
+<?php
+
+echo '</div>';
 
 echo $form->end();

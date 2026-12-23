@@ -8,22 +8,17 @@
 
 namespace Jet;
 
-/**
- *
- */
 trait MVC_Page_Trait_Handlers
 {
 
-	/**
-	 * @return bool
-	 */
 	public function resolve(): bool
 	{
+		if($this->getContentType()!=static::CONTENT_TYPE_SET_OF_CONTENT) {
+			return true;
+		}
+		
 		foreach( $this->getContent() as $content ) {
-			/**
-			 * @var MVC_Page_Content $content
-			 */
-			if( $content->getOutput() ) {
+			if($content->getContentType()!=MVC_Page_Content::TYPE_MODULE) {
 				continue;
 			}
 
@@ -55,9 +50,6 @@ trait MVC_Page_Trait_Handlers
 		return true;
 	}
 
-	/**
-	 *
-	 */
 	public function handleHttpHeaders(): void
 	{
 		Http_Headers::response(
@@ -66,36 +58,37 @@ trait MVC_Page_Trait_Handlers
 		);
 	}
 
-	/**
-	 * @return string
-	 */
 	public function render(): string
 	{
-		if( ($output = $this->getOutput()) ) {
-			if( is_callable( $output ) ) {
-				return $output( $this );
-			}
+		switch($this->getContentType()) {
+			case static::CONTENT_TYPE_STATIC:
+				return $this->getStaticOutput();
+			case static::CONTENT_TYPE_CALLBACK:
+				if( ($callback = $this->getOutputGeneratorCallback()) ) {
+					/** @var callable $callback */
+					/** @phpstan-ignore varTag.nativeType */
+					return $callback( $this );
+				}
+				return '';
 
-			return $output;
+			case static::CONTENT_TYPE_SET_OF_CONTENT:
+				$this->initializeLayout();
+				
+				Debug_Profiler::blockStart( 'Content dispatch' );
+				
+				foreach( $this->getContent() as $content ) {
+					$content->dispatch();
+				}
+				
+				$output = MVC_Layout::getCurrentLayout()->render();
+				
+				Debug_Profiler::blockEnd( 'Content dispatch' );
+				
+				return $output;
+
 		}
-
-		$this->initializeLayout();
-
-		Debug_Profiler::blockStart( 'Content dispatch' );
-
-		foreach( $this->getContent() as $content ) {
-			/**
-			 * @var MVC_Page_Content $content
-			 */
-			$content->dispatch();
-		}
-
-		$output = MVC_Layout::getCurrentLayout()->render();
-
-		Debug_Profiler::blockEnd( 'Content dispatch' );
-
-		return $output;
-
+		
+		return '';
 	}
 
 

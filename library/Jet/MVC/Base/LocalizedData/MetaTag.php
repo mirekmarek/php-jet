@@ -8,11 +8,6 @@
 
 namespace Jet;
 
-require_once 'MetaTag/Interface.php';
-
-/**
- *
- */
 class MVC_Base_LocalizedData_MetaTag extends BaseObject implements MVC_Base_LocalizedData_MetaTag_Interface
 {
 

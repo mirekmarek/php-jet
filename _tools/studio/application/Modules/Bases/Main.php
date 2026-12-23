@@ -7,26 +7,27 @@
  */
 namespace JetStudioModule\Bases;
 
-use Jet\Factory_MVC;
 use Jet\Http_Request;
 
+use Jet\MVC;
+use Jet\MVC_Base_Interface;
 use JetStudio\JetStudio;
 use JetStudio\JetStudio_Module;
 
 use JetStudio\JetStudio_Module_Manifest;
+use Throwable;
 
 /**
  *
  */
 class Main extends JetStudio_Module
 {
-	protected static MVCBase|bool|null $current_base = null;
+	protected static MVC_Base_Interface|false|null $current_base = null;
+	
 	
 	public function __construct( JetStudio_Module_Manifest $manifest )
 	{
 		$this->manifest = $manifest;
-		
-		Factory_MVC::setBaseClassName( MVCBase::class );
 	}
 	
 	public static function getActionUrl( string $action, array $custom_get_params = [], ?string $custom_base_id = null ) : string
@@ -35,8 +36,8 @@ class Main extends JetStudio_Module
 		$get_params = [];
 		
 		if($action!='create_new_base') {
-			if( Main::getCurrentBaseId() ) {
-				$get_params['base'] = Main::getCurrentBaseId();
+			if( static::getCurrentBaseId() ) {
+				$get_params['base'] = static::getCurrentBaseId();
 			}
 		}
 		
@@ -59,15 +60,18 @@ class Main extends JetStudio_Module
 		
 		return JetStudio::getModuleManifest('Bases')->getURL().'?'.http_build_query( $get_params );
 	}
-
 	
+	
+	/**
+	 * @return array<string,MVC_Base_Interface>
+	 */
 	public static function getBases(): array
 	{
-		$bases = MVCBase::_getBases();
+		$bases = MVC::getBases();
 		
 		uasort( $bases, function(
-			MVCBase $a,
-			MVCBase $b
+			MVC_Base_Interface $a,
+			MVC_Base_Interface $b
 		) {
 			return strcmp( $a->getName(), $b->getName() );
 		} );
@@ -75,21 +79,17 @@ class Main extends JetStudio_Module
 		return $bases;
 	}
 	
-	public static function getBase( string $id ): null|MVCBase
+	public static function getBase( string $id ): ?MVC_Base_Interface
 	{
-		return MVCBase::_get( $id );
+		return MVC::getBase( $id );
 	}
 	
-	public static function getCurrentBaseId(): string|bool
+	public static function getCurrentBaseId(): string|false
 	{
-		if( static::getCurrentBase() ) {
-			return static::getCurrentBase()->getId();
-		}
-		
-		return false;
+		return static::getCurrentBase()?->getId()??false;
 	}
 
-	public static function getCurrentBase(): bool|MVCBase
+	public static function getCurrentBase(): ?MVC_Base_Interface
 	{
 		if( static::$current_base === null ) {
 			$id = Http_Request::GET()->getString( 'base' );
@@ -98,20 +98,44 @@ class Main extends JetStudio_Module
 			
 			if(
 				$id &&
-				($base = static::getBase( $id ))
+				($base = MVC::getBase( $id ))
 			) {
 				static::$current_base = $base;
 			}
 		}
 		
-		return static::$current_base;
+		return static::$current_base?:null;
 	}
 	
-	public function handle() : void
+	
+	public static function baseExists( string $base_id ): bool
 	{
-		MVCBase::setTemplatesPath( $this->manifest->getBaseDir().'templates/' );
 		
-		parent::handle();
+		foreach( MVC::getBases() as $base ) {
+			if( $base->getId() == $base_id ) {
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	public static function saveBase() : bool
+	{
+		if(!static::getCurrentBase()) {
+			return false;
+		}
+		
+		$base = static::getCurrentBase();
+		$ok = true;
+		try {
+			$base->saveDataFile();
+		} catch( Throwable $e ) {
+			$ok = false;
+			JetStudio::handleError( $e );
+		}
+		
+		return $ok;
 	}
 	
 }

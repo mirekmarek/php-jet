@@ -45,7 +45,7 @@ return [
 			'parameters' => [
 				'text_id' => 'lorem',
 			],
-			'output' => [
+			'output_generator_callback' => [
 				JetApplication\PageStaticContent::class,
 				'get',
 			],

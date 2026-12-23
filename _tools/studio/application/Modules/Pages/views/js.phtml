@@ -11,7 +11,6 @@ namespace JetStudioModule\Pages;
 	}
 
 	const Pages = {
-
 		createPage: {
 			openDialog: function () {
 				dialog.open('dialog_create_new_page');
@@ -34,127 +33,6 @@ namespace JetStudioModule\Pages;
 					}
 				});
 			}
-		},
-		editPage: {
-			content: {
-				moduleSearch: {
-					reset: function() {
-						document.getElementById('create_page_content_module_search').value = '';
-
-						document.querySelectorAll('.create_page_content_module_row').forEach((row) => {
-							row.style.display = '';
-						});
-					},
-					search: function() {
-						let value = document.getElementById('create_page_content_module_search').value;
-
-						if (!value) {
-							Pages.editPage.content.moduleSearch.reset();
-							return;
-						}
-
-						value = value.toLowerCase();
-
-						document.querySelectorAll('.create_page_content_module_row').forEach((row) => {
-							const name = (row.dataset.name || '').toLowerCase();
-							const label = (row.dataset.label || '').toLowerCase();
-
-							if (
-								name.includes(value) ||
-								label.includes(value)
-							) {
-								row.style.display = '';
-							} else {
-								row.style.display = 'none';
-							}
-						});
-					}
-				},
-
-				moduleSelected: function (module_name, row) {
-					const controllers = document.getElementById('create_page_content_form__controller_name');
-					const controller_action = document.getElementById('create_page_content_form__controller_action');
-					const module_name_input = document.getElementById('create_page_content_form__module_name');
-					const controller_area = document.getElementById('create_page_content_module_controller');
-
-					document.querySelectorAll('.create_page_content_module_row').forEach((el) => {
-						el.classList.remove('table-info');
-					});
-					row.classList.add('table-info');
-
-					module_name_input.value = module_name;
-
-					controllers.innerHTML = '';
-					controller_action.innerHTML = '';
-
-					controller_area.style.visibility = 'hidden';
-
-					controllers.classList.remove('is-invalid');
-					controller_action.classList.remove('is-invalid');
-
-					AJAX.do('<?=Main::getActionUrl( 'get_module_controllers' )?>&module=' + encodeURIComponent(module_name), {
-						dataType: 'json',
-						success: (result) => {
-							Object.keys(result.controllers).forEach((name) => {
-								controllers.appendChild(new Option(name, name));
-							});
-
-							controllers.value = result.default_controller;
-
-							Object.keys(result.actions).forEach((name) => {
-								controller_action.appendChild(new Option(name, name));
-							});
-
-							controller_area.style.visibility = 'visible';
-						}
-					});
-				},
-				controllerSelected: function (controller) {
-					const module_name = document.getElementById('create_page_content_form__module_name');
-					const controller_action = document.getElementById('create_page_content_form__controller_action');
-
-					controller_action.innerHTML = '';
-
-					AJAX.do('<?=Main::getActionUrl( 'get_module_controller_actions' )?>&module=' + encodeURIComponent(module_name.value) + '&controller=' + encodeURIComponent(controller), {
-						dataType: 'json',
-						success: (result) => {
-							Object.keys(result.actions).forEach((name) => {
-								controller_action.appendChild(new Option(name, name));
-							});
-						}
-					});
-				},
-
-				addContent: function () {
-					dialog.open('dialog_create_new_page_content');
-				},
-
-				createSend: function () {
-					JetAjaxForm.submit(
-						'create_page_content_form',
-						{
-							onSuccess: function (form, response_data) {
-							}
-						}
-					);
-				},
-
-				deleteContent: function (index) {
-					document.getElementById('delete_content_form__index').value = index;
-					dialog.open('delete_content');
-				},
-
-				deleteContentSend: function () {
-					document.getElementById('delete_content_form').submit();
-				}
-			}
-		},
-
-		deletePage: {
-			openDialog: function () {
-				dialog.open('delete_page');
-			}
 		}
-
 	};
 </script>

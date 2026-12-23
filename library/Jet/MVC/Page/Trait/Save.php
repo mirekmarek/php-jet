@@ -8,9 +8,6 @@
 
 namespace Jet;
 
-/**
- *
- */
 trait MVC_Page_Trait_Save
 {
 
@@ -45,27 +42,32 @@ trait MVC_Page_Trait_Save
 		foreach( $this->meta_tags as $meta_tag ) {
 			$data['meta_tags'][] = $meta_tag->toArray();
 		}
-
-		if(
-			!$this->getOutput()
-		) {
-			unset( $data['output'] );
-
-			$data['contents'] = [];
-			foreach( $this->content as $content ) {
-				$data['contents'][] = $content->toArray();
-			}
-		} else {
-			unset( $data['layout_script_name'] );
+		
+		
+		switch($this->getContentType()) {
+			case static::CONTENT_TYPE_CALLBACK:
+				unset( $data['contents'] );
+				unset( $data['static_output'] );
+				break;
+			case static::CONTENT_TYPE_STATIC:
+				unset( $data['contents'] );
+				unset( $data['output_generator_callback'] );
+				break;
+			case static::CONTENT_TYPE_SET_OF_CONTENT:
+				unset( $data['static_output'] );
+				unset( $data['output_generator_callback'] );
+				
+				$data['contents'] = [];
+				foreach( $this->content as $content ) {
+					$data['contents'][] = $content->toArray();
+				}
+				
+				break;
 		}
-
 
 		return $data;
 	}
-
-	/**
-	 *
-	 */
+	
 	public function saveDataFile(): void
 	{
 		if(!$this->getDataFilePath()) {

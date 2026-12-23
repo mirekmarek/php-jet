@@ -12,10 +12,10 @@ $bases = MVC::getBases();
 ?>
 
 
-<div style="padding-top: 10px;">
+<div style="padding: 20px;">
 	<?php foreach( $bases as $base ): ?>
 		<h5><?= $base->getName() ?></h5>
-		<table class="table table-striped">
+		<table class="table table-striped" style="margin-bottom: 20px">
 			<?php foreach( $base->getLocales() as $locale ):
 				$link = Main::getActionUrl( '', [], MVC::HOMEPAGE_ID, $locale, $base->getId() );
 				?>

@@ -19,8 +19,20 @@ class Form_Field_Callable extends Form_Field
 	
 	protected string $class_context = '';
 	
+	#[Form_Definition_FieldOption(
+		type: Form_Definition_FieldOption::TYPE_STRING,
+		label: 'Method arguments description',
+		getter: 'getMethodArguments',
+		setter: 'setMethodArguments',
+	)]
 	protected string $method_arguments = '';
 	
+	#[Form_Definition_FieldOption(
+		type: Form_Definition_FieldOption::TYPE_STRING,
+		label: 'Method return type description',
+		getter: 'getMethodReturnType',
+		setter: 'setMethodReturnType',
+	)]
 	protected string $method_return_type = 'void';
 	
 	

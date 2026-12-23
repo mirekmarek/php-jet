@@ -9,34 +9,37 @@
 namespace JetStudioModule\Pages;
 
 use Jet\Data_Tree;
-use Jet\Factory_MVC;
 use Jet\Http_Request;
 use Jet\Locale;
 use Jet\MVC;
 use Jet\MVC_Base_Interface;
+use Jet\MVC_Cache;
+use Jet\MVC_Page_Content;
+use Jet\MVC_Page_Content_Interface;
 use Jet\MVC_Page_Interface;
 use Jet\SysConf_Jet_MVC;
+use Jet\Tr;
+use Jet\UI;
+use Jet\UI_icon;
 use JetStudio\JetStudio;
 use JetStudio\JetStudio_Module;
 use JetStudio\JetStudio_Module_Manifest;
 use JetStudio\JetStudio_Module_Service_Pages;
+use Throwable;
 
 class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 {
 	protected static bool $plugin_mode = false;
 	protected string $plugin_output = '';
+	
 	protected static MVC_Base_Interface|bool|null $current_base = null;
 	protected static Locale|bool|null $current_locale = null;
-	protected static Page|bool|null $current_page = null;
+	protected static MVC_Page_Interface|bool|null $current_page = null;
 	
 	public function __construct( JetStudio_Module_Manifest $manifest )
 	{
 		$this->manifest = $manifest;
 		
-		SysConf_Jet_MVC::setUseNonActiveModulePages( true );
-		
-		Factory_MVC::setPageClassName( Page::class );
-		Factory_MVC::setPageContentClassName( Page_Content::class );
 		SysConf_Jet_MVC::setUseNonActiveModulePages( true );
 	}
 	
@@ -82,8 +85,6 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 		}
 		if( static::getCurrentPageId() ) {
 			$get_params['page'] = (string)static::getCurrentPageId();
-			
-			$get_params['what'] = static::whatToEdit();
 		}
 		
 		if( $custom_base_id !== null ) {
@@ -125,7 +126,7 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 	}
 	
 	
-	public static function getPage( string $page_id, Locale|null $locale = null, string $base_id = '' ): null|Page
+	public static function getPage( string $page_id, Locale|null $locale = null, string $base_id = '' ): null|MVC_Page_Interface
 	{
 		if( !$base_id ) {
 			$base_id = static::getCurrentBaseId();
@@ -135,7 +136,7 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 			$locale = static::getCurrentLocale();
 		}
 		
-		return Page::_get( $page_id, $locale, $base_id );
+		return MVC::getPage( $page_id, $locale, $base_id );
 	}
 	
 	public static function getCurrentBaseId(): string|bool
@@ -194,7 +195,7 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 		return false;
 	}
 	
-	public static function getCurrentPage(): bool|Page
+	public static function getCurrentPage(): bool|MVC_Page_Interface
 	{
 		if( static::$current_page === null ) {
 			$base_id = static::getCurrentBaseId();
@@ -236,7 +237,7 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 		$tree_data = [];
 		
 		
-		$appendNode = function( Page $page ) use ( &$tree_data, &$appendNode ) {
+		$appendNode = function( MVC_Page_Interface $page ) use ( &$tree_data, &$appendNode ) {
 			$parent = $page->getParent();
 			if( $parent ) {
 				$tree_data[] = [
@@ -250,14 +251,14 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 			
 			foreach( $page->getChildren() as $ch ) {
 				/**
-				 * @var Page $ch
+				 * @var MVC_Page_Interface $ch
 				 */
 				$appendNode( $ch );
 			}
 		};
 		
 		/**
-		 * @var Page $homepage
+		 * @var MVC_Page_Interface $homepage
 		 */
 		
 		$homepage = static::getCurrentBase()->getHomepage( static::getCurrentLocale() );
@@ -291,16 +292,82 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Pages
 		return false;
 	}
 	
-	public static function whatToEdit(): string
+	
+	public static function savePage() : bool
 	{
-		if( !static::getCurrentPageId() ) {
-			return '';
+		if(!static::getCurrentPage()) {
+			return false;
 		}
-		return Http_Request::GET()->getString( 'what', 'main', [
-			'main',
-			'content',
-			'static_content',
-			'callback'
-		] );
+		
+		$page = static::getCurrentPage();
+		$ok = true;
+		try {
+			$page->saveDataFile();
+			MVC_Cache::reset();
+		} catch( Throwable $e ) {
+			$ok = false;
+			JetStudio::handleError( $e );
+		}
+		
+		return $ok;
+	}
+	
+	public static function getContentTitle( MVC_Page_Content_Interface|string $content ) : string
+	{
+		
+		$titles = [
+			MVC_Page_Content::TYPE_MODULE => 'Module',
+			MVC_Page_Content::TYPE_STATIC => 'Static content',
+			MVC_Page_Content::TYPE_CALLBACK => 'Callback',
+			MVC_Page_Content::TYPE_CLASS => 'Controller class',
+		];
+		
+		$type = is_string($content) ? $content : $content->getContentType();
+		
+		return Tr::_($titles[$type]);
+	}
+	
+	public static function getContentIcon( MVC_Page_Content_Interface|string $content ) : UI_icon
+	{
+		
+		$icons = [
+			MVC_Page_Content::TYPE_MODULE => 'boxes-stacked',
+			MVC_Page_Content::TYPE_STATIC => 'file-code',
+			MVC_Page_Content::TYPE_CALLBACK => 'gear',
+			MVC_Page_Content::TYPE_CLASS => 'gears',
+		];
+		
+		$type = is_string($content) ? $content : $content->getContentType();
+		
+		return UI::icon( $icons[$type] )->setTitle( static::getContentTitle( $type ) );
+	}
+	
+	public static function getContentDescription( MVC_Page_Content_Interface $content ) : string
+	{
+		switch($content->getContentType()) {
+			case MVC_Page_Content::TYPE_MODULE:
+				$content_description = '';
+				
+				$content_description .= $content->getModuleName(). ' :: ';
+				$content_description .= $content->getControllerName(). ' :: ';
+				$content_description .= $content->getControllerAction();
+				
+				return Tr::_('Module %content_description%', ['content_description'=>$content_description]);
+				
+			case MVC_Page_Content::TYPE_STATIC:
+				return Tr::_('Static content');
+				
+			case MVC_Page_Content::TYPE_CALLBACK:
+				$content_description = $content->getOutputGeneratorCallback();
+				$content_description = ($content_description[0]??'').'::'.($content_description[1]??'');
+				
+				return Tr::_('Callback %callback%', ['callback'=>$content_description]);
+				
+			case MVC_Page_Content::TYPE_CLASS:
+				return Tr::_('Controller class %class%', ['class'=>$content->getControllerClass()]);
+			
+		}
+		
+		return '';
 	}
 }

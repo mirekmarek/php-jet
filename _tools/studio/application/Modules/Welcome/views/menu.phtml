@@ -1,0 +1,51 @@
+<?php
+namespace JetStudio;
+
+use Jet\Tr;use Jet\UI;
+use Jet\UI_icon;
+
+$groups = [
+	JetStudio_Module::GROUP_ENTITIES   => Tr::_('Entities'),
+	JetStudio_Module::GROUP_MODULES    => Tr::_('Modules'),
+	JetStudio_Module::GROUP_MVC        => Tr::_('MVC'),
+	JetStudio_Module::GROUP_OTHER      => Tr::_('Other'),
+	JetStudio_Module::GROUP_DEPLOYMENT => Tr::_('Deployment'),
+];
+
+$layout = [];
+
+foreach($groups as $group=>$group_title):
+	$layout[$group] = [];
+	foreach( JetStudio::getModuleManifests() as $m ):
+		if(
+			!$m->getUrlPathPart() ||
+			$m->getGorup()!=$group
+		):
+			continue;
+		endif;
+		
+		$layout[$group][] = $m;
+	endforeach;
+endforeach; ?>
+
+
+<div style="display: flex;flex-wrap: balance">
+	<?php foreach($groups as $group=>$group_title):
+		
+		$modules = $layout[$group];
+		?>
+		<div class="card shadow" style="padding: 10px;margin: 20px;">
+			<h3><?=$group_title?></h3>
+			<div style="display: grid;justify-content: center;grid-template-columns: repeat(<?=count($modules)?>, 200px);gap: 20px;">
+				<?php foreach( $modules as $m ):
+					?>
+					<div class="card" style="padding: 10px;text-align: center;">
+						<div style="margin: 10px;"><a href="<?=$m->getURL()?>" style="color: black"><?= UI::icon( $m->getIcon() )->setSize( UI_icon::SIZE_EXTRA_LARGE ) ?></a></div>
+						<a href="<?=$m->getURL()?>"><?=str_replace('-', '<br>', $m->getLabelTranslated())  ?></a>
+					</div>
+				<?php
+				endforeach; ?>
+			</div>	</div>
+	<?php endforeach; ?>
+
+</div>

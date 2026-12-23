@@ -13,7 +13,7 @@ return [
 	'http_headers'     => [
 		'testHeader1' => 'test value 1'
 	],
-	'output'           => '<html>
+	'static_output'           => '<html>
 <head>
 	<link rel="icon" href="/images/favicon.png" type="image/png">
 </head>

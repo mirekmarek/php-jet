@@ -12,8 +12,6 @@ use Jet\MVC_Controller_Default;
 
 abstract class Admin_ControlCentre_Module_Controller extends MVC_Controller_Default
 {
-	protected string $output = '';
-	
 	public function getSpecificationId() : ?string
 	{
 		return $this->getContent()->getParameter('specification_id');
@@ -21,9 +19,7 @@ abstract class Admin_ControlCentre_Module_Controller extends MVC_Controller_Defa
 	
 	protected function output( string $view_script ): void
 	{
-		$this->output .= $this->view->render( $view_script );
-		
-		$this->content->setOutput( $this->output );
+		echo $this->view->render( $view_script );
 	}
 	
 }

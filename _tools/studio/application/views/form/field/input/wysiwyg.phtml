@@ -18,4 +18,4 @@ if( $field->getLastErrorCode() ) {
 	$r->addCustomCssClass( 'is-invalid' );
 }
 ?>
-<textarea <?=$r->renderTagAttributes()?>><?= $field->getValueRaw() ?></textarea>
+<textarea rows="30" <?=$r->renderTagAttributes()?>><?= $field->getValueRaw() ?></textarea>

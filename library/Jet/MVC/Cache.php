@@ -8,11 +8,6 @@
 
 namespace Jet;
 
-require_once 'Cache/Backend.php';
-
-/**
- *
- */
 class MVC_Cache
 {
 	/**

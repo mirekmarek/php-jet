@@ -1,0 +1,55 @@
+<?php
+namespace JetStudioModule\Pages;
+
+use Jet\Form;
+use Jet\Http_Request;
+use Jet\MVC_Page_Content;
+use Jet\MVC_Page_Content_Interface;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+
+/**
+ * @var MVC_View $this
+ * @var Form $form;
+ * @var ?int $edit_content_index
+ * @var ?MVC_Page_Content_Interface $edit_content
+ */
+
+$page = Main::getCurrentPage();
+
+$edit_content_index = $this->getRaw('edit_content_index' );
+$edit_content = $this->getRaw('edit_content' );
+$form = $this->getRaw('form' );
+
+$types = [
+	MVC_Page_Content::TYPE_MODULE,
+	MVC_Page_Content::TYPE_STATIC,
+	MVC_Page_Content::TYPE_CALLBACK,
+	MVC_Page_Content::TYPE_CLASS
+];
+?>
+	
+	<div class="dropdown" style="display: inline-block">
+		<button class="btn btn-success dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="<?=Tr::_('Add content')?>">
+			<?=UI::icon('plus');?> <?=Tr::_('Add content')?>
+		</button>
+		<div class="dropdown-menu">
+			<?php foreach($types as $type): ?>
+			<div class="dropdown-item" style="display: grid;grid-template-columns: 25px 1fr; align-items: center;gap:5px;">
+				<a href="<?=Http_Request::currentURI(set_GET_params: ['add_content'=>$type])?>">
+					<?=Main::getContentIcon( $type )?>
+				</a>
+				<a href="<?=Http_Request::currentURI(set_GET_params: ['add_content'=>$type])?>">
+					<?=Main::getContentTitle( $type )?>
+				</a>
+			</div>
+			<?php endforeach; ?>
+		</div>
+	</div>
+
+<?php
+if($form):
+	echo UI::button_save('', form: $form);
+	echo UI::button_delete( Tr::_('Delete this content') )->setOnClick("dialog.open('delete_content_confirmation');");
+endif;

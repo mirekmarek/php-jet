@@ -8,11 +8,6 @@
 
 namespace Jet;
 
-require_once 'MetaTag/Interface.php';
-
-/**
- *
- */
 class MVC_Page_MetaTag extends BaseObject implements MVC_Page_MetaTag_Interface
 {
 

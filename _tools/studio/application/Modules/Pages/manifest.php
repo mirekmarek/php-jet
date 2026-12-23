@@ -1,5 +1,8 @@
 <?php
+use JetStudio\JetStudio_Module;
+
 return [
+	'group' => JetStudio_Module::GROUP_MVC,
 	'vendor' => 'Miroslav Marek <mirek.marek@web-jet.cz>',
 	'version' => '',
 	'label' => 'MVC Pages',

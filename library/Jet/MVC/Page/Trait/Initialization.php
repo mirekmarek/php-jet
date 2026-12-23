@@ -271,7 +271,7 @@ trait MVC_Page_Trait_Initialization
 	public static function _createByData( MVC_Base_Interface $base, Locale $locale, array $data ): static
 	{
 		/**
-		 * @var MVC_Page $page
+		 * @var static $page
 		 */
 		$page = Factory_MVC::getPageInstance();
 
@@ -323,6 +323,7 @@ trait MVC_Page_Trait_Initialization
 				$data['relative_path'] = $parent_path . '/' . $data['relative_path_fragment'];
 			}
 		}
+		
 
 
 		foreach( $data as $key => $var ) {

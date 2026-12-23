@@ -8,48 +8,18 @@
 
 namespace Jet;
 
-/**
- *
- */
 class Application_Module_Manifest extends BaseObject
 {
-	/**
-	 *
-	 * @var string
-	 */
 	protected string $_name = '';
-
-	/**
-	 * @var string
-	 */
 	protected string $vendor = '';
-
-	/**
-	 * @var string
-	 */
 	protected string $version = '';
-
-
-	/**
-	 *
-	 * @var string
-	 */
 	protected string $label = '';
-
-	/**
-	 *
-	 * @var string
-	 */
 	protected string $description = '';
 
 	/**
 	 * @var array<string,string>
 	 */
 	protected array $ACL_actions = [];
-
-	/**
-	 * @var bool
-	 */
 	protected bool $is_mandatory = false;
 
 	/**
@@ -130,11 +100,6 @@ class Application_Module_Manifest extends BaseObject
 		}
 	}
 
-
-	/**
-	 *
-	 * @return string
-	 */
 	public function getModuleDir(): string
 	{
 		return Application_Modules::getModuleDir( $this->_name );
@@ -150,50 +115,31 @@ class Application_Module_Manifest extends BaseObject
 		return $this->getModuleDir() . SysConf_Jet_Modules::getInstallDirectory() . '/'.SysConf_Jet_Modules::getInstallDictionariesDirectory().'/';
 	}
 	
-	
-	/**
-	 * @return string
-	 */
 	public function getName(): string
 	{
 		return $this->_name;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getNamespace(): string
 	{
 		return SysConf_Jet_Modules::getModuleRootNamespace() . '\\' . str_replace( '.', '\\', $this->_name ) . '\\';
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getVendor(): string
 	{
 		return $this->vendor;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getVersion(): string
 	{
 		return $this->version;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getLabel(): string
 	{
 		return $this->label;
 	}
-
-	/**
-	 * @return string
-	 */
+	
 	public function getDescription(): string
 	{
 		return $this->description;
@@ -220,19 +166,11 @@ class Application_Module_Manifest extends BaseObject
 		return $res;
 	}
 
-	/**
-	 * @param string $action
-	 *
-	 * @return bool
-	 */
 	public function hasACLAction( string $action ): bool
 	{
 		return array_key_exists( $action, $this->ACL_actions );
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function isCompatible(): bool
 	{
 		if( !static::$compatibility_checker ) {
@@ -243,26 +181,17 @@ class Application_Module_Manifest extends BaseObject
 
 		return $checker( $this );
 	}
-
-	/**
-	 * @return bool
-	 */
+	
 	public function isMandatory(): bool
 	{
 		return $this->is_mandatory;
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function isInstalled(): bool
 	{
 		return Application_Modules::moduleIsInstalled( $this->_name );
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function isActivated(): bool
 	{
 		return Application_Modules::moduleIsActivated( $this->_name );
@@ -299,5 +228,4 @@ class Application_Module_Manifest extends BaseObject
 	{
 		Application_Modules::saveManifest( $this );
 	}
-	
 }

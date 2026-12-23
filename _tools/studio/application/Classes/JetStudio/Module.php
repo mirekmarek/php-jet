@@ -14,6 +14,12 @@ use Jet\Translator;
 
 abstract class JetStudio_Module extends BaseObject {
 
+	public const GROUP_MVC = 'MVC';
+	public const GROUP_ENTITIES = 'Entities';
+	public const GROUP_MODULES = 'Modules';
+	public const GROUP_DEPLOYMENT = 'Deployment';
+	public const GROUP_OTHER = 'Other';
+	
 	protected JetStudio_Module_Manifest $manifest;
 	protected ?MVC_View $view = null;
 	protected ?JetStudio_Module_Config $config = null;

@@ -1,7 +1,6 @@
 <?php
 namespace JetStudioModule\Pages;
 
-use Jet\Http_Request;
 use Jet\MVC_View;
 use Jet\Tr;
 use Jet\UI;
@@ -11,33 +10,33 @@ use JetStudio\JetStudio_UI;
  * @var MVC_View $this
  */
 
-$what = $this->getRaw( 'what' );
 
-$tabs = UI::tabs(
-	[
-		'main'           => Tr::_( 'Main settings' ),
-		'content'        => Tr::_( 'Content' ),
-		'static_content' => Tr::_( 'Static content' ),
-		'callback'       => Tr::_( 'Callback' )
-	],
-	function( $tab_id ) {
-		return Http_Request::currentURI( ['what' => $tab_id], ['action'] );
-	},
-	$what
-);
-
+$what = $this->getString('what');
 ?>
 <div style="padding: 5px;">
 	<?= JetStudio_UI::messages(); ?>
 </div>
 
-<div class="container-fluid main-col">
+<div class="main-col">
 
-	<?= $tabs ?>
+	<?= $this->getRaw('tabs') ?>
 
 	<div style="padding: 10px;">
 		<?= $this->render( 'page/' . $what . '/edit/form' ); ?>
 	</div>
 </div>
+
+<?php
+$delete_page_confirmation = UI::dialogNative('delete_page_confirmation', '');
+
+echo $delete_page_confirmation->start();
+echo Tr::_('Do you really want to delete this page?');
+echo $delete_page_confirmation->footer();
+
+echo UI::button_delete( Tr::_('Delete this page') )->setUrl(Main::getActionUrl('page_delete'));
+
+echo $delete_page_confirmation->end();
+
+?>
 
 

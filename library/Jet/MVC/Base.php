@@ -8,17 +8,13 @@
 
 namespace Jet;
 
-require_once 'Base/Interface.php';
-require_once 'Base/LocalizedData.php';
 
-/**
- *
- */
-class MVC_Base extends BaseObject implements MVC_Base_Interface
+class MVC_Base extends BaseObject implements MVC_Base_Interface, Form_Definition_Interface
 {
+	use Form_Definition_Trait;
 
 	/**
-	 * @var static[]
+	 * @var array<string,static>
 	 */
 	protected static array $bases = [];
 
@@ -27,70 +23,75 @@ class MVC_Base extends BaseObject implements MVC_Base_Interface
 	 */
 	protected static array|null $maps = null;
 
-	/**
-	 *
-	 *
-	 * @var string
-	 */
+	
 	protected string $id = '';
-	/**
-	 *
-	 * @var string
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Name:',
+		is_required: true,
+		error_messages: [
+			Form_Field::ERROR_CODE_EMPTY => 'Please enter base name'
+		]
+	)]
 	protected string $name = '';
 	
-	/**
-	 * @var bool
-	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'Redirect to the default URL'
+	)]
 	protected bool $redirect_to_default_URL = true;
-
-	/**
-	 * @var string|null
-	 */
-	protected string|null $base_path = null;
-
-	/**
-	 * @var string|null
-	 */
-	protected string|null $layouts_path = null;
-
-	/**
-	 * @var string|null
-	 */
-	protected string|null $views_path = null;
-
-	/**
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'is secret'
+	)]
 	protected bool $is_secret = false;
-
-	/**
-	 *
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'is default'
+	)]
 	protected bool $is_default = false;
-	/**
-	 *
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'is active'
+	)]
 	protected bool $is_active = false;
-
-	/**
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'SSL required'
+	)]
 	protected bool $SSL_required = false;
-
-	/**
-	 *
-	 * @var MVC_Base_LocalizedData_Interface[]
-	 */
-	protected array $localized_data = [];
-
+	
 	/**
 	 * @var callable|null
 	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_CALLABLE,
+		label: 'Initializer:',
+		is_required: true,
+		method_arguments: 'Jet\MVC_Router $router',
+		error_messages: [
+			Form_Field::ERROR_CODE_EMPTY => 'Please enter initializer',
+			Form_Field_Callable::ERROR_CODE_NOT_CALLABLE => 'Initializer is not callable'
+		]
+	)]
 	protected $initializer;
-
+	
+	
+	/**
+	 * @var array<string,MVC_Base_LocalizedData_Interface>
+	 */
+	#[Form_Definition(is_sub_forms: true)]
+	protected array $localized_data = [];
+	
+	protected ?string $base_path = null;
+	protected ?string $layouts_path = null;
+	protected ?string $views_path = null;
+	
 	/**
 	 * @return array<string,array<string,array<string>|string>>
 	 */
@@ -206,17 +207,13 @@ class MVC_Base extends BaseObject implements MVC_Base_Interface
 	 */
 	public static function _createByData( array $data ): static
 	{
-
-		/**
-		 * @var MVC_Base $base
-		 */
-		$base = Factory_MVC::getBaseInstance();
+		/** @phpstan-ignore new.static */
+		$base = new static();
 		$base->id = $data['id'];
 		unset( $data['id'] );
 		
 		$base->setData( $data );
 		
-		/** @phpstan-ignore return.type */
 		return $base;
 	}
 
@@ -793,4 +790,151 @@ class MVC_Base extends BaseObject implements MVC_Base_Interface
 			$ld->setLocale( $locale );
 		}
 	}
+	
+	protected ?Form $__edit_form = null;
+	
+	public function getEditForm(): Form
+	{
+		if( !$this->__edit_form ) {
+			foreach( $this->getLocales() as $locale ) {
+				/** @var Locale $locale */
+				$ld = $this->getLocalizedData( $locale );
+				$URLs = $ld->getURLs();
+				$URLs[] = '';
+				$URLs[] = '';
+				$URLs[] = '';
+				$ld->setURLs( $URLs );
+			}
+			
+			$this->__edit_form = $this->createForm('base_edit_form');
+			
+			
+			foreach( $this->getLocales() as $locale ) {
+				/** @var Locale $locale */
+				$ld = $this->getLocalizedData( $locale );
+				
+				
+				
+				if( $this->getSSLRequired() ) {
+					$ld_SSL_required_field = $this->__edit_form->field('/localized_data/'.$locale.'/SSL_required');
+					$ld_SSL_required_field->setIsReadonly( true );
+					$ld_SSL_required_field->setDefaultValue( true );
+				}
+				
+			}
+		}
+		
+		return $this->__edit_form;
+	}
+	
+	public function catchEditForm(): bool
+	{
+		$form = $this->getEditForm();
+		
+		if(
+			$form->catch()
+		) {
+			$error = false;
+			
+			foreach( $this->getLocales() as $locale ) {
+				/** @var Locale $locale */
+				$locale_str = $locale->toString();
+				
+				if( !count( $this->getLocalizedData($locale)->getURLs() ) ) {
+					$field = $form->field( '/localized_data/' . $locale_str . '/URLs/0/URL' );
+					$field->setError( Form_Field::ERROR_CODE_EMPTY );
+					
+					$error = true;
+				}
+			}
+			
+			if( $error ) {
+				return false;
+			}
+			
+			return true;
+		}
+		
+		return false;
+		
+	}
+	
+	
+	public function create( string $template_dir_path='' ): void
+	{
+		
+		
+		$dir = $this->getBasePath();
+		
+		if( !IO_Dir::exists( $dir ) ) {
+			IO_Dir::create( $dir, false );
+		}
+		
+		if($template_dir_path) {
+			$template_layouts_dir = $template_dir_path.SysConf_Jet_MVC::getBaseLayoutsDir().'/';
+			
+			if(IO_Dir::exists($template_layouts_dir)) {
+				IO_Dir::copy( $template_layouts_dir, $this->getLayoutsPath() );
+			}
+			
+			$template_views_dir = $template_dir_path.SysConf_Jet_MVC::getBaseViewsDir().'/';
+			if(IO_Dir::exists($template_views_dir)) {
+				IO_Dir::copy( $template_views_dir, $this->getViewsPath() );
+			}
+			
+		}
+		
+		$template_pages_dir = $template_dir_path.SysConf_Jet_MVC::getBasePagesDir().'/';
+		
+		$template_dir_localized = '';
+		
+		foreach( $this->getLocales() as $locale ) {
+			/** @var Locale $locale */
+			
+			if($template_dir_path) {
+				$template_dir_pages_path = $template_dir_path.SysConf_Jet_MVC::getBasePagesDir().'/';
+				
+				$template_dir_localized = $template_dir_pages_path.$locale->toString().'/';
+				if(!IO_Dir::exists($template_dir_localized)) {
+					$template_dir_localized = $template_dir_pages_path . 'default/';
+					if(!IO_Dir::exists($template_dir_localized)) {
+						$template_dir_localized = '';
+					}
+				}
+			}
+			
+			$this->createLocale( $locale, $template_dir_localized );
+		}
+		
+	}
+	
+	
+	public function createLocale( Locale $locale, string $template_dir_path='' ): void
+	{
+		
+		
+		$pages_dir = $this->getPagesDataPath( $locale );
+		if( !IO_Dir::exists( $pages_dir ) ) {
+			IO_Dir::create( $pages_dir );
+		}
+		
+		
+		if($template_dir_path) {
+			IO_Dir::copy( $template_dir_path, $pages_dir );
+		} else {
+			$page = Factory_MVC::getPageInstance();
+			$page->setBaseId( $this->getId() );
+			$page->setLocale( $locale );
+			$page->setId( MVC::HOMEPAGE_ID );
+			$page->setName( 'Homepage' );
+			$page->setTitle( 'Homepage' );
+			
+			$page->setLayoutScriptName( 'default' );
+			
+			$page->setDataFilePath( $this->getPagesDataPath( $locale ) . SysConf_Jet_MVC::getPageDataFileName() );
+			
+			$page->saveDataFile();
+		}
+	}
+
 }

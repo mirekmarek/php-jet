@@ -8,15 +8,15 @@
 
 namespace Jet;
 
-/**
- *
- */
 trait MVC_Page_Trait_HttpHeaders
 {
 	/**
-	 *
 	 * @var array<string,string>
 	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_ARRAY,
+		label: 'HTTP Headers:'
+	)]
 	protected array $http_headers = [];
 
 	/**

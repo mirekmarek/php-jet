@@ -14,31 +14,23 @@ namespace Jet;
 trait MVC_Page_Trait_Tree
 {
 
-	/**
-	 * @var string|null
-	 */
-	protected string|null $parent_id = null;
-
-	/**
-	 * @var ?MVC_Page_Interface
-	 */
+	protected ?string $parent_id = null;
 	protected ?MVC_Page_Interface $__parent = null;
-
-
+	
 	/**
 	 * @var array<string>
 	 */
 	protected array $children = [];
 
 	/**
-	 * @var MVC_Page[]|null
+	 * @var array<string,MVC_Page_Interface>|null
 	 */
 	protected array|null $__children = null;
-
-	/**
-	 *
-	 * @var int
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INT,
+		label: 'Page order:'
+	)]
 	protected int $order = 0;
 
 	public function setParentId( string $page_id ) : void
@@ -46,10 +38,6 @@ trait MVC_Page_Trait_Tree
 		$this->parent_id = $page_id;
 	}
 
-	/**
-	 *
-	 * @return static|null
-	 */
 	public function getParent(): static|null
 	{
 		if( !$this->parent_id ) {
@@ -81,7 +69,7 @@ trait MVC_Page_Trait_Tree
 	}
 
 	/**
-	 * @return MVC_Page_Interface[]
+	 * @return array<string,MVC_Page_Interface>
 	 */
 	public function getChildren(): array
 	{
@@ -131,19 +119,11 @@ trait MVC_Page_Trait_Tree
 		return $this->children;
 	}
 
-
-	/**
-	 * @return int
-	 */
 	public function getOrder(): int
 	{
 		return $this->order;
 	}
 
-	/**
-	 * @param int $order
-	 *
-	 */
 	public function setOrder( int $order ): void
 	{
 		$this->order = $order;

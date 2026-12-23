@@ -9,101 +9,78 @@
 namespace JetStudioModule\Pages;
 
 use Jet\AJAX;
+use Jet\Factory_MVC;
 use Jet\Http_Headers;
 use Jet\Http_Request;
+use Jet\MVC_Cache;
+use Jet\MVC_Layout;
+use Jet\MVC_Page;
+use Jet\MVC_Page_Content;
+use Jet\MVC_Page_Content_Interface;
 use Jet\Tr;
+use Jet\UI;
 use Jet\UI_messages;
 use JetStudio\JetStudio;
 use JetStudio\JetStudio_Module_Controller;
+use Throwable;
 
 class Controller extends JetStudio_Module_Controller {
 	
 	protected function resolve() : string
 	{
-		
-		$action = Http_Request::GET()->getString('pages_action', 'default');
-		return match ($action) {
-			'content_delete',
-			'add',
-			'content_add',
-			'edit',
-			'generate_id',
-			'get_module_controller_actions',
-			'get_module_controllers',
-			=> $action,
-			default => 'default'
-		} ;
-		
-	}
-	
-	public function default_Action() : void
-	{
-		$this->output('main');
-	}
-	
-	public function content_delete_Action() : void
-	{
-		$current = Main::getCurrentPage();
-		
-		if(
-			$current &&
-			$current->catchDeleteContentForm()
-		) {
+		if( !Main::getCurrentPage() ):
 			
-			if( $current->save() ) {
-				UI_messages::info( Tr::_( 'Content has been deleted' ) );
-				
-				Http_Headers::reload( [], ['pages_action'] );
-			}
-		}
-	}
-	
-	public function content_add_Action() : void
-	{
-		$page = Main::getCurrentPage();
+			return Http_Request::GET()->getString(
+				'pages_action',
+				default_value: 'dashboard',
+				valid_values: [
+					'dashboard',
+					'generate_id',
+				]
+			);
+		endif;
 		
-
-		
-		$this->view->setVar( 'page', $page );
-		
-		$ok = false;
-		$data = [];
-		$snippets = [];
-		
-		if(
-			$page &&
-			($new_content = $page->catchContentCreateForm())
-		) {
-			$page->addContent( $new_content );
-			$form = $page->getContentCreateForm();
-			
-			if( $page->save() ) {
-				$ok = true;
-				
-				$form->setCommonMessage(
-					UI_messages::createSuccess(
-						Tr::_( 'New content has been created' )
-					)
-				);
-				
-				$snippets['content_list_area'] = $this->view->render( 'page/content/edit/form/list' );
-			} else {
-				$form->setCommonMessage( implode( '', UI_messages::get() ) );
-			}
-			
-			
-		}
-		
-		
-		$snippets['content_create_form_area'] = $this->view->render( 'page/content/create/form' );
-		
-		AJAX::operationResponse(
-			$ok,
-			$snippets,
-			$data
+		$tabs = UI::tabs(
+			[
+				'edit_main'     => Tr::_( 'Main settings' ),
+				'edit_content'  => Tr::_( 'Content' ),
+			],
+			function( $tab_id ) {
+				return Http_Request::currentURI( ['pages_action' => $tab_id] );
+			},
+			Http_Request::GET()->getString('pages_action')
 		);
 		
+		$this->view->setVar('tabs', $tabs);
+		
+		
+		$action = Http_Request::GET()->getString(
+			'pages_action',
+			default_value: 'edit_main',
+			valid_values: [
+				'add',
+				'edit_main',
+				'edit_content',
+				'content_delete',
+				'content_add',
+				'generate_id',
+				'get_module_controller_actions',
+				'get_module_controllers',
+				'page_delete',
+				'default'
+			]
+		);
+		
+		
+		return $action;
 	}
+	
+	
+	public function dashboard_Action() : void
+	{
+		$this->output('dashboard');
+	}
+	
 	
 	public function add_Action() : void
 	{
@@ -113,8 +90,15 @@ class Controller extends JetStudio_Module_Controller {
 		
 		if( ($new_page = Page::catchCreateForm()) ) {
 			
-			if( $new_page->save() ) {
-				$ok = true;
+			$ok = true;
+			try {
+				$new_page->saveDataFile();
+			} catch( Throwable $e ) {
+				$ok = false;
+				JetStudio::handleError( $e );
+			}
+			
+			if( $ok ) {
 				
 				UI_messages::success(
 					Tr::_( 'Page <strong>%key%</strong> has been created', [
@@ -138,41 +122,184 @@ class Controller extends JetStudio_Module_Controller {
 			],
 			$data
 		);
-		
 	}
 	
-	public function edit_Action() : void
+	
+	public function edit_main_Action() : void
 	{
 		$current = Main::getCurrentPage();
+		$form  = $current->getPropertiesEditForm();
 		
-		$what = Main::whatToEdit();
-		
-		$res = false;
-		if( $current ) {
-			$res = match ($what) {
-				'main' => $current->catchEditForm_main(),
-				'content' => $current->catchEditForm_content(),
-				'static_content' => $current->catchEditForm_static_content(),
-				'callback' => $current->catchEditForm_callback(),
-			};
+		if($form->catchInput()) {
+			if( $current->catchPropertiesEditForm() ) {
+				if( Main::savePage() ) {
+					UI_messages::success( Tr::_( 'Saved ...' ) );
+				}
+				
+				Http_Headers::reload();
+				
+			} else {
+				UI_messages::danger(
+					Tr::_( 'There are some problems ... Please check the form.' )
+				);
+				
+			}
 		}
 		
-		if( $res ) {
-			if( $current->save() ) {
+		$this->view->setVar('what', 'main');
+		$this->output('main');
+	}
+	
+	public function edit_content_Action() : void
+	{
+		switch(Main::getCurrentPage()->getContentType()) {
+			case MVC_Page::CONTENT_TYPE_STATIC:
+				$this->edit_content_static_Action();
+			break;
+			case MVC_Page::CONTENT_TYPE_CALLBACK:
+				$this->edit_content_callback_Action();
+			break;
+			case MVC_Page::CONTENT_TYPE_SET_OF_CONTENT:
+				$this->edit_content_set_of_content_Action();
+				break;
+		}
+	}
+	
+	public function edit_content_static_Action() : void
+	{
+		$page = Main::getCurrentPage();
+		
+		if($page->catchStaticOutputEditForm()) {
+			if( Main::savePage() ) {
 				UI_messages::success( Tr::_( 'Saved ...' ) );
 			}
 			
-			Http_Headers::reload( [], ['pages_action'] );
-			
-		} else {
-			UI_messages::danger(
-				Tr::_( 'There are some problems ... Please check the form.' )
-			);
-			
-			$this->output('main');
+			Http_Headers::reload();
 		}
 		
+		$this->view->setVar('form', $page->getStaticOutputEditForm());
+		$this->view->setVar('what', 'content');
+		$this->output('main');
 	}
+	
+	public function edit_content_callback_Action() : void
+	{
+		$page = Main::getCurrentPage();
+		
+		if($page->catchCallbackEditForm()) {
+			if( Main::savePage() ) {
+				UI_messages::success( Tr::_( 'Saved ...' ) );
+			}
+			
+			Http_Headers::reload();
+		}
+		
+		$this->view->setVar('form', $page->getCallbackEditForm());
+		$this->view->setVar('what', 'content');
+		$this->output('main');
+	}
+	
+	public function edit_content_set_of_content_Action() : void
+	{
+		$GET = Http_Request::GET();
+		
+		$page = Main::getCurrentPage();
+		
+		if($GET->exists('delete_content')) {
+			$delete_content_index = $GET->getInt('delete_content');
+			
+			foreach($page->getContent() as $index=>$content) {
+				if($index==$delete_content_index) {
+					$page->removeContent( $delete_content_index );
+					
+					if( Main::savePage() ) {
+						UI_messages::success( Tr::_( 'Saved ...' ) );
+					}
+					
+					Http_Headers::reload( unset_GET_params: ['delete_content', 'edit_content']);
+
+				}
+			}
+			
+		}
+		
+		$add_content_type = $GET->getString('add_content', valid_values: [
+			MVC_Page_Content::TYPE_MODULE,
+			MVC_Page_Content::TYPE_STATIC,
+			MVC_Page_Content::TYPE_CALLBACK,
+			MVC_Page_Content::TYPE_CLASS,
+		]);
+		if($add_content_type) {
+			$new_content = Factory_MVC::getPageContentInstance();
+			$new_content->setContentType( $add_content_type );
+			$new_content->setOutputPosition( 999999 );
+			$new_content->setOutputPosition( MVC_Layout::DEFAULT_OUTPUT_POSITION );
+			$page->addContent( $new_content );
+			$index = count( $page->getContent() )-1;
+			
+			
+			if( Main::savePage() ) {
+				UI_messages::success( Tr::_( 'Saved ...' ) );
+			}
+			
+			Http_Headers::reload(set_GET_params: ['edit_content'=>$index], unset_GET_params: ['add_content']);
+			
+		}
+		
+		
+		$edit_content = null;
+
+		$edit_content_index = $GET->getInt('edit_content', 0);
+		foreach($page->getContent() as $index=>$content) {
+			if($index==$edit_content_index) {
+				$edit_content = $content;
+				break;
+			}
+		}
+
+		
+		if( $edit_content ) {
+			/**
+			 * @var MVC_Page_Content_Interface $edit_content
+			 */
+			if($edit_content->catchEditForm()) {
+				if( Main::savePage() ) {
+					UI_messages::success( Tr::_( 'Saved ...' ) );
+				}
+				
+				Http_Headers::reload();
+			}
+			
+			$form = $edit_content->getEditForm();
+			$this->view->setVar('edit_content_index', $edit_content_index);
+			$this->view->setVar('edit_content', $edit_content);
+			$this->view->setVar('form', $form);
+		}
+		
+		
+		$this->view->setVar('what', 'content');
+		$this->output('main');
+		
+	}
+	
+	public function page_delete_Action() : void
+	{
+		$ok = true;
+		try {
+			Main::getCurrentPage()->delete();
+		} catch(Throwable $e) {
+			JetStudio::handleError( $e );
+			$ok = false;
+		}
+		
+		if($ok) {
+			MVC_Cache::reset();
+			Http_Headers::movedTemporary(
+				Main::getActionUrl('edit_main', custom_page_id: Main::getCurrentPage()->getParent()->getId() )
+			);
+		}
+	}
+	
 	
 	public function generate_id_Action() : void
 	{

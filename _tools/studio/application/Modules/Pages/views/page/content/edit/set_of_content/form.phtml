@@ -1,0 +1,133 @@
+<?php
+namespace JetStudioModule\Pages;
+
+use Jet\Form;
+use Jet\Http_Request;
+use Jet\MVC_Page_Content;
+use Jet\MVC_Page_Content_Interface;
+use Jet\MVC_View;
+use Jet\Tr;
+use Jet\UI;
+
+/**
+ * @var MVC_View $this
+ * @var Form $form;
+ * @var ?int $edit_content_index
+ * @var ?MVC_Page_Content_Interface $edit_content
+ */
+
+$page = Main::getCurrentPage();
+
+$edit_content_index = $this->getRaw('edit_content_index' );
+$edit_content = $this->getRaw('edit_content' );
+$form = $this->getRaw('form' );
+
+if($edit_content?->getContentType()==MVC_Page_Content::TYPE_MODULE):
+	$form->field('module_name')->input()->addJsAction('onchange', "ContentEdit.moduleSelected(this.options[this.selectedIndex].value);");
+	$form->field('controller_name')->input()->addJsAction('onchange', "ContentEdit.controllerSelected(this.options[this.selectedIndex].value);");
+?>
+<script>
+	const ContentEdit = {
+		moduleSelected: function ( module_name ) {
+			const controller_name_field = document.getElementById('<?=$form->field('controller_name')->getId()?>');
+			const controller_action_field = document.getElementById('<?=$form->field('controller_action')->getId()?>');
+
+			controller_name_field.innerHTML = '';
+			controller_action_field.innerHTML = '';
+
+			controller_name_field.classList.remove('is-invalid');
+			controller_action_field.classList.remove('is-invalid');
+
+			AJAX.do('<?=Main::getActionUrl( 'get_module_controllers' )?>&module=' + encodeURIComponent(module_name), {
+				dataType: 'json',
+				success: (result) => {
+					Object.keys(result.controllers).forEach((name) => {
+						controller_name_field.appendChild(new Option(name, name));
+					});
+
+					controller_name_field.value = result.default_controller;
+
+					Object.keys(result.actions).forEach((name) => {
+						controller_action_field.appendChild(new Option(name, name));
+					});
+				}
+			});
+		},
+		controllerSelected: function (controller) {
+			const module_name_field = document.getElementById('<?=$form->field('module_name')->getId()?>');
+			const module_name = module_name_field.options[module_name_field.selectedIndex].value;
+			
+			const controller_action = document.getElementById('<?=$form->field('controller_action')->getId()?>');
+
+			controller_action.innerHTML = '';
+
+			AJAX.do('<?=Main::getActionUrl( 'get_module_controller_actions' )?>&module=' + encodeURIComponent(module_name) + '&controller=' + encodeURIComponent(controller), {
+				dataType: 'json',
+				success: (result) => {
+					Object.keys(result.actions).forEach((name) => {
+						controller_action.appendChild(new Option(name, name));
+					});
+				}
+			});
+		}
+	};
+</script>
+<?php endif; ?>
+
+<div style="display: grid;grid-template-columns: 1fr 2fr;gap:10px;">
+	<div>
+		<table class="table table-striped">
+			<?php foreach($page->getContent() as $i=>$content):
+				$edit_url = Http_Request::currentURI(set_GET_params: ['edit_content'=>$i]);
+			
+				if($i===$edit_content_index):
+					?>
+					<tr>
+						<td nowrap=""><b><?=Main::getContentIcon($content);?></b></td>
+						<td nowrap=""><b><?=Main::getContentDescription($content);?></b></td>
+						<td nowrap=""><?=$content->getOutputPosition()?>:<?=$content->getOutputPositionOrder()?></td>
+						<td style="width: 100%"></td>
+					</tr>
+				<?php
+				else:
+					?>
+					<tr>
+						<td nowrap=""><a href="<?=$edit_url?>"><?=Main::getContentIcon($content);?></a></td>
+						<td nowrap=""><a href="<?=$edit_url?>"><?=Main::getContentDescription($content);?></a></td>
+						<td nowrap=""><?=$content->getOutputPosition()?>:<?=$content->getOutputPositionOrder()?></td>
+						<td style="width: 100%"></td>
+					</tr>
+					<?php
+				endif;
+			endforeach; ?>
+		</table>
+		
+	</div>
+	<div>
+		<?php if($form):
+			
+			
+			
+			echo $form->start();
+			echo '<div class="form-fields">';
+			foreach($form->getFields() as $field):
+				echo $field;
+			endforeach;
+			echo '</div>';
+			echo $form->end();
+		endif; ?>
+		
+	</div>
+</div>
+
+<?php if($edit_content):
+	$delete_content_confirmation = UI::dialogNative('delete_content_confirmation', '');
+
+	echo $delete_content_confirmation->start();
+	echo Tr::_('Do you really want to delete this content?');
+	echo $delete_content_confirmation->footer();
+	
+	echo UI::button_delete( Tr::_('Delete this content') )->setUrl(Http_Request::currentURI( ['delete_content'=>$edit_content_index] ));
+	
+	echo $delete_content_confirmation->end();
+endif;

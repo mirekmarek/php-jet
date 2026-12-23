@@ -18,6 +18,7 @@ class Factory_MVC
 	protected static string $base_class_name = MVC_Base::class;
 	protected static string $base_localized_class_name = MVC_Base_LocalizedData::class;
 	protected static string $base_localized_meta_tag_class_name = MVC_Base_LocalizedData_MetaTag::class;
+	protected static string $base_localized_URL_class_name = MVC_Base_LocalizedData_URL::class;
 	protected static string $page_class_name = MVC_Page::class;
 	protected static string $page_meta_tag_class_name = MVC_Page_MetaTag::class;
 	protected static string $page_content_class_name = MVC_Page_Content::class;
@@ -115,6 +116,7 @@ class Factory_MVC
 		/** @phpstan-ignore return.type */
 		return new $class_name();
 	}
+	
 
 	public static function getBaseLocalizedClassName(): string|MVC_Base_LocalizedData_Interface
 	{
@@ -151,6 +153,25 @@ class Factory_MVC
 		/** @phpstan-ignore return.type */
 		return new $class_name();
 	}
+	
+	public static function getBaseLocalizedURLClassName(): string|MVC_Base_LocalizedData_URL_Interface
+	{
+		return static::$base_localized_URL_class_name;
+	}
+	
+	public static function setBaseLocalizedURLClassName( string $base_localized_URL_class_name ): void
+	{
+		static::$base_localized_URL_class_name = $base_localized_URL_class_name;
+	}
+	
+	public static function getBaseLocalizedURLInstance(): MVC_Base_LocalizedData_URL_Interface
+	{
+		$class_name = static::getBaseLocalizedURLClassName();
+		
+		/** @phpstan-ignore return.type */
+		return new $class_name();
+	}
+	
 
 	public static function getViewClassName(): string
 	{

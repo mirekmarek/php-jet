@@ -15,10 +15,11 @@ use Jet\Locale;
 $base = Main::getCurrentBase();
 
 $form = $base->getEditForm();
+$form->setAction( Main::getActionUrl( 'edit' ) );
 
 
-$add_locale_form = $base->getAddLocaleForm();
-$sort_locales_form = $base->getSortLocalesForm();
+$add_locale_form = Handler_AddLocale::getForm();
+$sort_locales_form = Handler_SortLocales::getForm();
 
 $sort_dialog = UI::dialogNative( 'locales_sort_dialog', Tr::_( 'Sort locales' ) );
 
@@ -110,18 +111,22 @@ $sort_dialog = UI::dialogNative( 'locales_sort_dialog', Tr::_( 'Sort locales' ) 
 
 
 				<div class="form-fields">
-					<?= $form->field( '/' . $locale . '/is_active' ) ?>
-					<?= $form->field( '/' . $locale . '/SSL_required' ) ?>
-					<?= $form->field( '/' . $locale . '/title' ) ?>
+					<?= $form->field( '/localized_data/' . $locale . '/is_active' ) ?>
+					<?= $form->field( '/localized_data/' . $locale . '/SSL_required' ) ?>
+					<?= $form->field( '/localized_data/' . $locale . '/title' ) ?>
 
 					<label class="control-label"><?= Tr::_( 'URLs:' ); ?></label>
 					<div>
 						<?php for( $u = 0; $u < 100; $u++ ):
-							if( !$form->fieldExists( '/' . $locale . '/URLs/' . $u ) ) {
+
+
+							$field_name = '/localized_data/'.$locale.'/URLs/'.$u.'/URL';
+
+							if( !$form->fieldExists( $field_name ) ) {
 								break;
 							}
 
-							$field = $form->field( '/' . $locale . '/URLs/' . $u );
+							$field = $form->field( $field_name );
 							$field->input()->addCustomCssStyle( 'width: 400px' );
 							?>
 							<?= $field->row()->start() ?>
@@ -137,8 +142,8 @@ $sort_dialog = UI::dialogNative( 'locales_sort_dialog', Tr::_( 'Sort locales' ) 
 
 					</div>
 
-					<?=$form->field('/' . $locale . '/meta_tags')?>
-					<?=$form->field('/' . $locale . '/params')?>
+					<?=$form->field('/localized_data/' . $locale . '/default_meta_tags')?>
+					<?=$form->field('/localized_data/' . $locale . '/parameters')?>
 				</div>
 			</div>
 		<?php endforeach; ?>

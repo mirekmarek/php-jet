@@ -8,6 +8,8 @@
 
 namespace Jet;
 
+use ReflectionClass;
+use ReflectionMethod;
 use Throwable;
 
 abstract class Application_Module extends BaseObject
@@ -159,5 +161,75 @@ abstract class Application_Module extends BaseObject
 		return Application_Modules::moduleInstance(static::getModuleName())->actionIsAllowed( $action );
 	}
 	
+	
+	/**
+	 * @return array<string,string>
+	 */
+	public function getListOfControllers() : array
+	{
+		$controllers_dir_path = $this->module_manifest->getModuleDir() . 'Controller/';
+		
+		$files = IO_Dir::getFilesList( $controllers_dir_path, '*.php' );
+		
+		$base_class_name = substr(static::class, 0, -4);
+		$base_class_name = $base_class_name . 'Controller_';
+		
+		$controllers = [];
+		foreach( $files as $path=>$name ) {
+			$name = substr($name, 0, -4);
+			
+			$controller_class_name = $base_class_name . $name;
+			
+			/** @phpstan-ignore argument.type */
+			$_class = new ReflectionClass( $controller_class_name );
+			
+			$parents = [];
+			
+			while( ($parent = $_class->getParentClass()) ) {
+				$parents[] = $parent->getName();
+				$_class = $parent;
+			}
+			
+			if( !in_array( MVC_Controller::class, $parents ) ) {
+				continue;
+			}
+			
+			
+			$controllers[$name] = $name;
+		}
+		
+		
+		return $controllers;
+		
+	}
+	
+	/**
+	 * @return array<string,string>
+	 */
+	public function getListOfControllerActions( string $controller_name ) : array
+	{
+		$class_name = $this->module_manifest->getNamespace() . 'Controller_' . $controller_name;
+		
+		/** @phpstan-ignore argument.type */
+		$reflection = new ReflectionClass( $class_name );
+		
+		$methods = $reflection->getMethods( ReflectionMethod::IS_PUBLIC );
+		
+		$actions = [];
+		
+		foreach( $methods as $method ) {
+			$name = $method->getName();
+			if( !str_ends_with( $name, '_Action' ) ) {
+				continue;
+			}
+			
+			$name = substr( $name, 0, -7 );
+			
+			$actions[$name] = $name;
+		}
+		
+		return $actions;
+		
+	}
 	
 }

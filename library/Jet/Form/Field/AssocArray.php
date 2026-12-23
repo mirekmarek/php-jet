@@ -18,6 +18,12 @@ class Form_Field_AssocArray extends Form_Field
 
 	protected int $new_rows_count = 5;
 	
+	#[Form_Definition_FieldOption(
+		type: Form_Definition_FieldOption::TYPE_STRING,
+		label: 'Separator between key and value:',
+		getter: 'getAssocChar',
+		setter: 'setAssocChar',
+	)]
 	protected string $assoc_char = '=>';
 	
 	

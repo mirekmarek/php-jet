@@ -111,8 +111,7 @@ interface MVC_Base_LocalizedData_Interface
 	public function removeDefaultMetaTag( int $index ): void;
 
 	/**
-	 *
-	 * @param MVC_Base_LocalizedData_MetaTag_Interface[] $default_meta_tags
+	 * @param array<MVC_Base_LocalizedData_MetaTag_Interface|array<string,string>> $default_meta_tags
 	 */
 	public function setDefaultMetaTags( array $default_meta_tags ): void;
 

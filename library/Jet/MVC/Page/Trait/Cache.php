@@ -8,27 +8,16 @@
 
 namespace Jet;
 
-/**
- *
- */
 trait MVC_Page_Trait_Cache
 {
-	/**
-	 * @var string
-	 */
-	protected string $_cache_context = '';
 
-	/**
-	 * @return string
-	 */
+	protected string $_cache_context = '';
+	
 	public function getCacheContext(): string
 	{
 		return $this->_cache_context;
 	}
-
-	/**
-	 * @param string $cache_context
-	 */
+	
 	public function setCacheContext( string $cache_context ): void
 	{
 		$this->_cache_context = $cache_context;

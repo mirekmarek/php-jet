@@ -1,25 +1,37 @@
 <?php
 namespace JetStudioModule\Pages;
 
+use Jet\MVC_Page;
 use Jet\MVC_View;
+use Jet\UI;
 
 /**
  * @var MVC_View $this
- * @var Page $page
+ * @var MVC_Page $page
  */
 
 $page = $this->getRaw( 'page' );
 
-$form = $page->getEditForm_main();
+$form = $page->getPropertiesEditForm();
+$form->setAction( Main::getActionUrl('edit') );
 ?>
 <?= $form->start() ?>
 
 	<div class="form-fields">
+		<div></div>
+		<div>
+			<a href="#" onclick="copyPageIDtoClipboard();" class="entity-id">
+				ID: <?=UI::icon('clipboard')?>
+				<input id="page_id_to_cb" readonly value="<?= $page->getId() ?>"/>
+			</a>
+		</div>
+
 		<?= $form->field( 'name' ) ?>
 		
 		<?= $form->field( 'is_secret' ) ?>
 		<?= $form->field( 'is_active' ) ?>
 		<?= $form->field( 'SSL_required' ) ?>
+		<?= $form->field( 'content_type' ) ?>
 		<?= $form->field( 'layout_script_name' ) ?>
 		<?= $form->field( 'order' ) ?>
 		<?= $form->field( 'title' ) ?>
@@ -30,24 +42,19 @@ $form = $page->getEditForm_main();
 		
 		<?php if( $form->fieldExists( 'relative_path_fragment' ) ):
 			$field = $form->field( 'relative_path_fragment' );
-			
-			$parent = $page->getParent();
-			if( $parent ) {
-				$parent_URL = $parent->getURL();
-			} else {
-				$parent_URL = $page->getBase()->getHomepage( $page->getLocale() )->getURL();
-			}
+
+			$parent_URL = $page->getParent()?->getURL();
 			?>
 
 			<?= $field->label() ?>
-			<div class="input-group">
+			<div style="justify-content:left;display: grid;grid-template-columns: auto 1fr;align-items: center">
 				<span class="input-group-prepend" style="font-weight: bolder">
 					<span class="input-group-text"><?= rtrim( $parent_URL, '/' ) ?>/</span>
 				</span>
-				<div>
+					<?=$field->container()->start()?>
 					<?= $field->input() ?>
 					<?= $field->error() ?>
-				</div>
+					<?=$field->container()->end()?>
 			</div>
 
 		
@@ -69,7 +76,7 @@ $form = $page->getEditForm_main();
 		<?php endif; ?>
 		
 		<?=$form->field('meta_tags')?>
-		<?=$form->field('params')?>
+		<?=$form->field('parameters')?>
 		<?=$form->field('http_headers')?>
 	</div>
 <?= $form->end() ?>

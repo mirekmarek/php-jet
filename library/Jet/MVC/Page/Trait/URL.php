@@ -8,19 +8,17 @@
 
 namespace Jet;
 
-/**
- *
- */
 trait MVC_Page_Trait_URL
 {
-	/**
-	 * @var string
-	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'URL:',
+		default_value_getter_name: 'getRelativePathFragmentDecoded',
+		setter_name: 'setRelativePathFragmentDecoded',
+		creator: ['this','createRelativePathFragmentFormField']
+	)]
 	protected string $relative_path_fragment = '';
 
-	/**
-	 * @var string
-	 */
 	protected string $relative_path = '';
 
 
@@ -185,9 +183,6 @@ trait MVC_Page_Trait_URL
 		return $this->_createURL( 'https', $path_fragments, $GET_params );
 	}
 
-	/**
-	 * @param string $relative_path_fragment
-	 */
 	public function setRelativePathFragment( string $relative_path_fragment ): void
 	{
 		$this->relative_path_fragment = $relative_path_fragment;
@@ -211,30 +206,92 @@ trait MVC_Page_Trait_URL
 	}
 
 
-	/**
-	 * @return string
-	 */
 	public function getRelativePathFragment(): string
 	{
 		return $this->relative_path_fragment;
 	}
 
+	public function setRelativePathFragmentDecoded( string $relative_path_fragment_decoded ) : void
+	{
+		$this->setRelativePathFragment( rawurlencode( $relative_path_fragment_decoded ) );
+	}
+	
+	public function getRelativePathFragmentDecoded() : string
+	{
+		return trim(rawurldecode( $this->getRelativePathFragment() ), '/');
+	}
+	
 
-	/**
-	 * @return string
-	 */
 	public function getRelativePath(): string
 	{
 		return $this->relative_path;
 	}
 
 
-	/**
-	 * @param string $relative_path
-	 */
 	public function setRelativePath( string $relative_path ): void
 	{
 		$this->relative_path = $relative_path;
+	}
+	
+	public function createRelativePathFragmentFormField( Form_Field $form_field ) : Form_Field
+	{
+		if( $this->getId() == MVC::HOMEPAGE_ID ) {
+			$form_field->setIsRequired( false );
+			$form_field->setFieldValueCatcher(function() {});
+			return $form_field;
+		}
+		
+		
+		$form_field->setIsRequired( true );
+		$form_field->setErrorMessages( [
+			Form_Field::ERROR_CODE_EMPTY => 'Please enter URL part',
+			'uri_is_not_unique' => 'URL conflicts with page <b>%page%</b>',
+		] );
+		$form_field->setValidator( function( Form_Field $field ) {
+			return static::validateURLPathFragment( $field, $this->getParent(), $this->getId() );
+		} );
+		
+		return $form_field;
+		
+	}
+	
+	public static function validateURLPathFragment( Form_Field $field, MVC_Page_Interface $parent, ?string $this_id=null  ) : bool
+	{
+		$value = $field->getValue();
+		
+		//$value = Data_Text::removeAccents( $value );
+		$value = mb_strtolower( $value );
+		
+		$value = str_replace( ' ', '-', $value );
+		//$value = preg_replace( '/[^a-z0-9-]/i', '', $value );
+		$value = preg_replace( '/[^\p{L}0-9\-]/u', '', $value );
+		
+		$value = preg_replace( '~([-]{2,})~', '-', $value );
+		
+		$field->setValue( $value );
+		
+		
+		if( !$value ) {
+			$field->setError( Form_Field::ERROR_CODE_EMPTY );
+			return false;
+		}
+		
+		foreach( $parent->getChildren() as $ch ) {
+			if( $ch->getId() == $this_id ) {
+				continue;
+			}
+			
+			if( $ch->getRelativePathFragment() == $value ) {
+				$field->setError( 'uri_is_not_unique', [
+					'page' => $ch->getName()
+				] );
+				
+				return false;
+			}
+		}
+		
+		return true;
+		
 	}
 
 }

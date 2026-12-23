@@ -121,10 +121,19 @@ html, body, .container {
 	grid-template-columns: 15% 65%;
 }
 
+.form-fields-full {
+	justify-content:left;
+	display:grid;
+	gap: 10px;
+	margin-bottom: 40px;
+	grid-template-columns: auto 1fr;
+}
+
+
 .main-layout {
 	display: grid;
 	grid-template-columns: 1fr 3fr;
-	gap: 10px
+	gap: 0px;
 }
 
 .container {
@@ -225,12 +234,16 @@ html, body, .container {
 	background-color: #999999;
 }
 
-.toolbar {
+.toolbar-no-flex, .toolbar {
 	background-color: #f0f0f0;
 	padding: 6px;
+	align-items: center;
+}
+
+
+.toolbar {
 	display: flex;
 	justify-content: left;
-	align-items: center;
 	gap: 10px;
 }
 

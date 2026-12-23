@@ -9,7 +9,7 @@ $dialog = UI::dialogNative( 'dialog_create_new_page', Tr::_( 'Create a new Page'
 
 echo $dialog->start();
 ?>
-	<div id="<?= Page::getCreateForm()->getId() ?>_form_area">
+	<div id="<?= Page::getCreateForm()->getId() ?>_form_area" style="width: 40vw">
 		<?php
 		require 'form.phtml';
 		?>

@@ -14,13 +14,15 @@ namespace Jet;
 trait MVC_Page_Trait_MetaTags
 {
 	/**
-	 *
-	 * @var MVC_Page_MetaTag_Interface[]
+	 * @var array<MVC_Page_MetaTag_Interface>
 	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_META_TAGS,
+		label: 'Meta Tags:',
+	)]
 	protected array $meta_tags = [];
 
 	/**
-	 *
 	 * @return array<string,MVC_Page_MetaTag_Interface|MVC_Base_LocalizedData_MetaTag_Interface>
 	 */
 	public function getMetaTags(): array
@@ -46,11 +48,6 @@ trait MVC_Page_Trait_MetaTags
 		return $meta_tags;
 	}
 
-	/**
-	 * @param string $attribute
-	 * @param string $attribute_value
-	 * @param string $content
-	 */
 	public function setMetaTag( string $attribute, string $attribute_value, string $content ) : void
 	{
 		foreach($this->getMetaTags() as $meta_tag) {
@@ -74,20 +71,28 @@ trait MVC_Page_Trait_MetaTags
 	}
 
 	/**
-	 * @param MVC_Page_MetaTag_Interface[] $meta_tags
+	 * @param array<MVC_Page_MetaTag_Interface|array<string,string>> $meta_tags
 	 */
 	public function setMetaTags( array $meta_tags ): void
 	{
 		$this->meta_tags = [];
-
+		
+		/**
+		 * @var MVC_Page_MetaTag_Interface $class_name
+		 */
+		$class_name = Factory_MVC::getPageMetaTagClassName();
+		
+		
 		foreach( $meta_tags as $meta_tag ) {
+			if(is_array($meta_tag)) {
+				$meta_tag = $class_name::_createByData( $this, $meta_tag );
+			}
+
+			
 			$this->addMetaTag( $meta_tag );
 		}
 	}
-
-	/**
-	 * @param MVC_Page_MetaTag_Interface $meta_tag
-	 */
+	
 	public function addMetaTag( MVC_Page_MetaTag_Interface $meta_tag ): void
 	{
 

@@ -30,5 +30,8 @@ return [
 	'Sort by %column% ascending' => 'Seřadit podle sloupce %column% vzestupně',
 	'Sort by %column% descending' => 'Seřadit podle sloupce %column% sestupně',
 	'Close' => 'Zavřít',
-
+	'Entities' => 'Entity',
+	'Deployment' => 'Deployment',
+	'MVC' => 'MVC',
+	'Other' => 'Ostatní',
 ];

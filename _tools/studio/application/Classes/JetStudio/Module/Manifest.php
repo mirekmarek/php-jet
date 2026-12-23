@@ -13,6 +13,7 @@ use Jet\SysConf_URI;
 use Jet\Tr;
 
 class JetStudio_Module_Manifest extends BaseObject {
+	protected string $gorup = JetStudio_Module::GROUP_OTHER;
 	protected string $name = '';
 	protected string $namespace = '';
 	protected string $base_dir = '';
@@ -28,6 +29,7 @@ class JetStudio_Module_Manifest extends BaseObject {
 		$this->name = $name;
 		$this->namespace = $namespace;
 		$this->base_dir = $base_dir;
+		$this->gorup = $manifest_data['group']??JetStudio_Module::GROUP_OTHER;
 		$this->vendor = $manifest_data['vendor']??'';
 		$this->version = $manifest_data['version']??'';
 		$this->label = $manifest_data['label']??'';
@@ -35,6 +37,18 @@ class JetStudio_Module_Manifest extends BaseObject {
 		$this->icon = $manifest_data['icon']??'';
 		$this->sort_order = $manifest_data['sort_order']??0;
 	}
+	
+	public function getGorup(): string
+	{
+		return $this->gorup;
+	}
+	
+	public function setGorup( string $gorup ): void
+	{
+		$this->gorup = $gorup;
+	}
+	
+	
 	
 	public function getName(): string
 	{

@@ -8,20 +8,16 @@
 
 namespace Jet;
 
-/**
- *
- */
+
 trait MVC_Page_Trait_Layout
 {
-	/**
-	 *
-	 * @var string
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Layout script name:',
+	)]
 	protected string $layout_script_name = '';
 
-	/**
-	 * @return string
-	 */
 	public function getLayoutScriptName(): string
 	{
 
@@ -34,26 +30,17 @@ trait MVC_Page_Trait_Layout
 
 		return $this->layout_script_name;
 	}
-
-	/**
-	 * @param string $layout_script_name
-	 */
+	
 	public function setLayoutScriptName( string $layout_script_name ): void
 	{
 		$this->layout_script_name = $layout_script_name;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getLayoutsPath(): string
 	{
 		return $this->getBase()->getLayoutsPath();
 	}
 
-	/**
-	 *
-	 */
 	public function initializeLayout(): void
 	{
 		MVC_Layout::setCurrentLayout(

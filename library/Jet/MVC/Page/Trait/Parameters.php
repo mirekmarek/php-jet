@@ -8,15 +8,16 @@
 
 namespace Jet;
 
-/**
- *
- */
+
 trait MVC_Page_Trait_Parameters
 {
 	/**
-	 *
 	 * @var array<string,mixed>
 	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_ASSOC_ARRAY,
+		label: 'Parameters:',
+	)]
 	protected array $parameters = [];
 
 
@@ -36,12 +37,6 @@ trait MVC_Page_Trait_Parameters
 		$this->parameters = $parameters;
 	}
 
-	/**
-	 * @param string $key
-	 * @param mixed $default_value
-	 *
-	 * @return mixed
-	 */
 	public function getParameter( string $key, mixed $default_value = null ): mixed
 	{
 		if( !array_key_exists( $key, $this->parameters ) ) {
@@ -51,20 +46,11 @@ trait MVC_Page_Trait_Parameters
 		return $this->parameters[$key];
 	}
 
-	/**
-	 * @param string $key
-	 * @param mixed $value
-	 */
 	public function setParameter( string $key, mixed $value ): void
 	{
 		$this->parameters[$key] = $value;
 	}
 
-	/**
-	 * @param string $key
-	 *
-	 * @return bool
-	 */
 	public function parameterExists( string $key ): bool
 	{
 		return array_key_exists( $key, $this->parameters );

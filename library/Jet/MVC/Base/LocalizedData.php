@@ -8,60 +8,54 @@
 
 namespace Jet;
 
-require_once 'LocalizedData/Interface.php';
-require_once 'LocalizedData/MetaTag.php';
 
-/**
- *
- */
-class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedData_Interface
+class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedData_Interface, Form_Definition_Interface
 {
-
-	/**
-	 *
-	 * @var ?MVC_Base_Interface
-	 */
+	use Form_Definition_Trait;
+	
 	protected ?MVC_Base_Interface $__base = null;
-
-	/**
-	 *
-	 * @var ?Locale
-	 */
 	protected ?Locale $__locale = null;
-
-	/**
-	 *
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'is active'
+	)]
 	protected bool $is_active = true;
-
-
-	/**
-	 * @var bool
-	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'SSL required'
+	)]
 	protected bool $SSL_required = false;
-
-	/**
-	 *
-	 * @var string
-	 */
+	
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Title:'
+	)]
 	protected string $title = '';
 
 	/**
-	 *
-	 * @var array<string>
+	 * @var array<MVC_Base_LocalizedData_URL_Interface>
 	 */
+	#[Form_Definition(is_sub_forms:true)]
 	protected array $URLs = [];
 
 	/**
-	 *
-	 * @var MVC_Base_LocalizedData_MetaTag_Interface[]
+	 * @var array<MVC_Base_LocalizedData_MetaTag_Interface>
 	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_META_TAGS,
+		label: 'Default Meta Tags:'
+	)]
 	protected array $default_meta_tags = [];
+	
 	/**
-	 *
 	 * @var array<string,mixed>
 	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_ASSOC_ARRAY,
+		label: 'Parameters:'
+	)]
 	protected array $parameters = [];
 
 	/**
@@ -89,102 +83,75 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 	 */
 	protected function setData( array $data ): void
 	{
-		$meta_tags = [];
-
-		$class_name = Factory_MVC::getBaseLocalizedMetaTagClassName();
-
-		/**
-		 * @var MVC_Base_LocalizedData_MetaTag_Interface $class_name
-		 */
-
+		
 		if( isset( $data['default_meta_tags'] ) ) {
-			foreach( $data['default_meta_tags'] as $m_data ) {
-				$meta_tags[] = $class_name::_createByData( $this, $m_data );
-			}
-
-			$this->setDefaultMetaTags( $meta_tags );
-
+			$this->setDefaultMetaTags( $data['default_meta_tags'] );
 			unset( $data['default_meta_tags'] );
+		}
+		if( isset( $data['URLs'] ) ) {
+			$this->setURLs( $data['URLs'] );
+			unset( $data['URLs'] );
 		}
 
 		foreach( $data as $key => $val ) {
 			$this->{$key} = $val;
 		}
 	}
-
-	/**
-	 * @return MVC_Base_Interface
-	 */
+	
 	public function getBase(): MVC_Base_Interface
 	{
 		return $this->__base;
 	}
 
-	/**
-	 * @param MVC_Base_Interface $base
-	 */
 	public function setBase( MVC_Base_Interface $base ): void
 	{
 		$this->__base = $base;
 	}
 
-
-	/**
-	 * @return Locale
-	 */
 	public function getLocale(): Locale
 	{
 		return $this->__locale;
 	}
 
-	/**
-	 * @param Locale $locale
-	 *
-	 */
 	public function setLocale( Locale $locale ): void
 	{
 		$this->__locale = $locale;
 	}
-
-	/**
-	 * @return bool
-	 */
+	
 	public function getIsActive(): bool
 	{
 		return $this->is_active;
 	}
-
-	/**
-	 * @param bool $is_active
-	 */
+	
 	public function setIsActive( bool $is_active ): void
 	{
 		$this->is_active = $is_active;
 	}
 
-
-	/**
-	 * @return string
-	 */
 	public function getTitle(): string
 	{
 		return $this->title;
 	}
 
-	/**
-	 * @param string $title
-	 */
 	public function setTitle( string $title ): void
 	{
 		$this->title = $title;
 	}
-
+	
 	/**
 	 * @return array<string>
 	 */
 	public function getURLs(): array
 	{
-		return $this->URLs;
+		$URLs = [];
+		foreach($this->URLs as $URL) {
+			$URL = $URL->toString();
+			if($URL) {
+				$URLs[] = $URL;
+			}
+		}
+		
+		return $URLs;
 	}
 
 	/**
@@ -192,29 +159,23 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 	 */
 	public function setURLs( array $URLs ): void
 	{
+		/**
+		 * @var MVC_Base_LocalizedData_URL_Interface $class_name
+		 */
+		$class_name = Factory_MVC::getBaseLocalizedURLClassName();
+		
+		$this->URLs = [];
+		
 		foreach( $URLs as $i => $URL ) {
-			$URL = trim( $URL, '/' );
-			$URL .= '/';
-
-			$URLs[$i] = $URL;
+			$this->URLs[] = $class_name::_createByData( $this, $URL );
 		}
-
-		$this->URLs = $URLs;
 	}
-
-
-	/**
-	 * @return string
-	 */
+	
 	public function getDefaultURL(): string
 	{
-		return $this->URLs[0];
+		return $this->URLs[0]->toString();
 	}
-
-
-	/**
-	 * @return bool
-	 */
+	
 	public function getSSLRequired(): bool
 	{
 		if( $this->__base->getSSLRequired() ) {
@@ -224,9 +185,6 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 		return $this->SSL_required;
 	}
 
-	/**
-	 * @param bool $SSL_required
-	 */
 	public function setSSLRequired( bool $SSL_required ): void
 	{
 		$this->SSL_required = $SSL_required;
@@ -234,8 +192,7 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 
 
 	/**
-	 *
-	 * @return MVC_Base_LocalizedData_MetaTag_Interface[]
+	 * @return array<MVC_Base_LocalizedData_MetaTag_Interface>
 	 */
 	public function getDefaultMetaTags(): array
 	{
@@ -243,39 +200,37 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 	}
 
 	/**
-	 *
-	 * @param MVC_Base_LocalizedData_MetaTag_Interface[] $default_meta_tags
+	 * @param array<MVC_Base_LocalizedData_MetaTag_Interface|array<string,string>> $default_meta_tags
 	 */
 	public function setDefaultMetaTags( array $default_meta_tags ): void
 	{
 		$this->default_meta_tags = [];
-
+		
+		/**
+		 * @var MVC_Base_LocalizedData_MetaTag_Interface $class_name
+		 */
+		$class_name = Factory_MVC::getBaseLocalizedMetaTagClassName();
+		
+		
 		foreach( $default_meta_tags as $default_meta_tag ) {
+			if(is_array($default_meta_tag)) {
+				$default_meta_tag = $class_name::_createByData( $this, $default_meta_tag );
+			}
+			
 			$this->addDefaultMetaTag( $default_meta_tag );
 		}
 	}
 
-	/**
-	 *
-	 * @param MVC_Base_LocalizedData_MetaTag_Interface $default_meta_tag
-	 */
 	public function addDefaultMetaTag( MVC_Base_LocalizedData_MetaTag_Interface $default_meta_tag ): void
 	{
 		$this->default_meta_tags[] = $default_meta_tag;
 	}
 
-	/**
-	 *
-	 * @param int $index
-	 */
 	public function removeDefaultMetaTag( int $index ): void
 	{
 		unset( $this->default_meta_tags[$index] );
 	}
 
-	/**
-	 * @return array<string,mixed>
-	 */
 	public function getParameters(): array
 	{
 		return $this->parameters;
@@ -289,12 +244,6 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 		$this->parameters = $parameters;
 	}
 
-	/**
-	 * @param string $key
-	 * @param mixed $default_value
-	 *
-	 * @return mixed
-	 */
 	public function getParameter( string $key, mixed $default_value = null ): mixed
 	{
 		if( !array_key_exists( $key, $this->parameters ) ) {
@@ -304,20 +253,11 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 		return $this->parameters[$key];
 	}
 
-	/**
-	 * @param string $key
-	 * @param mixed $value
-	 */
 	public function setParameter( string $key, mixed $value ): void
 	{
 		$this->parameters[$key] = $value;
 	}
 
-	/**
-	 * @param string $key
-	 *
-	 * @return bool
-	 */
 	public function parameterExists( string $key ): bool
 	{
 		return array_key_exists( $key, $this->parameters );
@@ -335,8 +275,10 @@ class MVC_Base_LocalizedData extends BaseObject implements MVC_Base_LocalizedDat
 				unset( $data[$k] );
 			}
 		}
+		
+		$data['URLs'] = $this->getURLs();
+		
 		$data['default_meta_tags'] = [];
-
 		foreach( $this->default_meta_tags as $meta_tag ) {
 			$data['default_meta_tags'][] = $meta_tag->toArray();
 		}

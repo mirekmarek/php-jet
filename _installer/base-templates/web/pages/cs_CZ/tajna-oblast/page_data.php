@@ -31,7 +31,7 @@ return [
 		[
 			'parameters' => [
 			],
-			'output' => '<h2>Tajná oblast</h2>
+			'static_output' => '<h2>Tajná oblast</h2>
 <p>Vítejte v tajné oblasti</p>',
 			'is_cacheable' => false,
 			'output_position' => '',

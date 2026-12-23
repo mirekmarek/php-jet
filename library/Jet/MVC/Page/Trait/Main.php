@@ -13,84 +13,65 @@ namespace Jet;
  */
 trait MVC_Page_Trait_Main
 {
-	/**
-	 *
-	 * @var ?string
-	 */
 	protected ?string $base_id = null;
-	/**
-	 *
-	 * @var ?Locale
-	 */
 	protected ?Locale $locale = null;
-	/**
-	 *
-	 * @var string
-	 */
 	protected string $id = '';
 	
-	/**
-	 * @var string
-	 */
-	protected string $_source_module_name = '';
-	
-	/**
-	 *
-	 * @var string
-	 */
-	protected string $name = '';
-	/**
-	 *
-	 * @var bool
-	 */
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'is active',
+	)]
 	protected bool $is_active = true;
-
-	/**
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'SSL required',
+		creator: ['this', 'SSLRequiredFormFieldCraator']
+	)]
 	protected bool $SSL_required = false;
-
-	/**
-	 *
-	 * @var string
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Name:',
+		is_required: true,
+		error_messages: [
+			Form_Field::ERROR_CODE_EMPTY => 'Please enter page name'
+		]
+	)]
+	protected string $name = '';
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Title:',
+		is_required: true,
+		error_messages: [
+			Form_Field::ERROR_CODE_EMPTY => 'Please enter page title'
+		]
+	)]
 	protected string $title = '';
-
-	/**
-	 * @var string
-	 */
-	protected string $icon = '';
-
-	/**
-	 *
-	 * @var string
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Menu item title:'
+	)]
 	protected string $menu_title = '';
-
-	/**
-	 *
-	 * @var string
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Breadcrumb title:'
+	)]
 	protected string $breadcrumb_title = '';
-
-	/**
-	 * @var string
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_INPUT,
+		label: 'Icon:'
+	)]
+	protected string $icon = '';
+	
+	protected string $_source_module_name = '';
 	protected string $_data_file_path = '';
-
-	/**
-	 * @var bool
-	 */
 	protected static bool $_translate = true;
 
-	/**
-	 *
-	 * @param string $page_id
-	 * @param Locale $locale
-	 * @param string $base_id
-	 *
-	 * @return static|null
-	 */
 	public static function _get( string $page_id, Locale $locale, string $base_id ): static|null
 	{
 		$key = $base_id . ':' . $locale . ':' . $page_id;
@@ -177,26 +158,17 @@ trait MVC_Page_Trait_Main
 		return static::$pages[$key];
 	}
 	
-
-	/**
-	 * @return string
-	 */
+	
 	public function getBaseId(): string
 	{
 		return $this->base_id;
 	}
 
-	/**
-	 * @param string $base_id
-	 */
 	public function setBaseId( string $base_id ): void
 	{
 		$this->base_id = $base_id;
 	}
 
-	/**
-	 * @return MVC_Base_Interface
-	 */
 	public function getBase(): MVC_Base_Interface
 	{
 		$base_class_name = Factory_MVC::getBaseClassName();
@@ -207,96 +179,56 @@ trait MVC_Page_Trait_Main
 		return $base_class_name::_get( $this->base_id );
 	}
 
-	/**
-	 * @param MVC_Base_Interface $base
-	 */
 	public function setBase( MVC_Base_Interface $base ): void
 	{
 		$this->base_id = $base->getId();
 	}
-
-	/**
-	 *
-	 * @return Locale
-	 */
+	
 	public function getLocale(): Locale
 	{
 		return $this->locale;
 	}
-
-	/**
-	 * @param Locale $locale
-	 *
-	 */
+	
 	public function setLocale( Locale $locale ): void
 	{
 		$this->locale = $locale;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getId(): string
 	{
 		return $this->id;
 	}
 
-	/**
-	 * @param string $id
-	 */
 	public function setId( string $id ): void
 	{
 		$this->id = $id;
 	}
-	
-	/**
-	 * @return string
-	 */
+
 	public function getSourceModuleName(): string
 	{
 		return $this->_source_module_name;
 	}
 	
-	/**
-	 * @param string $_source_module_name
-	 */
 	public function setSourceModuleName( string $_source_module_name ): void
 	{
 		$this->_source_module_name = $_source_module_name;
 	}
-	
-	
 
-	/**
-	 * @return string
-	 */
 	public function getKey(): string
 	{
 		return $this->getBase()->getId() . ':' . $this->getLocale() . ':' . $this->getId();
 	}
 
-
-	/**
-	 * @return string
-	 */
 	public function getName(): string
 	{
 		return $this->name;
 	}
-
-	/**
-	 * @param string $name
-	 */
+	
 	public function setName( string $name ): void
 	{
 		$this->name = $name;
 	}
 
-
-
-	/**
-	 * @return bool
-	 */
 	public function getIsActive(): bool
 	{
 		if( $this->getIsDeactivatedByDefault() ) {
@@ -306,83 +238,53 @@ trait MVC_Page_Trait_Main
 		return $this->is_active;
 	}
 
-	/**
-	 * @param bool $is_active
-	 */
 	public function setIsActive( bool $is_active ): void
 	{
-		$this->is_active = $is_active;
+		if( !$this->getIsDeactivatedByDefault() ) {
+			$this->is_active = $is_active;
+		}
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getTitle(): string
 	{
 		return $this->title;
 	}
 
-	/**
-	 * @param string $title
-	 */
 	public function setTitle( string $title ): void
 	{
 		$this->title = $title;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getIcon(): string
 	{
 		return $this->icon;
 	}
 
-	/**
-	 * @param string $icon
-	 */
 	public function setIcon( string $icon ): void
 	{
 		$this->icon = $icon;
 	}
 
-	/**
-	 * @return string
-	 */
 	public function getMenuTitle(): string
 	{
 		return $this->menu_title;
 	}
 
-	/**
-	 * @param string $menu_title
-	 */
 	public function setMenuTitle( string $menu_title ): void
 	{
 		$this->menu_title = $menu_title;
 	}
 
-
-	/**
-	 * @return string
-	 */
 	public function getBreadcrumbTitle(): string
 	{
 		return $this->breadcrumb_title;
 	}
 
-	/**
-	 * @param string $breadcrumb_title
-	 */
 	public function setBreadcrumbTitle( string $breadcrumb_title ): void
 	{
 		$this->breadcrumb_title = $breadcrumb_title;
 	}
-
-
-	/**
-	 * @return bool
-	 */
+	
 	public function getIsDeactivatedByDefault(): bool
 	{
 		if(
@@ -394,10 +296,7 @@ trait MVC_Page_Trait_Main
 
 		return false;
 	}
-
-	/**
-	 * @return bool
-	 */
+	
 	public function getSSLRequired(): bool
 	{
 		if( $this->isSSLRequiredByDefault() ) {
@@ -406,18 +305,14 @@ trait MVC_Page_Trait_Main
 
 		return $this->SSL_required;
 	}
-
-	/**
-	 * @param bool $SSL_required
-	 */
+	
 	public function setSSLRequired( bool $SSL_required ): void
 	{
-		$this->SSL_required = $SSL_required;
+		if( !$this->isSSLRequiredByDefault() ) {
+			$this->SSL_required = $SSL_required;
+		}
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function isSSLRequiredByDefault(): bool
 	{
 		if(
@@ -435,9 +330,6 @@ trait MVC_Page_Trait_Main
 	}
 
 
-	/**
-	 * @return bool
-	 */
 	public function isCurrent(): bool
 	{
 		$current_page = MVC::getPage();
@@ -454,9 +346,6 @@ trait MVC_Page_Trait_Main
 		return false;
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function isInCurrentPath(): bool
 	{
 		$current_page = MVC::getPage();
@@ -475,18 +364,11 @@ trait MVC_Page_Trait_Main
 
 	}
 
-	/**
-	 * @param string $data_file_path
-	 */
 	public function setDataFilePath( string $data_file_path ): void
 	{
 		$this->_data_file_path = $data_file_path;
 	}
 
-	/**
-	 * @param bool $actualized
-	 * @return string
-	 */
 	public function getDataFilePath( bool $actualized = false ): string
 	{
 		if($actualized) {
@@ -496,10 +378,6 @@ trait MVC_Page_Trait_Main
 		return $this->_data_file_path;
 	}
 
-	/**
-	 * @param bool $actualized
-	 * @return string
-	 */
 	public function getDataDirPath( bool $actualized = false ): string
 	{
 		if($actualized && $this->id!=MVC::HOMEPAGE_ID) {
@@ -509,5 +387,24 @@ trait MVC_Page_Trait_Main
 		return dirname($this->_data_file_path).'/';
 	}
 
+	public function SSLRequiredFormFieldCraator( Form_Field $SSL_required_field ) : Form_Field
+	{
+		if( $this->isSSLRequiredByDefault() ) {
+			$SSL_required_field->setIsReadonly( true );
+			$SSL_required_field->setDefaultValue( true );
+		}
+		
+		return $SSL_required_field;
+	}
+	
+	public function isActiveFormFieldCraator( Form_Field $is_active_field ) : Form_Field
+	{
+		if( $this->getIsDeactivatedByDefault() ) {
+			$is_active_field->setIsReadonly( true );
+			$is_active_field->setDefaultValue( false );
+		}
+		
+		return $is_active_field;
+	}
 }
 

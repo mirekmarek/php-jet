@@ -110,4 +110,13 @@ return [
 	'Page name:' => 'Název stránky:',
 	'Page ID:' => 'ID stránky:',
 	'Static output:' => 'Statický výstup:',
+	'HTTP Headers:' => 'HTTP hlavičky:',
+	'Type of page content:' => 'Typ obsahu stránky:',
+	'Set of content' => 'Sada obsahu',
+	'Static page content:' => 'Statický obsah stránky:',
+	'Module %content_description%' => 'Modul %content_description%',
+	'Callback %callback%' => 'Callback %callback%',
+	'Controller class %class%' => 'Třída kontroleru %class%',
+	'Do you really want to delete this content?' => 'Opravdu si přejete smazat tento obsah?',
+	'Do you really want to delete this page?' => 'Opravdu si přejete smazat tuto stránku?',
 ];

@@ -4,6 +4,7 @@ namespace JetStudioModule\Pages;
 
 
 use Jet\Data_Tree_Node;
+use Jet\MVC_Page;
 use Jet\UI_badge;
 use Jet\UI;
 use Jet\Tr;
@@ -36,7 +37,7 @@ $renderer = function( Data_Tree_Node $node ) {
 	if( $page->getIsSecret() ): echo '&nbsp;&nbsp;' . UI::icon( 'user-secret' )->setTitle( Tr::_( 'Is secret' ) ); endif;
 	if( $page->getSSLRequired() ): echo '&nbsp;&nbsp;' . UI::icon( 'lock' )->setTitle( Tr::_( 'SSL required' ) ); endif;
 
-	if( $page->getOutput() ):
+	if( $page->getContentType()==MVC_Page::CONTENT_TYPE_STATIC ):
 		echo '&nbsp;&nbsp;' . UI::icon( 'file' )->setTitle( Tr::_( 'Is static page' ) );
 	endif;
 	?>

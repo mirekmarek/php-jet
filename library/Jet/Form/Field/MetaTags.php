@@ -18,6 +18,21 @@ class Form_Field_MetaTags extends Form_Field
 
 	protected int $new_rows_count = 5;
 	
+	public function setDefaultValue( mixed $default_value ) : void
+	{
+		if(!is_array($default_value)) {
+			return;
+		}
+		
+		foreach($default_value as $k=>$dv) {
+			if($dv instanceof MVC_MetaTag_Interface ) {
+				$default_value[$k] = $dv->toArray();
+			}
+		}
+		
+		parent::setDefaultValue( $default_value );
+	}
+	
 	public function getNewRowsCount(): int
 	{
 		return $this->new_rows_count;

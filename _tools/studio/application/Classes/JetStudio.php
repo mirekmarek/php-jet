@@ -8,7 +8,6 @@
 
 namespace JetStudio;
 
-use Exception;
 use Jet\Data_Text;
 use Jet\Form;
 use Jet\Application as Jet_Application;
@@ -24,6 +23,7 @@ use Jet\SysConf_URI;
 use Jet\Tr;
 use Jet\Translator;
 use Jet\UI_messages;
+use Throwable;
 
 /**
  *
@@ -143,7 +143,7 @@ class JetStudio extends Jet_Application
 	}
 	
 
-	public static function handleError( Exception $e, ?Form $form = null ): void
+	public static function handleError( Throwable $e, ?Form $form = null ): void
 	{
 		$error_message = Tr::_( 'Something went wrong!<br/><br/>%error%',
 			[

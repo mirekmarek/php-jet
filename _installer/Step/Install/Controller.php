@@ -15,7 +15,6 @@ use Jet\DataModel;
 use Jet\DataModel_Helper;
 use Jet\Http_Request;
 use Jet\IO_Dir;
-use Jet\Locale;
 use Jet\SysConf_Path;
 use Jet\Tr;
 use Jet\Translator;
@@ -233,29 +232,14 @@ class Installer_Step_Install_Controller extends Installer_Step_Controller
 		
 		try {
 			foreach( $bases as $base ) {
+				$base->create( $templates_dir.$base->getId().'/' );
 				$base->saveDataFile();
-				
-				$pages_template_base_dir = $templates_dir.$base->getId().'/pages/';
-				
-				foreach( $base->getLocales() as $locale ) {
-					/**
-					 * @var Locale $locale
-					 */
-					$pages_template_dir = $pages_template_base_dir.$locale;
-					if(!IO_Dir::exists($pages_template_dir)) {
-						$pages_template_dir = $pages_template_base_dir.'default';
-					}
-					
-					$pages_target_dir = $base->getPagesDataPath( $locale );
-					
-					IO_Dir::copy( $pages_template_dir, $pages_target_dir );
-					
-				}
 			}
 			
 		} catch( Throwable $e ) {
 			$this->error_message = UI_messages::createDanger(
 				Tr::_( 'Something went wrong: %error%', ['error' => $e->getMessage()], Translator::COMMON_DICTIONARY )
+				.$e->getTraceAsString()
 			);
 			
 			return false;

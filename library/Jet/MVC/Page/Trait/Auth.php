@@ -8,29 +8,23 @@
 
 namespace Jet;
 
-/**
- *
- */
 trait MVC_Page_Trait_Auth
 {
-
-	/**
-	 *
-	 * @var bool
-	 */
+	
+	#[Form_Definition(
+		type: Form_Field::TYPE_CHECKBOX,
+		label: 'is secret',
+		creator: ['this','isSecretFormFieldCreator']
+	)]
 	protected bool $is_secret = false;
 
-	/**
-	 * @param bool $is_secret
-	 */
 	public function setIsSecret( bool $is_secret ): void
 	{
-		$this->is_secret = $is_secret;
+		if( !$this->isSecretByDefault() ) {
+			$this->is_secret = $is_secret;
+		}
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function isSecretByDefault(): bool
 	{
 		if( $this->getBase()->getIsSecret() ) {
@@ -46,9 +40,6 @@ trait MVC_Page_Trait_Auth
 		return false;
 	}
 
-	/**
-	 * @return bool
-	 */
 	public function getIsSecret(): bool
 	{
 		if( $this->isSecretByDefault() ) {
@@ -57,11 +48,7 @@ trait MVC_Page_Trait_Auth
 
 		return $this->is_secret;
 	}
-
-
-	/**
-	 * @return bool
-	 */
+	
 	public function authorize(): bool
 	{
 		if( !$this->getIsSecret() ) {
@@ -83,10 +70,7 @@ trait MVC_Page_Trait_Auth
 
 		return true;
 	}
-
-	/**
-	 * @return bool
-	 */
+	
 	public function accessAllowed(): bool
 	{
 		if( !$this->getIsSecret() ) {
@@ -94,6 +78,16 @@ trait MVC_Page_Trait_Auth
 		}
 
 		return Auth::checkPageAccess( $this );
+	}
+	
+	public function isSecretFormFieldCreator( Form_Field $is_secret_field ) : Form_Field
+	{
+		if( $this->isSecretByDefault() ) {
+			$is_secret_field->setIsReadonly( true );
+			$is_secret_field->setDefaultValue( true );
+		}
+		
+		return $is_secret_field;
 	}
 
 }

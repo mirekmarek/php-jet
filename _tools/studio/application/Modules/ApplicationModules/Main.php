@@ -199,19 +199,6 @@ class Main extends JetStudio_Module implements JetStudio_Module_Service_Applicat
 		return static::$current_page;
 	}
 	
-	public static function setupPageForms(): void
-	{
-		$page = static::getCurrentPage();
-		
-		$page->getEditForm_main()->setAction( static::getActionUrl( 'page/edit', ['what' => 'main'] ) );
-		$page->getEditForm_content()->setAction( static::getActionUrl( 'page/edit', ['what' => 'content'] ) );
-		$page->getEditForm_callback()->setAction( static::getActionUrl( 'page/edit', ['what' => 'callback'] ) );
-		$page->getEditForm_static_content()->setAction( static::getActionUrl( 'page/edit', ['what' => 'static_content'] ) );
-		
-		$page->getContentCreateForm()->setAction( static::getActionUrl( 'page/content/add', ['what' => 'content'] ) );
-		$page->getDeleteContentForm()->setAction( static::getActionUrl( 'page/content/delete', ['what' => 'content'] ) );
-		
-	}
 	
 	public static function getCurrentPage_whatToEdit(): string
 	{

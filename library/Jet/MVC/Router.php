@@ -8,11 +8,6 @@
 
 namespace Jet;
 
-require_once 'Router/Interface.php';
-
-/**
- *
- */
 class MVC_Router extends BaseObject implements MVC_Router_Interface
 {
 

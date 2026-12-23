@@ -13,5 +13,9 @@ use JetStudio\JetStudio_Module_Service_Welcome;
 
 class Main extends JetStudio_Module implements JetStudio_Module_Service_Welcome
 {
-
+	public function renderMenu() : string
+	{
+		$view = $this->getView();
+		return $view->render('menu');
+	}
 }

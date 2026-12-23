@@ -11,7 +11,13 @@ use Jet\Tr;
 use Jet\Translator;
 use Jet\UI;
 use Jet\UI_button;
-use Jet\UI_icon;
+use JetStudioModule\Welcome\Main as WelcomeModule;
+
+
+/**
+ * @var WelcomeModule $welcome_module
+ */
+$welcome_module = JetStudio::getModuleInstance('Welcome');
 
 ?>
 <!DOCTYPE html>
@@ -161,20 +167,7 @@ use Jet\UI_icon;
 				<?=UI::button('')->setIcon('xmark')->setOnClick("effects.slideToggle('main-menu');effects.slideToggle('main-menu-items');")->setClass(UI_button::CLASS_LIGHT)->setAriaLabel(Tr::_( 'Close module menu', [], Translator::COMMON_DICTIONARY ))?>
 			</div>
 
-			<div style="display: grid;justify-content: center;grid-template-columns: repeat(auto-fit, 200px);gap: 20px;">
-				<?php foreach( JetStudio::getModuleManifests() as $m ):
-					if($m->getUrlPathPart()):
-						?>
-						<div class="card shadow" style="padding: 10px;margin: 20px;text-align: center;">
-							<a href="<?=$m->getURL()?>" style="color: black">
-								<div style="margin: 10px;"><?= UI::icon( $m->getIcon() )->setSize( UI_icon::SIZE_EXTRA_LARGE ) ?></div>
-								<?=str_replace('-', '<br>', $m->getLabelTranslated())  ?>
-							</a>
-						</div>
-					<?php
-					endif;
-				endforeach; ?>
-			</div>
+			<?=$welcome_module->renderMenu();?>
 		</div>
 	</div>
 	<?php endif; ?>

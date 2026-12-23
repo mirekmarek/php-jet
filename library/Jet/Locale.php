@@ -117,6 +117,7 @@ class Locale extends BaseObject
 		'en_AU',
 		'en_BZ',
 		'en_CA',
+		'en_EU',
 		'en_GB',
 		'en_IE',
 		'en_IN',

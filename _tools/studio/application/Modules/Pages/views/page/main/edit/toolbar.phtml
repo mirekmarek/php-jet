@@ -2,17 +2,7 @@
 namespace JetStudioModule\Pages;
 
 use Jet\UI;
-use Jet\MVC_View;
 
-/**
- * @var MVC_View $this
- * @var Page $page
- */
-
-$page = $this->getRaw( 'page' );
-
-$form = $page->getEditForm_main();
-?>
-<?= UI::button_save()->setOnClick( "document.getElementById('{$form->getId()}').submit()" ) ?>
+echo UI::button_save('', Main::getCurrentPage()->getPropertiesEditForm());
 
 

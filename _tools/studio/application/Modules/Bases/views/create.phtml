@@ -10,153 +10,161 @@ use Jet\MVC_View;
  * @var MVC_View $this
  */
 
-$form = MVCBase::getCreateForm();
+$form = Handler_CreateNew::getForm();
 
 $form->getField( 'name' )->input()->addJsAction( 'onkeyup', 'Bases.createBase.generateId(this.value);' );
 
 ?>
-	<script type="text/javascript">
-		const Bases = {
-			createBase: {
-				generateId: function (name) {
-					AJAX.do('<?=Main::getActionUrl( 'generate_id', [], false )?>&name=' + encodeURIComponent(name), {
-						dataType: 'json',
-						success: (result) => {
-							document.getElementById('base_create_form__id').value = result.id;
+<script type="text/javascript">
+	const Bases = {
+		createBase: {
+			generateId: function (name) {
+				AJAX.do('<?=Main::getActionUrl( 'generate_id', [], false )?>&name=' + encodeURIComponent(name), {
+					dataType: 'json',
+					success: (result) => {
+						document.getElementById('base_create_form__id').value = result.id;
+					}
+				});
+			},
+			addLocale: {
+				openDialog: function () {
+					Dialog_SelectLocale.open(function (locale_data) {
+						const selected_locale = locale_data.locale;
+						const locales_field = document.getElementById('base_create_form__locales');
+						let selected_locales;
+
+						if (!locales_field.value) {
+							selected_locales = selected_locale;
+						} else {
+							selected_locales = locales_field.value.split(',');
+
+							if (!selected_locales.includes(selected_locale)) {
+								selected_locales.push(selected_locale);
+							}
+
+							selected_locales = selected_locales.join(',');
 						}
+
+						locales_field.value = selected_locales;
+
+						Bases.createBase.addLocale._actualize();
 					});
 				},
-				addLocale: {
-					openDialog: function () {
-						Dialog_SelectLocale.open(function (locale_data) {
-							const selected_locale = locale_data.locale;
-							const locales_field = document.getElementById('base_create_form__locales');
-							let selected_locales;
 
-							if (!locales_field.value) {
-								selected_locales = selected_locale;
-							} else {
-								selected_locales = locales_field.value.split(',');
+				unSelect: function (locale) {
+					const locales_field = document.getElementById('base_create_form__locales');
+					const selected_locales = locales_field.value.split(',');
 
-								if (!selected_locales.includes(selected_locale)) {
-									selected_locales.push(selected_locale);
-								}
+					const new_selected_locales = selected_locales.filter((item) => item !== locale);
 
-								selected_locales = selected_locales.join(',');
-							}
+					locales_field.value = new_selected_locales.join(',');
+					Bases.createBase.addLocale._actualize();
+				},
 
-							locales_field.value = selected_locales;
+				_actualize: function () {
+					const selected_locales = document.getElementById('base_create_form__locales').value.split(',');
 
-							Bases.createBase.addLocale._actualize();
-						});
-					},
+					document.querySelectorAll('.selected-locale-row').forEach((row) => {
+						const locale = row.dataset.locale;
 
-					unSelect: function (locale) {
-						const locales_field = document.getElementById('base_create_form__locales');
-						const selected_locales = locales_field.value.split(',');
-
-						const new_selected_locales = selected_locales.filter((item) => item !== locale);
-
-						locales_field.value = new_selected_locales.join(',');
-						Bases.createBase.addLocale._actualize();
-					},
-
-					_actualize: function () {
-						const selected_locales = document.getElementById('base_create_form__locales').value.split(',');
-
-						document.querySelectorAll('.selected-locale-row').forEach((row) => {
-							const locale = row.dataset.locale;
-
-							if (selected_locales.includes(locale)) {
-								row.style.display = '';
-							} else {
-								row.style.display = 'none';
-							}
-						});
-					}
+						if (selected_locales.includes(locale)) {
+							row.style.display = '';
+						} else {
+							row.style.display = 'none';
+						}
+					});
 				}
 			}
-		};
-	</script>
+		}
+	};
+</script>
 
-	<div id="main-toolbar" style="display: grid;grid-template-columns: 1fr 3fr;" class="toolbar">
-		<div>
-		</div>
-		<div>
-			<b><?=Tr::_('Create a new base')?></b>
-			&nbsp;&nbsp;&nbsp;
-			<?= UI::button_save()->setOnClick( "document.getElementById('{$form->getId()}').submit()" ) ?>
-		</div>
+<div id="main-toolbar" style="display: grid;grid-template-columns: 1fr 3fr;" class="toolbar">
+	<div>
 	</div>
-	<div id="main-edit-area" style="display: grid;grid-template-columns: 1fr 3fr;gap: 5px;">
-		<div>
-			<?= $this->render( 'bases_list' ); ?>
+	<div>
+		<b><?=Tr::_('Create a new base')?></b>
+		&nbsp;&nbsp;&nbsp;
+		<?= UI::button_save()->setOnClick( "document.getElementById('{$form->getId()}').submit()" ) ?>
+	</div>
+</div>
+<div id="main-edit-area" style="display: grid;grid-template-columns: 1fr 3fr;gap: 5px;">
+	<div>
+		<?= $this->render( 'bases_list' ); ?>
+	</div>
+
+	<div style="padding: 10px;">
+		<?=$form->start()?>
+
+		<div id="<?= Handler_CreateNew::getForm()->getId() ?>_form_area">
+
+			<?=$form->getCommonMessage();?>
+
+			<div class="form-fields">
+				<?=$form->field( 'locales' );?>
+				<?=$form->field( 'name' );?>
+				<?=$form->field( 'id' );?>
+			</div>
+
 		</div>
 
-		<div style="padding: 10px;">
-			<div id="<?= MVCBase::getCreateForm()->getId() ?>_form_area">
+		<div class="section-title"><?= Tr::_( 'Locales' ) ?></div>
+		<div id="selected_locales_area">
+			<table class="table table">
+				<?php
+				$current_locale = Locale::getCurrentLocale();
+				$selected_locales = Handler_CreateNew::getSelectedLocales( true );
 
-				<?=$form->start()?>
-				<?=$form->getCommonMessage();?>
+				foreach( Handler_CreateNew::getAllLocales() as $l ):
+					$display = 'none';
 
-				<div class="form-fields">
-					<?=$form->field( 'name' );?>
-					<?=$form->field( 'id' );?>
-
-					<?php
-					$base_url = $form->field( 'base_url' );
+					if( in_array( $l->toString(), $selected_locales ) ) {
+						$display = '';
+					}
 					?>
+					<tr
+							class="selected-locale-row"
+							data-locale="<?= $l ?>"
+							id="selected_locale_<?= $l ?>"
+							style="cursor: pointer;display: <?= $display; ?>"
+					>
+						<td style="width: 30px"><?=UI::button_delete(' ')->setOnClick("Bases.createBase.addLocale.unSelect('$l');")?></td>
+						<td style="width: 30px;font-size: 20px;"><?= UI::flag( $l ) ?></td>
+						<td style="width: 50px"><?= $l ?></td>
+						<td style="width: 260px">
+							<?= $l->getName( $current_locale ) ?><br>
+							<?= $l->getName( $l ) ?>
+						</td>
+						<td>
 
-					<?= $base_url->label() ?>
-					<div class="input-group">
-						<span class="input-group-prepend" style="font-weight: bolder"><span class="input-group-text">https://</span></span><?php
-						echo $base_url->input();
-						echo $base_url->error();
-						?>
-					</div>
+							<?php
+							$URL = $form->field( '/URLs/'.$l );
+							$URL->input()->addCustomCssStyle("width: 500px;");
+							?>
 
-					<?=$form->field( 'locales' );?>
+							<?= $URL->label() ?>
+							<div class="input-group">
+								<span class="input-group-prepend" style="font-weight: bolder"><span class="input-group-text">https://</span></span><?php
+								echo $URL->container()->start();
+								echo $URL->input();
+								echo $URL->error();
+								echo $URL->container()->end();
+								?>
+							</div>
 
-				</div>
 
-				<?=$form->end();?>
-			</div>
-
-			<div class="section-title"><?= Tr::_( 'Locales' ) ?></div>
-			<div id="selected_locales_area">
-				<table class="table table">
-					<?php
-					$current_locale = Locale::getCurrentLocale();
-					$default_locales = MVCBase::getDefaultLocales( true );
-
-					foreach( Locale::getAllLocalesList() as $l => $name ):
-						$l = new Locale( $l );
-
-						$display = 'none';
-
-						if( in_array( $l->toString(), $default_locales ) ) {
-							$display = '';
-						}
-						?>
-						<tr
-								class="selected-locale-row"
-								data-locale="<?= $l ?>"
-								id="selected_locale_<?= $l ?>"
-								style="cursor: pointer;display: <?= $display; ?>"
-						>
-							<td style="width: 30px"><?=UI::button_delete(' ')->setOnClick("Bases.createBase.addLocale.unSelect('$l');")?></td>
-							<td style="width: 30px;font-size: 20px;"><?= UI::flag( $l ) ?></td>
-							<td style="width: 50px"><?= $l ?></td>
-							<td style="width: 260px"><?= $l->getName( $current_locale ) ?></td>
-							<td style="width: 260px"><?= $l->getName( $l ) ?></td>
-							<td></td>
-						</tr>
-					<?php endforeach; ?>
-				</table>
-			</div>
-			<?= UI::button_create( Tr::_( 'Add locale' ) )->setOnClick( 'Bases.createBase.addLocale.openDialog()' ); ?>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+			</table>
 		</div>
+		<?= UI::button_create( Tr::_( 'Add locale' ) )->setOnClick( 'Bases.createBase.addLocale.openDialog()' ); ?>
+
+
+		<?=$form->end();?>
+
 	</div>
+</div>
 
 
 <?=$this->render('dialog/select_locale');?>
